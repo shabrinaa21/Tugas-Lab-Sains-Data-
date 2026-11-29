@@ -32,5 +32,29 @@ Keputusan dilakukan dengan mempertimbangkan tiga alternatif:
 3. Alternatif C: Mempertahankan pola alokasi penanganan yang berjalan saat ini secara merata.
 
 **SUMBER DATA**
+- Data kejadian banjir dan tanah longsor Jawa Tengah (2022–2026): [Portal Data Bencana BNPB](https://gis.bnpb.go.id/databencana/tabel/pencarian.php) (tersimpan di `data/bnpb_jateng_banjir_longsor.csv`, diambil melalui `scripts/fetch_bnpb.py`).
+- Data jumlah penduduk 35 kabupaten/kota Jawa Tengah (2025): `data/penduduk_jateng_bps.csv` (berdasarkan Kepmendagri No. 300.2.2-2138 Tahun 2025 dengan kode wilayah BPS 4 digit).
 - Data banjir jawa tengah tahun 2022: https://data.jatengprov.go.id/datastore/dump/22b527c1-2d29-4dae-8a3e-5183d433cce7?bom=True
 - Data banjir jawa tengah tahun 2023: https://data.jatengprov.go.id/datastore/dump/377cd917-ba20-4eb5-87f0-fbc277d491da?bom=True
+
+## CARA MENJALANKAN DASHBOARD & SCRIPT
+
+1. Instal seluruh dependensi Python:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Jalankan dashboard Streamlit (berjalan luring menggunakan CSV di folder `data/`):
+   ```bash
+   streamlit run dashboard/app.py
+   ```
+3. *(Opsional)* Perbarui data langsung dari situs BNPB:
+   ```bash
+   python scripts/fetch_bnpb.py
+   ```
+
+## STRUKTUR PROYEK TERKAIT IMPLEMENTASI
+- `scripts/fetch_bnpb.py` — Script pengambilan dan pembersihan data kejadian banjir & tanah longsor Jawa Tengah dari situs BNPB.
+- `data/bnpb_jateng_banjir_longsor.csv` — Dataset kejadian BNPB Jawa Tengah periode 2022–2026.
+- `data/penduduk_jateng_bps.csv` — Data penduduk 35 kabupaten/kota Jawa Tengah beserta kode wilayah BPS (`id_kabupaten`).
+- `dashboard/app.py` — Dashboard interaktif Streamlit untuk membandingkan Alternatif A dan Alternatif B.
+- `01-riset/handoff-bnpb.md` — Catatan teknis handoff, kualitas data, dan keputusan kelompok yang perlu difinalisasi.
