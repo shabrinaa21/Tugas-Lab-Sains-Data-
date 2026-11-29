@@ -56,5 +56,6 @@ Keputusan dilakukan dengan mempertimbangkan tiga alternatif:
 - `scripts/fetch_bnpb.py` — Script pengambilan dan pembersihan data kejadian banjir & tanah longsor Jawa Tengah dari situs BNPB.
 - `data/bnpb_jateng_banjir_longsor.csv` — Dataset kejadian BNPB Jawa Tengah periode 2022–2026.
 - `data/penduduk_jateng_bps.csv` — Data penduduk 35 kabupaten/kota Jawa Tengah beserta kode wilayah BPS (`id_kabupaten`).
-- `dashboard/app.py` — Dashboard interaktif Streamlit untuk membandingkan Alternatif A dan Alternatif B.
-- `01-riset/handoff-bnpb.md` — Catatan teknis handoff, kualitas data, dan keputusan kelompok yang perlu difinalisasi.
+- `dashboard/app.py` — Dashboard interaktif Streamlit untuk membandingkan Alternatif A, Alternatif B (termasuk Indeks Komposit Terstandar & uji sensitivitas), Alternatif C (alokasi merata), serta validasi silang dataset Portal Jateng.
+- `01-riset/handoff-bnpb.md` — Catatan teknis handoff, kualitas data, dan status verifikasi.
+- `01-riset/analisis-prioritas-dan-validasi.md` — Laporan verifikasi anomali 2024, validasi silang dataset Portal Jateng, sensitivitas Alternatif B, evaluasi Alternatif C, dan rekomendasi prioritas.
