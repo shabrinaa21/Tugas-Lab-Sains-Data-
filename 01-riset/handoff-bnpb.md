@@ -1,7 +1,6 @@
 # Handoff & Catatan Teknis: Data BNPB Banjir & Tanah Longsor Jawa Tengah
 
 **Tanggal Handoff**: 2026-11-29  
-**Kontributor Awal**: @Aydin  
 **Sumber Data**: [Tabel Pencarian Data Bencana BNPB](https://gis.bnpb.go.id/databencana/tabel/pencarian.php)
 
 ## Ringkasan Sumber Data
