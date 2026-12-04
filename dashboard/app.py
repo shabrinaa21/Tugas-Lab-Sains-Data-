@@ -700,6 +700,8 @@ def build_datawrapper_choropleth(
             hovertemplate="%{customdata[0]}<extra></extra>",
             marker_line_width=0.85,
             marker_line_color="#ffffff",
+            selected=dict(marker=dict(opacity=1.0)),
+            unselected=dict(marker=dict(opacity=1.0)),
         )
     else:
         max_v = max(float(df_plot[metric_col].max()), 1e-6)
@@ -715,6 +717,8 @@ def build_datawrapper_choropleth(
                 colorscale=DATAWRAPPER_RAMP,
                 marker_line_width=0.75,
                 marker_line_color="#ffffff",
+                selected=dict(marker=dict(opacity=1.0)),
+                unselected=dict(marker=dict(opacity=1.0)),
                 customdata=df_plot["hover_html"],
                 hovertemplate="%{customdata}<extra></extra>",
                 colorbar=dict(
@@ -754,6 +758,8 @@ def build_datawrapper_choropleth(
                     showscale=False,
                     marker_line_width=2.3,
                     marker_line_color="#1c1917",
+                    selected=dict(marker=dict(opacity=1.0)),
+                    unselected=dict(marker=dict(opacity=1.0)),
                     hoverinfo="skip",
                     showlegend=False,
                 )
