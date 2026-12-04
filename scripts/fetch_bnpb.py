@@ -63,7 +63,7 @@ def bersihkan_banjir(df: pd.DataFrame) -> pd.DataFrame:
     2. Untuk baris dengan `kode_identitas` terisi yang memiliki kombinasi
        (`kode_identitas`, `id_kabupaten`, `tanggal`, `kejadian`, seluruh kolom angka)
        identik, pertahankan baris dengan informasi `lokasi`/`penyebab` paling lengkap.
-       Sub-kejadian pada hari yang sama di lokasi/dampak berbeda tetap dipertahankan.
+       Subkejadian pada hari yang sama di lokasi atau dampak berbeda tetap dipertahankan.
     """
     out = df.copy()
     out["kejadian"] = out["kejadian"].astype(str).str.strip().str.upper()
