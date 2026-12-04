@@ -1,10 +1,10 @@
 """
 Dashboard Prioritas Wilayah Mitigasi Banjir di Jawa Tengah (2022–2026).
 
-Design system mengacu gaya dark editorial modern (Cairn Lab / Streamlit demo)
-dipadukan dengan peta koroplet bergaya Datawrapper (palet hangat terkalibrasi,
-label kota langsung di peta, highlight batas wilayah terpilih, serta hover naratif).
-Berjalan 100% luring dari berkas lokal di folder `data/`.
+Design system light editorial modern dipadukan dengan peta koroplet bergaya
+Datawrapper (palet hangat terkalibrasi, label kota langsung di peta, highlight
+batas wilayah terpilih, serta hover naratif). Berjalan 100% luring dari berkas
+lokal di folder `data/`.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ DATA_SAMPEL_DIR = ROOT_DIR / "data" / "sampel"
 
 PULL_DATE_LABEL = "2026-11-29"
 
-# Design tokens (Cairn Lab warm light editorial + terracotta/teal + Datawrapper rose ramp)
+# Design tokens (warm light editorial + terracotta/teal + Datawrapper rose ramp)
 ACCENT_ORANGE = "#d95d24"
 ACCENT_TEAL = "#0f766e"
 ACCENT_AMBER = "#d97706"
@@ -39,14 +39,19 @@ TEXT_INK = "#1c1917"
 
 DATAWRAPPER_RAMP = ["#fce7d6", "#f4b792", "#e07a5f", "#b83b56", "#6b1838"]
 
+STATUS_DUAL = "Frekuensi & Dampak"
+STATUS_IMPACT = "Dampak / 100rb Saja"
+STATUS_FREQ = "Frekuensi Saja"
+STATUS_OTHER = "Di luar Top-N"
+
 PRIORITY_STATUS_COLORS = {
-    "Masuk A & B (Irisan)": ACCENT_ORANGE,
-    "Hanya Alternatif B": ACCENT_TEAL,
-    "Hanya Alternatif A": ACCENT_AMBER,
-    "Di luar Top-N": "#e5e1d8",
+    STATUS_DUAL: ACCENT_ORANGE,
+    STATUS_IMPACT: ACCENT_TEAL,
+    STATUS_FREQ: ACCENT_AMBER,
+    STATUS_OTHER: "#e5e1d8",
 }
 
-# Titik label kota/wilayah utama di daratan Jawa Tengah (id_kabupaten, nama, lon, lat, textposition)
+# Titik label kota/wilayah utama Jawa Tengah termasuk Kepulauan Karimunjawa (Kab. Jepara)
 MAP_CITY_LABELS = [
     ("3329", "Brebes", 108.95, -7.02, "middle right"),
     ("3375", "Pekalongan", 109.6733, -6.86, "top center"),
@@ -60,6 +65,7 @@ MAP_CITY_LABELS = [
     ("3371", "Magelang", 110.2169, -7.4713, "top center"),
     ("3372", "Surakarta", 110.8183, -7.5558, "top center"),
     ("3312", "Wonogiri", 111.0314, -7.9038, "top center"),
+    ("3320", "Karimunjawa (Jepara)", 110.45, -5.82, "top center"),
 ]
 
 NUMERIC_COLS = [
@@ -71,20 +77,24 @@ NUMERIC_COLS = [
     "fasum_rusak",
 ]
 
-COMPOSITE_OPTION = "Indeks Komposit Terstandar (Korban, Rusak, Terendam)"
+COMPOSITE_OPTION = "Indeks Komposit (Seimbang)"
 
 IMPACT_OPTIONS = {
     COMPOSITE_OPTION: (
-        "Rata-rata skala proporsional terhadap maksimum 0–100 (x / max × 100) "
-        "dari korban jiwa, rumah rusak, dan rumah terendam per 100.000 penduduk"
+        "Rata-rata skala 0–100 (x / max × 100) dari korban jiwa, rumah rusak, "
+        "dan rumah terendam per 100.000 penduduk."
     ),
-    "Korban + Rumah Rusak + Rumah Terendam": (
-        "meninggal + hilang + terluka + rumah_rusak + rumah_terendam"
+    "Total Dampak (Korban + Rumah)": (
+        "Penjumlahan langsung (meninggal + hilang + terluka + rumah rusak + rumah terendam) per 100.000 penduduk."
     ),
-    "Korban + Rumah Rusak": "meninggal + hilang + terluka + rumah_rusak",
-    "Rumah Terdampak (Rusak + Terendam)": "rumah_rusak + rumah_terendam",
-    "Rumah Rusak Saja": "rumah_rusak",
-    "Korban Jiwa (Meninggal + Hilang + Terluka)": "meninggal + hilang + terluka",
+    "Korban Jiwa + Rumah Rusak": (
+        "Penjumlahan (meninggal + hilang + terluka + rumah rusak) per 100.000 penduduk."
+    ),
+    "Rumah Rusak + Terendam": (
+        "Penjumlahan (rumah rusak + rumah terendam) per 100.000 penduduk."
+    ),
+    "Rumah Rusak Saja": "Jumlah rumah rusak per 100.000 penduduk.",
+    "Korban Jiwa Saja": "Jumlah korban jiwa (meninggal + hilang + terluka) per 100.000 penduduk.",
 }
 
 SENSITIVITY_PERIODS = {
@@ -104,8 +114,41 @@ def inject_design_system() -> None:
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             }
 
+            /* Header transparan & ruang atas aman agar judul tidak tertutup saat sidebar collapsed */
+            header[data-testid="stHeader"] {
+                background: transparent !important;
+                pointer-events: none;
+            }
+            header[data-testid="stHeader"] * {
+                pointer-events: auto;
+            }
+
+            /* Tombol toggle sidebar (collapse & expand) selalu terlihat jelas sebelum hover */
+            [data-testid="stSidebarCollapseButton"],
+            [data-testid="stSidebarCollapseButton"] button,
+            [data-testid="stExpandSidebarButton"],
+            [data-testid="collapsedControl"] button {
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+            [data-testid="stSidebarCollapseButton"] button,
+            [data-testid="stExpandSidebarButton"],
+            [data-testid="collapsedControl"] button {
+                background-color: #ffffff !important;
+                border: 1px solid #d6d1c8 !important;
+                border-radius: 8px !important;
+                color: #1c1917 !important;
+                box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06) !important;
+            }
+            [data-testid="stSidebarCollapseButton"] button:hover,
+            [data-testid="stExpandSidebarButton"]:hover,
+            [data-testid="collapsedControl"] button:hover {
+                border-color: #d95d24 !important;
+                color: #d95d24 !important;
+            }
+
             .block-container {
-                padding-top: 1.25rem !important;
+                padding-top: 3.4rem !important;
                 padding-bottom: 2.2rem !important;
                 padding-left: 2rem !important;
                 padding-right: 2rem !important;
@@ -126,43 +169,6 @@ def inject_design_system() -> None:
                 font-size: 0.88rem;
                 color: #6b655d;
                 margin: 0 0 0.85rem 0;
-            }
-
-            /* Sidebar brand lockup */
-            .brand-lockup {
-                display: flex;
-                align-items: center;
-                gap: 0.65rem;
-                padding-bottom: 0.85rem;
-                margin-bottom: 0.9rem;
-                border-bottom: 1px solid #e4dfd7;
-            }
-            .brand-mark {
-                width: 30px;
-                height: 30px;
-                border-radius: 7px;
-                background: #d95d24;
-                color: #ffffff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 0.95rem;
-                flex-shrink: 0;
-            }
-            .brand-name {
-                font-family: 'Newsreader', Georgia, serif;
-                font-size: 1.18rem;
-                font-weight: 600;
-                color: #1c1917;
-                line-height: 1.05;
-            }
-            .brand-tag {
-                font-size: 0.68rem;
-                letter-spacing: 0.09em;
-                text-transform: uppercase;
-                color: #6b655d;
-                margin-left: 0.25rem;
             }
 
             /* Bordered card polish */
@@ -510,13 +516,13 @@ def compute_impact_columns(agg_df: pd.DataFrame, impact_choice: str) -> pd.DataF
         return out
 
     additive_map = {
-        "Korban + Rumah Rusak + Rumah Terendam": (
+        "Total Dampak (Korban + Rumah)": (
             out["korban_jiwa"] + out["rumah_rusak"] + out["rumah_terendam"]
         ),
-        "Korban + Rumah Rusak": out["korban_jiwa"] + out["rumah_rusak"],
-        "Rumah Terdampak (Rusak + Terendam)": out["rumah_rusak"] + out["rumah_terendam"],
+        "Korban Jiwa + Rumah Rusak": out["korban_jiwa"] + out["rumah_rusak"],
+        "Rumah Rusak + Terendam": out["rumah_rusak"] + out["rumah_terendam"],
         "Rumah Rusak Saja": out["rumah_rusak"],
-        "Korban Jiwa (Meninggal + Hilang + Terluka)": out["korban_jiwa"],
+        "Korban Jiwa Saja": out["korban_jiwa"],
     }
     out["total_dampak"] = additive_map[impact_choice]
     out["dampak_per_100k"] = (out["total_dampak"] / pop * 100_000).fillna(0.0).round(2)
@@ -584,36 +590,36 @@ def get_top_regions(agg: pd.DataFrame, sort_col: str, top_n: int) -> pd.DataFram
 
 
 def enrich_with_ranks_and_status(agg: pd.DataFrame, top_n: int) -> pd.DataFrame:
-    """Tambahkan peringkat Alternatif A, peringkat Alternatif B, dan status prioritas Top-N."""
+    """Tambahkan peringkat Frekuensi Kejadian, peringkat Dampak/100rb, dan status prioritas Top-N."""
     out = agg.copy()
-    order_a = out.sort_values(
+    order_freq = out.sort_values(
         by=["jumlah_kejadian", "total_dampak", "kabupaten_bps"],
         ascending=[False, False, True],
     )["id_kabupaten"].tolist()
-    order_b = out.sort_values(
+    order_impact = out.sort_values(
         by=["dampak_per_100k", "total_dampak", "kabupaten_bps"],
         ascending=[False, False, True],
     )["id_kabupaten"].tolist()
 
-    rank_a_map = {kid: idx + 1 for idx, kid in enumerate(order_a)}
-    rank_b_map = {kid: idx + 1 for idx, kid in enumerate(order_b)}
+    rank_freq_map = {kid: idx + 1 for idx, kid in enumerate(order_freq)}
+    rank_impact_map = {kid: idx + 1 for idx, kid in enumerate(order_impact)}
 
-    out["rank_a"] = out["id_kabupaten"].map(rank_a_map)
-    out["rank_b"] = out["id_kabupaten"].map(rank_b_map)
+    out["rank_freq"] = out["id_kabupaten"].map(rank_freq_map)
+    out["rank_impact"] = out["id_kabupaten"].map(rank_impact_map)
 
-    set_a = set(order_a[:top_n])
-    set_b = set(order_b[:top_n])
+    set_freq = set(order_freq[:top_n])
+    set_impact = set(order_impact[:top_n])
 
     def _status(kid: str) -> str:
-        in_a = kid in set_a
-        in_b = kid in set_b
-        if in_a and in_b:
-            return "Masuk A & B (Irisan)"
-        if in_b:
-            return "Hanya Alternatif B"
-        if in_a:
-            return "Hanya Alternatif A"
-        return "Di luar Top-N"
+        in_f = kid in set_freq
+        in_i = kid in set_impact
+        if in_f and in_i:
+            return STATUS_DUAL
+        if in_i:
+            return STATUS_IMPACT
+        if in_f:
+            return STATUS_FREQ
+        return STATUS_OTHER
 
     out["status_prioritas"] = out["id_kabupaten"].apply(_status)
     return out
@@ -649,16 +655,14 @@ def build_datawrapper_choropleth(
     layer_kind: str,
     metric_label: str,
     selected_id: str | None,
-    include_karimunjawa: bool,
-    top_n: int,
 ) -> go.Figure:
-    """Bangun peta koroplet bergaya Datawrapper: palet hangat, label kota, & highlight border."""
+    """Bangun peta koroplet bergaya Datawrapper mencakup seluruh Jawa Tengah + Karimunjawa."""
     df_plot = map_df.copy()
     df_plot["hover_html"] = df_plot.apply(
         lambda r: (
             f"<b>{r['kabupaten_bps']}</b><br>"
             f"<span style='color:#57534e'>{r['status_prioritas']} · "
-            f"Peringkat #{int(r['rank_b'])} Alt B · #{int(r['rank_a'])} Alt A</span><br><br>"
+            f"Peringkat #{int(r['rank_impact'])} Dampak/100rb · #{int(r['rank_freq'])} Frekuensi</span><br><br>"
             f"<b>{metric_label}:</b> "
             + (
                 f"{r['status_prioritas']}"
@@ -688,10 +692,10 @@ def build_datawrapper_choropleth(
             color_discrete_map=PRIORITY_STATUS_COLORS,
             category_orders={
                 "status_prioritas": [
-                    "Masuk A & B (Irisan)",
-                    "Hanya Alternatif B",
-                    "Hanya Alternatif A",
-                    "Di luar Top-N",
+                    STATUS_DUAL,
+                    STATUS_IMPACT,
+                    STATUS_FREQ,
+                    STATUS_OTHER,
                 ]
             },
             custom_data=["hover_html"],
@@ -740,7 +744,7 @@ def build_datawrapper_choropleth(
             )
         )
 
-    # Highlight border gelap tegas pada wilayah terpilih (identik dengan Datawrapper South Australia highlight)
+    # Highlight border gelap tegas pada wilayah terpilih (ala Datawrapper)
     if selected_id and selected_id in set(df_plot["id_kabupaten"]):
         sel_features = [
             feat
@@ -765,18 +769,13 @@ def build_datawrapper_choropleth(
                 )
             )
 
-    # Titik label kota/wilayah utama di daratan Jawa Tengah (id_kabupaten, nama, lon, lat, textposition)
-    # Posisi pantai utara ditempatkan sedikit ke atas (di atas ruang laut terang) agar tidak bertabrakan dengan poligon gelap.
-    label_points = list(MAP_CITY_LABELS)
-    if include_karimunjawa:
-        label_points.append(("3320", "Karimunjawa (Jepara)", 110.45, -5.82, "top center"))
-
+    # Label kota utama + Kepulauan Karimunjawa langsung di atas peta
     fig.add_trace(
         go.Scattergeo(
-            lon=[p[2] for p in label_points],
-            lat=[p[3] for p in label_points],
-            text=[p[1] for p in label_points],
-            textposition=[p[4] for p in label_points],
+            lon=[p[2] for p in MAP_CITY_LABELS],
+            lat=[p[3] for p in MAP_CITY_LABELS],
+            text=[p[1] for p in MAP_CITY_LABELS],
+            textposition=[p[4] for p in MAP_CITY_LABELS],
             mode="markers+text",
             marker=dict(
                 size=4.5,
@@ -793,16 +792,15 @@ def build_datawrapper_choropleth(
         )
     )
 
-    lat_top = -5.60 if include_karimunjawa else -6.28
     fig.update_geos(
         visible=False,
         bgcolor="rgba(0,0,0,0)",
         projection_type="mercator",
         lonaxis_range=[108.42, 111.82],
-        lataxis_range=[-8.32, lat_top],
+        lataxis_range=[-8.32, -5.60],
     )
     fig.update_layout(
-        height=495,
+        height=515,
         margin=dict(l=0, r=0, t=6, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -826,19 +824,19 @@ def build_datawrapper_choropleth(
 
 
 def render_top5_priority_strip(agg_ranked: pd.DataFrame, top_n: int, impact_choice: str) -> None:
-    """Tampilkan strip kartu ringkas Top-N prioritas (mudah dipindai, tanpa tembok teks)."""
+    """Tampilkan strip kartu ringkas Top-N prioritas berdasarkan dampak per 100.000 penduduk."""
     is_composite = impact_choice == COMPOSITE_OPTION
     unit_lbl = "Skor" if is_composite else "/100rb"
-    top_b = get_top_regions(agg_ranked, "dampak_per_100k", min(top_n, 5))
+    top_impact = get_top_regions(agg_ranked, "dampak_per_100k", min(top_n, 5))
 
     cards_html = []
-    for idx, (_, r) in enumerate(top_b.iterrows(), start=1):
+    for idx, (_, r) in enumerate(top_impact.iterrows(), start=1):
         status = str(r["status_prioritas"])
-        is_irisan = status == "Masuk A & B (Irisan)"
-        cls = "top5-card irisan" if is_irisan else "top5-card"
-        pill_bg = "rgba(217,93,36,0.12)" if is_irisan else "rgba(15,118,110,0.11)"
-        pill_fg = ACCENT_ORANGE if is_irisan else ACCENT_TEAL
-        pill_txt = "Irisan A & B" if is_irisan else "Prioritas Alt B"
+        is_dual = status == STATUS_DUAL
+        cls = "top5-card irisan" if is_dual else "top5-card"
+        pill_bg = "rgba(217,93,36,0.12)" if is_dual else "rgba(15,118,110,0.11)"
+        pill_fg = ACCENT_ORANGE if is_dual else ACCENT_TEAL
+        pill_txt = "Frekuensi & Dampak" if is_dual else "Prioritas Dampak / 100rb"
         cards_html.append(
             f"<div class='{cls}'>"
             f"<div class='top5-rank'>Prioritas #{idx}</div>"
@@ -851,9 +849,9 @@ def render_top5_priority_strip(agg_ranked: pd.DataFrame, top_n: int, impact_choi
 
     with st.container(border=True):
         st.markdown(
-            f"<p class='card-title'>Rekomendasi 5 Wilayah Prioritas Mitigasi Banjir</p>"
-            f"<p class='card-subtitle'>Urutan berdasarkan Alternatif B ({impact_choice}); "
-            "bingkai oranye menandai wilayah irisan kuat yang juga masuk Top-N frekuensi (Alternatif A).</p>"
+            "<p class='card-title'>Rekomendasi 5 Wilayah Prioritas Mitigasi Banjir</p>"
+            f"<p class='card-subtitle'>Diurutkan menurut dampak per 100.000 penduduk ({impact_choice}); "
+            "bingkai oranye menandai wilayah yang sekaligus masuk Top-N frekuensi kejadian banjir.</p>"
             f"<div class='top5-grid'>{''.join(cards_html)}</div>",
             unsafe_allow_html=True,
         )
@@ -866,18 +864,18 @@ def render_map_and_profile_tab(
     top_n: int,
     impact_choice: str,
 ) -> None:
-    """Tampilkan Peta Koroplet bergaya Datawrapper berdampingan dengan Kartu Profil bergaya Cairn Lab."""
+    """Tampilkan Peta Koroplet Jawa Tengah (termasuk Karimunjawa) berdampingan dengan Kartu Profil."""
     is_composite = impact_choice == COMPOSITE_OPTION
-    b_short_label = "Indeks Komposit (0–100)" if is_composite else "Dampak / 100rb"
+    impact_short_label = "Indeks Komposit (0–100)" if is_composite else "Dampak / 100rb Penduduk"
 
     map_layers = {
         "Indeks Komposit" if is_composite else "Dampak / 100rb": (
             "dampak_per_100k",
             "numeric",
-            b_short_label,
+            impact_short_label,
         ),
         "Status Prioritas": ("status_prioritas", "categorical", "Status Prioritas"),
-        "Jumlah Kejadian": ("jumlah_kejadian", "numeric", "Jumlah Kejadian Banjir"),
+        "Frekuensi Kejadian": ("jumlah_kejadian", "numeric", "Jumlah Kejadian Banjir"),
         "Terendam / 100rb": ("terendam_per_100k", "numeric", "Rumah Terendam / 100rb"),
         "Korban / 100rb": ("korban_per_100k", "numeric", "Korban Jiwa / 100rb"),
     }
@@ -898,7 +896,7 @@ def render_map_and_profile_tab(
     # Kelola state wilayah terpilih SEBELUM widget selectbox diinstansiasi
     all_region_names = sorted(agg_ranked["kabupaten_bps"].tolist())
     default_region = (
-        agg_ranked.sort_values("rank_b")["kabupaten_bps"].iloc[0]
+        agg_ranked.sort_values("rank_impact")["kabupaten_bps"].iloc[0]
         if not agg_ranked.empty
         else ""
     )
@@ -919,25 +917,12 @@ def render_map_and_profile_tab(
 
     with col_map:
         with st.container(border=True):
-            hdr_left, hdr_right = st.columns([1.25, 1.0], vertical_alignment="center")
             metric_col, layer_kind, metric_label = map_layers[selected_layer]
-            with hdr_left:
-                st.markdown(
-                    f"<p class='card-title'>Peta Banjir — {selected_layer}</p>"
-                    "<p class='card-subtitle'>Klik kabupaten/kota untuk sorot batas & profil</p>",
-                    unsafe_allow_html=True,
-                )
-            with hdr_right:
-                map_scope = st.segmented_control(
-                    "Cakupan tampilan peta",
-                    options=["Daratan", "+ Karimunjawa"],
-                    default="Daratan",
-                    selection_mode="single",
-                    required=True,
-                    label_visibility="collapsed",
-                    key="map_scope_control",
-                )
-            include_karimunjawa = map_scope == "+ Karimunjawa"
+            st.markdown(
+                f"<p class='card-title'>Peta Sebaran Banjir Jawa Tengah — {selected_layer}</p>"
+                "<p class='card-subtitle'>Klik kabupaten/kota untuk menyorot batas wilayah dan melihat profil detailnya.</p>",
+                unsafe_allow_html=True,
+            )
 
             if geojson_data is None:
                 st.warning(
@@ -951,8 +936,6 @@ def render_map_and_profile_tab(
                     layer_kind=layer_kind,
                     metric_label=metric_label,
                     selected_id=selected_id,
-                    include_karimunjawa=include_karimunjawa,
-                    top_n=top_n,
                 )
 
                 event = st.plotly_chart(
@@ -979,13 +962,8 @@ def render_map_and_profile_tab(
                     else:
                         st.session_state["_last_map_click_id"] = None
 
-                note_kj = (
-                    "Gugusan pulau di utara adalah Kepulauan Karimunjawa (wilayah administratif Kab. Jepara)."
-                    if include_karimunjawa
-                    else "Tampilan fokus daratan utama Jawa Tengah; aktifkan '+ Karimunjawa' untuk melihat wilayah kepulauan Kab. Jepara."
-                )
                 st.caption(
-                    f"{note_kj}  \n"
+                    "Gugusan pulau di utara adalah Kepulauan Karimunjawa (wilayah administratif Kab. Jepara).  \n"
                     "Sumber: BNPB (`gis.bnpb.go.id`), Penduduk 2025 (Kepmendagri/BPS), "
                     "Batas Wilayah `AlfianAliM/Indonesia-GeoJSON` (Kepmendagri 2025, MIT)."
                 )
@@ -1013,10 +991,10 @@ def render_map_and_profile_tab(
                 status = str(r["status_prioritas"])
 
                 badge_color_map = {
-                    "Masuk A & B (Irisan)": "orange",
-                    "Hanya Alternatif B": "blue",
-                    "Hanya Alternatif A": "yellow",
-                    "Di luar Top-N": "gray",
+                    STATUS_DUAL: "orange",
+                    STATUS_IMPACT: "blue",
+                    STATUS_FREQ: "yellow",
+                    STATUS_OTHER: "gray",
                 }
                 st.badge(
                     f"{status} (Top {top_n})",
@@ -1045,13 +1023,13 @@ def render_map_and_profile_tab(
                 st.markdown(
                     "<div class='brief-list'>"
                     f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_ORANGE}'></span>"
-                    f"<div>Berada di peringkat <strong>#{int(r['rank_b'])}/{n_wil}</strong> Alternatif B "
+                    f"<div>Peringkat <strong>#{int(r['rank_impact'])}/{n_wil}</strong> menurut dampak per 100rb penduduk "
                     f"(skor <strong>{fmt_float(float(r['dampak_per_100k']), 2)}</strong>) dan "
-                    f"<strong>#{int(r['rank_a'])}/{n_wil}</strong> Alternatif A.</div></div>"
+                    f"<strong>#{int(r['rank_freq'])}/{n_wil}</strong> menurut frekuensi kejadian.</div></div>"
                     f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_TEAL}'></span>"
                     f"<div>Menanggung <strong>{r['rumah_terendam'] / tot_prov_rt * 100:.1f}%</strong> rumah terendam, "
                     f"<strong>{r['rumah_rusak'] / tot_prov_rr * 100:.1f}%</strong> rumah rusak, dan "
-                    f"<strong>{r['jumlah_kejadian'] / tot_prov_k * 100:.1f}%</strong> kejadian se-Jawa Tengah.</div></div>"
+                    f"<strong>{r['jumlah_kejadian'] / tot_prov_k * 100:.1f}%</strong> kejadian banjir se-Jawa Tengah.</div></div>"
                     f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_AMBER}'></span>"
                     f"<div>{peak_line}</div></div>"
                     "</div>",
@@ -1075,7 +1053,7 @@ def render_map_and_profile_tab(
                 if is_composite:
                     st.markdown(
                         "<div style='margin-top:0.35rem;margin-bottom:0.55rem;'>"
-                        "<div style='font-size:0.75rem;color:#9c968c;margin-bottom:0.35rem;font-weight:500;'>"
+                        "<div style='font-size:0.75rem;color:#6b655d;margin-bottom:0.35rem;font-weight:500;'>"
                         "Komponen Indeks Komposit (skala 0–100)</div>"
                         f"<div class='comp-row'><div class='comp-head'><span>Korban Jiwa / 100rb</span><span>{fmt_float(float(r['skor_korban']), 1)}</span></div>"
                         f"<div class='comp-track'><div class='comp-fill' style='width:{min(float(r['skor_korban']), 100):.1f}%;background:{ACCENT_ORANGE};'></div></div></div>"
@@ -1128,37 +1106,37 @@ def render_map_and_profile_tab(
 
 
 def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str) -> None:
-    """Tampilkan perbandingan peringkat Top-N Alternatif A dan Alternatif B berdampingan."""
+    """Tampilkan perbandingan peringkat Top-N berbasis Frekuensi Kejadian vs Dampak per 100rb Penduduk."""
     is_composite = impact_choice == COMPOSITE_OPTION
-    b_metric_label = "Indeks Komposit (0–100)" if is_composite else "Dampak / 100rb"
+    impact_metric_label = "Indeks Komposit (0–100)" if is_composite else "Dampak / 100rb"
 
-    top_a = get_top_regions(agg, "jumlah_kejadian", top_n)
-    top_b = get_top_regions(agg, "dampak_per_100k", top_n)
+    top_freq = get_top_regions(agg, "jumlah_kejadian", top_n)
+    top_impact = get_top_regions(agg, "dampak_per_100k", top_n)
 
-    set_a = set(top_a["id_kabupaten"])
-    set_b = set(top_b["id_kabupaten"])
-    irisan = set_a & set_b
+    set_freq = set(top_freq["id_kabupaten"])
+    set_impact = set(top_impact["id_kabupaten"])
+    irisan = set_freq & set_impact
 
-    top_a["Status"] = top_a["id_kabupaten"].apply(
-        lambda k: "Masuk A & B" if k in irisan else "Hanya Alternatif A"
+    top_freq["Status"] = top_freq["id_kabupaten"].apply(
+        lambda k: STATUS_DUAL if k in irisan else STATUS_FREQ
     )
-    top_b["Status"] = top_b["id_kabupaten"].apply(
-        lambda k: "Masuk A & B" if k in irisan else "Hanya Alternatif B"
+    top_impact["Status"] = top_impact["id_kabupaten"].apply(
+        lambda k: STATUS_DUAL if k in irisan else STATUS_IMPACT
     )
 
-    top_a.insert(0, "Peringkat", range(1, len(top_a) + 1))
-    top_b.insert(0, "Peringkat", range(1, len(top_b) + 1))
+    top_freq.insert(0, "Peringkat", range(1, len(top_freq) + 1))
+    top_impact.insert(0, "Peringkat", range(1, len(top_impact) + 1))
 
-    col_a, col_b = st.columns(2, gap="medium")
-    with col_a:
+    col_f, col_i = st.columns(2, gap="medium")
+    with col_f:
         with st.container(border=True):
             st.markdown(
-                f"<p class='card-title'>Alternatif A — Top {top_n} Jumlah Kejadian Banjir</p>"
-                "<p class='card-subtitle'>Memprioritaskan wilayah dengan frekuensi kejadian tertinggi</p>",
+                f"<p class='card-title'>Berbasis Frekuensi — Top {top_n} Jumlah Kejadian Banjir</p>"
+                "<p class='card-subtitle'>Memprioritaskan wilayah yang paling sering dilanda banjir</p>",
                 unsafe_allow_html=True,
             )
             st.dataframe(
-                top_a[
+                top_freq[
                     [
                         "Peringkat",
                         "kabupaten_bps",
@@ -1179,15 +1157,15 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
                 hide_index=True,
             )
 
-    with col_b:
+    with col_i:
         with st.container(border=True):
             st.markdown(
-                f"<p class='card-title'>Alternatif B — Top {top_n} Dampak per 100.000 Penduduk</p>"
-                f"<p class='card-subtitle'>Definisi aktif: {impact_choice}</p>",
+                f"<p class='card-title'>Berbasis Dampak — Top {top_n} Dampak per 100.000 Penduduk</p>"
+                f"<p class='card-subtitle'>Ukuran aktif: {impact_choice}</p>",
                 unsafe_allow_html=True,
             )
             st.dataframe(
-                top_b[
+                top_impact[
                     [
                         "Peringkat",
                         "kabupaten_bps",
@@ -1200,7 +1178,7 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
                 ].rename(
                     columns={
                         "kabupaten_bps": "Kabupaten/Kota",
-                        "dampak_per_100k": b_metric_label,
+                        "dampak_per_100k": impact_metric_label,
                         "korban_jiwa": "Korban",
                         "rumah_rusak": "Rusak",
                         "rumah_terendam": "Terendam",
@@ -1210,26 +1188,26 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
                 hide_index=True,
             )
 
-    overlap_names = top_a[top_a["id_kabupaten"].isin(irisan)]["kabupaten_bps"].tolist()
-    only_a_names = top_a[~top_a["id_kabupaten"].isin(irisan)]["kabupaten_bps"].tolist()
-    only_b_names = top_b[~top_b["id_kabupaten"].isin(irisan)]["kabupaten_bps"].tolist()
+    overlap_names = top_freq[top_freq["id_kabupaten"].isin(irisan)]["kabupaten_bps"].tolist()
+    only_f_names = top_freq[~top_freq["id_kabupaten"].isin(irisan)]["kabupaten_bps"].tolist()
+    only_i_names = top_impact[~top_impact["id_kabupaten"].isin(irisan)]["kabupaten_bps"].tolist()
 
     c1, c2, c3 = st.columns(3, gap="medium")
     with c1:
         with st.container(border=True):
-            st.badge("Irisan A & B", color="orange")
+            st.badge(STATUS_DUAL, color="orange")
             st.markdown(", ".join(overlap_names) if overlap_names else "Tidak ada")
     with c2:
         with st.container(border=True):
-            st.badge("Hanya Alternatif A", color="yellow")
-            st.markdown(", ".join(only_a_names) if only_a_names else "Tidak ada")
+            st.badge(STATUS_FREQ, color="yellow")
+            st.markdown(", ".join(only_f_names) if only_f_names else "Tidak ada")
     with c3:
         with st.container(border=True):
-            st.badge("Hanya Alternatif B", color="blue")
-            st.markdown(", ".join(only_b_names) if only_b_names else "Tidak ada")
+            st.badge(STATUS_IMPACT, color="blue")
+            st.markdown(", ".join(only_i_names) if only_i_names else "Tidak ada")
 
 
-def render_alternative_c_and_sensitivity(
+def render_equity_and_sensitivity(
     df_raw: pd.DataFrame,
     df_pop: pd.DataFrame,
     agg: pd.DataFrame,
@@ -1237,12 +1215,12 @@ def render_alternative_c_and_sensitivity(
     impact_choice: str,
     selected_kab: list[str],
 ) -> None:
-    """Tampilkan evaluasi Alternatif C (alokasi merata) serta uji sensitivitas definisi dan periode."""
+    """Tampilkan evaluasi efisiensi prioritas vs alokasi merata serta uji sensitivitas definisi & periode."""
     n_wilayah = max(len(agg), 1)
     even_share = min(top_n, n_wilayah) / n_wilayah * 100.0
 
-    top_a = get_top_regions(agg, "jumlah_kejadian", top_n)
-    top_b = get_top_regions(agg, "dampak_per_100k", top_n)
+    top_freq = get_top_regions(agg, "jumlah_kejadian", top_n)
+    top_impact = get_top_regions(agg, "dampak_per_100k", top_n)
 
     metrics = [
         ("Kejadian Banjir", "jumlah_kejadian"),
@@ -1253,16 +1231,16 @@ def render_alternative_c_and_sensitivity(
     share_rows = []
     for label, col in metrics:
         total_val = float(agg[col].sum())
-        share_a = float(top_a[col].sum()) / total_val * 100.0 if total_val > 0 else 0.0
-        share_b = float(top_b[col].sum()) / total_val * 100.0 if total_val > 0 else 0.0
-        share_rows.append({"Indikator": label, "Pendekatan": f"Alternatif B (Top {top_n})", "Pangsa (%)": round(share_b, 1)})
-        share_rows.append({"Indikator": label, "Pendekatan": f"Alternatif A (Top {top_n})", "Pangsa (%)": round(share_a, 1)})
-        share_rows.append({"Indikator": label, "Pendekatan": f"Alternatif C (Merata {min(top_n, n_wilayah)}/{n_wilayah})", "Pangsa (%)": round(even_share, 1)})
+        share_f = float(top_freq[col].sum()) / total_val * 100.0 if total_val > 0 else 0.0
+        share_i = float(top_impact[col].sum()) / total_val * 100.0 if total_val > 0 else 0.0
+        share_rows.append({"Indikator": label, "Pendekatan": f"Dampak / 100rb (Top {top_n})", "Pangsa (%)": round(share_i, 1)})
+        share_rows.append({"Indikator": label, "Pendekatan": f"Frekuensi Kejadian (Top {top_n})", "Pangsa (%)": round(share_f, 1)})
+        share_rows.append({"Indikator": label, "Pendekatan": f"Alokasi Merata ({min(top_n, n_wilayah)}/{n_wilayah})", "Pangsa (%)": round(even_share, 1)})
 
     with st.container(border=True):
         st.markdown(
-            f"<p class='card-title'>Evaluasi Alternatif C (Alokasi Merata) vs Prioritas Top {top_n}</p>"
-            f"<p class='card-subtitle'>Alokasi merata ke {n_wilayah} wilayah hanya memberi {even_share:.1f}% porsi untuk {min(top_n, n_wilayah)} wilayah teratas, jauh di bawah konsentrasi beban aktualnya.</p>",
+            f"<p class='card-title'>Efisiensi Prioritas Top {top_n} vs Alokasi Merata ({n_wilayah} Wilayah)</p>"
+            f"<p class='card-subtitle'>Membagi anggaran merata ke {n_wilayah} wilayah hanya memberi {even_share:.1f}% porsi untuk {min(top_n, n_wilayah)} wilayah teratas, jauh di bawah pangsa beban banjir aktualnya.</p>",
             unsafe_allow_html=True,
         )
         share_df = pd.DataFrame(share_rows)
@@ -1288,7 +1266,7 @@ def render_alternative_c_and_sensitivity(
 
     with st.container(border=True):
         st.markdown(
-            f"<p class='card-title'>Matriks Sensitivitas Definisi Alternatif B (Top {top_n})</p>"
+            f"<p class='card-title'>Sensitivitas Peringkat Dampak per 100.000 Penduduk (Top {top_n})</p>"
             "<p class='card-subtitle'>Penjumlahan mentah yang menyertakan rumah terendam didominasi >99% oleh genangan, sehingga menekan bobot korban jiwa dan rumah rusak.</p>",
             unsafe_allow_html=True,
         )
@@ -1306,7 +1284,7 @@ def render_alternative_c_and_sensitivity(
 
         freq_df = pd.DataFrame(
             [
-                {"Kabupaten/Kota": nm, "Muncul di Definisi (dari 6)": cnt}
+                {"Kabupaten/Kota": nm, "Muncul di Ukuran Dampak (dari 6)": cnt}
                 for nm, cnt in sorted(appearance_counts.items(), key=lambda kv: (-kv[1], kv[0]))
             ]
         )
@@ -1324,14 +1302,14 @@ def render_alternative_c_and_sensitivity(
         for label, years in SENSITIVITY_PERIODS.items():
             sub = df_scope if years is None else df_scope[df_scope["tanggal"].dt.year.isin(years)]
             sub_agg = aggregate_by_region(sub, df_pop, impact_choice, selected_kab)
-            top_a_p = get_top_regions(sub_agg, "jumlah_kejadian", top_n)["kabupaten_bps"].tolist()
-            top_b_p = get_top_regions(sub_agg, "dampak_per_100k", top_n)["kabupaten_bps"].tolist()
+            top_f_p = get_top_regions(sub_agg, "jumlah_kejadian", top_n)["kabupaten_bps"].tolist()
+            top_i_p = get_top_regions(sub_agg, "dampak_per_100k", top_n)["kabupaten_bps"].tolist()
             period_rows.append(
                 {
                     "Skenario Periode": label,
                     "Jumlah Kejadian": len(sub),
-                    f"Top {top_n} Alternatif A": ", ".join(top_a_p),
-                    f"Top {top_n} Alternatif B ({impact_choice})": ", ".join(top_b_p),
+                    f"Top {top_n} Frekuensi Kejadian": ", ".join(top_f_p),
+                    f"Top {top_n} Dampak / 100rb ({impact_choice})": ", ".join(top_i_p),
                 }
             )
         st.dataframe(pd.DataFrame(period_rows), width="stretch", hide_index=True)
@@ -1416,7 +1394,7 @@ def render_provenance_and_quality_tab(
     """Tampilkan tab Asal & Mutu Data beserta tabel ringkasan siap unduh."""
     pop_source = str(df_pop["sumber"].iloc[0]) if "sumber" in df_pop.columns else "BPS Provinsi Jawa Tengah"
 
-    q1, q2, q3, q4 = st.columns(4)
+    q1, q2, q3, q4 = st.columns(4, gap="small")
     q1.metric("Cakupan Wilayah", f"{df_raw['id_kabupaten'].nunique()} / {len(df_pop)}", border=True)
     q2.metric("Duplikat Dibuang", "1 baris", delta="587 → 586 bersih", delta_color="off", delta_arrow="off", border=True)
     q3.metric("Kejadian Terakhir", str(max_date), delta=f"Ditarik {PULL_DATE_LABEL}", delta_color="off", delta_arrow="off", border=True)
@@ -1471,18 +1449,20 @@ def render_provenance_and_quality_tab(
         st.markdown(
             "<div class='brief-list'>"
             f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_ORANGE}'></span>"
+            "<div><strong>Tiga Pendekatan Keputusan:</strong> Dashboard ini membandingkan prioritas berdasarkan "
+            "<strong>Frekuensi Kejadian</strong> (Alt. A), <strong>Dampak per 100.000 Penduduk</strong> (Alt. B), "
+            "dan <strong>Alokasi Merata 35 Wilayah</strong> (Alt. C) sebagaimana dirumuskan dalam dokumen proyek.</div></div>"
+            f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_TEAL}'></span>"
             "<div><strong>Ketidaklengkapan Tahun 2026:</strong> Data 2026 hanya memuat kejadian hingga 31 Oktober 2026 "
             "(tanpa catatan Juli–September). Gunakan uji sensitivitas tahun penuh (2022–2025) saat membandingkan tren.</div></div>"
-            f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_TEAL}'></span>"
-            "<div><strong>Audit Duplikasi BNPB:</strong> Dari 7 <code>kode_identitas</code> ganda, 1 duplikat pasti "
-            "(Wonosobo 2023-01-04, 33 rumah terendam) dibuang dan 6 sub-kejadian sah dipertahankan.</div></div>"
             f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_AMBER}'></span>"
-            "<div><strong>Indeks Komposit Terstandar:</strong> Karena tabel BNPB tidak menyediakan kolom pengungsi dan "
-            "penjumlahan mentah didominasi 99,26% oleh rumah terendam, Alternatif B menormalkan tiap komponen per 100.000 penduduk "
-            "dengan skala proporsional maksimum (<code>x / max × 100</code>).</div></div>"
+            "<div><strong>Indeks Komposit (Seimbang):</strong> Karena tabel BNPB tidak menyediakan kolom pengungsi dan "
+            "penjumlahan mentah didominasi 99,26% oleh rumah terendam, pendekatan dampak menormalkan korban jiwa, rumah rusak, "
+            "dan rumah terendam per 100.000 penduduk memakai skala proporsional maksimum (<code>x / max × 100</code>).</div></div>"
             f"<div class='brief-item'><span class='brief-dot' style='background:{MUTED_STONE}'></span>"
-            "<div><strong>Outlier Pencatatan Tunggal:</strong> Kota Pekalongan mencatat 2.215 rumah rusak (2024-01-10) dan "
-            "Kab. Rembang 1.881 rumah rusak (2022-10-14); sensitivitasnya dapat diperiksa di tab <em>Alternatif C & Sensitivitas</em>.</div></div>"
+            "<div><strong>Audit Duplikasi & Outlier:</strong> 1 duplikat pasti (Wonosobo 2023-01-04, 33 rumah terendam) dibuang; "
+            "outlier rumah rusak tunggal Kota Pekalongan (2.215 unit, 2024-01-10) dan Kab. Rembang (1.881 unit, 2022-10-14) "
+            "diuji pengaruhnya pada tab <em>Efisiensi vs Merata & Sensitivitas</em>.</div></div>"
             "</div>",
             unsafe_allow_html=True,
         )
@@ -1504,17 +1484,17 @@ def render_provenance_and_quality_tab(
             "rumah_terendam",
             "fasum_rusak",
             "dampak_per_100k",
-            "rank_a",
-            "rank_b",
+            "rank_freq",
+            "rank_impact",
             "status_prioritas",
         ]
-        export_df = agg_ranked[export_cols].sort_values("rank_b").rename(
+        export_df = agg_ranked[export_cols].sort_values("rank_impact").rename(
             columns={
                 "id_kabupaten": "kode_bps",
                 "kabupaten_bps": "kabupaten_kota",
-                "dampak_per_100k": "skor_alternatif_b",
-                "rank_a": "peringkat_alt_a",
-                "rank_b": "peringkat_alt_b",
+                "dampak_per_100k": "skor_dampak_100rb",
+                "rank_freq": "peringkat_frekuensi",
+                "rank_impact": "peringkat_dampak",
             }
         )
         st.download_button(
@@ -1558,15 +1538,7 @@ def main() -> None:
     default_start = max(min_date, date(2022, 1, 1))
 
     with st.sidebar:
-        st.markdown(
-            "<div class='brand-lockup'>"
-            "<div class='brand-mark'>B</div>"
-            "<div><span class='brand-name'>banjir</span>"
-            "<span class='brand-tag'>JATENG · K7</span></div>"
-            "</div>",
-            unsafe_allow_html=True,
-        )
-        st.caption("PARAMETER ANALISIS")
+        st.caption("FILTER ANALISIS")
 
         date_range = st.date_input(
             "Rentang tanggal",
@@ -1590,18 +1562,15 @@ def main() -> None:
         )
 
         impact_choice = st.selectbox(
-            "Definisi dampak (Alternatif B)",
+            "Ukuran dampak per 100rb penduduk",
             options=list(IMPACT_OPTIONS.keys()),
             index=0,
             key="filter_impact",
-            help=(
-                "Indeks Komposit Terstandar menyetarakan skala korban jiwa, rumah rusak, "
-                "dan rumah terendam per 100.000 penduduk (x / max × 100)."
-            ),
         )
+        st.caption(IMPACT_OPTIONS[impact_choice])
 
         top_n = st.slider(
-            "Jumlah teratas (Top-N)",
+            "Jumlah wilayah prioritas (Top-N)",
             min_value=3,
             max_value=15,
             value=5,
@@ -1646,20 +1615,20 @@ def main() -> None:
     agg = aggregate_by_region(df_filtered, df_pop, impact_choice, selected_kab=selected_kab)
     agg_ranked = enrich_with_ranks_and_status(agg, top_n=top_n)
 
-    top_b_rec = get_top_regions(agg_ranked, "dampak_per_100k", top_n)
-    rt_share = float(top_b_rec["rumah_terendam"].sum()) / max(float(agg["rumah_terendam"].sum()), 1.0) * 100.0
-    rr_share = float(top_b_rec["rumah_rusak"].sum()) / max(float(agg["rumah_rusak"].sum()), 1.0) * 100.0
-    kj_share = float(top_b_rec["korban_jiwa"].sum()) / max(float(agg["korban_jiwa"].sum()), 1.0) * 100.0
-    ev_share = float(top_b_rec["jumlah_kejadian"].sum()) / max(float(agg["jumlah_kejadian"].sum()), 1.0) * 100.0
+    top_impact_rec = get_top_regions(agg_ranked, "dampak_per_100k", top_n)
+    rt_share = float(top_impact_rec["rumah_terendam"].sum()) / max(float(agg["rumah_terendam"].sum()), 1.0) * 100.0
+    rr_share = float(top_impact_rec["rumah_rusak"].sum()) / max(float(agg["rumah_rusak"].sum()), 1.0) * 100.0
+    kj_share = float(top_impact_rec["korban_jiwa"].sum()) / max(float(agg["korban_jiwa"].sum()), 1.0) * 100.0
+    ev_share = float(top_impact_rec["jumlah_kejadian"].sum()) / max(float(agg["jumlah_kejadian"].sum()), 1.0) * 100.0
 
-    # Compact hero header row (Cairn Lab style)
+    # Compact hero header row
     h_left, h_right = st.columns([3.0, 1.0], vertical_alignment="center")
     with h_left:
         st.markdown(
             "<div class='hero-title'>Prioritas Mitigasi Banjir Jawa Tengah</div>"
             f"<p class='hero-subtitle'>{len(agg_ranked)} kabupaten/kota · "
             f"{fmt_int(len(df_filtered))} kejadian banjir ({tgl_awal} s.d. {tgl_akhir}) · "
-            "Perbandingan Alternatif A, B, dan C</p>",
+            "Membandingkan pendekatan frekuensi kejadian, dampak per 100.000 penduduk, dan alokasi merata</p>",
             unsafe_allow_html=True,
         )
     with h_right:
@@ -1672,11 +1641,11 @@ def main() -> None:
                 "rumah_rusak",
                 "rumah_terendam",
                 "dampak_per_100k",
-                "rank_a",
-                "rank_b",
+                "rank_freq",
+                "rank_impact",
                 "status_prioritas",
             ]
-        ].sort_values("rank_b")
+        ].sort_values("rank_impact")
         st.download_button(
             label="Unduh Ringkasan CSV",
             data=export_quick.to_csv(index=False).encode("utf-8"),
@@ -1685,7 +1654,7 @@ def main() -> None:
             width="stretch",
         )
 
-    # 4 Bordered KPI cards with embedded quarterly sparklines (Cairn Lab signature row)
+    # 4 Bordered KPI cards with embedded quarterly sparklines
     spark = compute_sparkline_series(df_filtered)
     total_kejadian = len(df_filtered)
     total_rusak = int(df_filtered["rumah_rusak"].sum())
@@ -1744,8 +1713,8 @@ def main() -> None:
     tab_map, tab_rank, tab_sens, tab_trend, tab_data, tab_meta = st.tabs(
         [
             "Peta & Profil Wilayah",
-            "Peringkat (A vs B)",
-            "Alternatif C & Sensitivitas",
+            "Frekuensi vs Dampak",
+            "Efisiensi vs Merata & Sensitivitas",
             "Tren & Validasi Jateng",
             "Data Kejadian",
             "Asal & Mutu Data",
@@ -1767,26 +1736,26 @@ def main() -> None:
             with r_left:
                 st.markdown(
                     "<p class='card-title'>Peringkat 35 Kabupaten/Kota Jawa Tengah</p>"
-                    "<p class='card-subtitle'>Sorotan oranye menandai wilayah Top-N sesuai metrik aktif.</p>",
+                    "<p class='card-subtitle'>Sorotan oranye menandai wilayah Top-N sesuai pendekatan aktif.</p>",
                     unsafe_allow_html=True,
                 )
             with r_right:
                 metrik_ranking = st.segmented_control(
                     "Metrik grafik peringkat",
-                    options=["Alternatif B (Dampak)", "Alternatif A (Kejadian)"],
-                    default="Alternatif B (Dampak)",
+                    options=["Dampak / 100rb", "Frekuensi Kejadian"],
+                    default="Dampak / 100rb",
                     selection_mode="single",
                     required=True,
                     label_visibility="collapsed",
                 )
 
-            if metrik_ranking == "Alternatif A (Kejadian)":
+            if metrik_ranking == "Frekuensi Kejadian":
                 sort_col = "jumlah_kejadian"
                 x_label = "Jumlah Kejadian Banjir"
             else:
                 sort_col = "dampak_per_100k"
                 x_label = (
-                    "Indeks Komposit Terstandar (0–100)"
+                    "Indeks Komposit (0–100)"
                     if impact_choice == COMPOSITE_OPTION
                     else f"Dampak Banjir per 100.000 Penduduk ({impact_choice})"
                 )
@@ -1833,7 +1802,7 @@ def main() -> None:
         render_comparison_section(agg, top_n=top_n, impact_choice=impact_choice)
 
     with tab_sens:
-        render_alternative_c_and_sensitivity(
+        render_equity_and_sensitivity(
             df_raw=df_raw,
             df_pop=df_pop,
             agg=agg,
@@ -1884,7 +1853,7 @@ def main() -> None:
             )
             apply_editorial_plotly_theme(fig_trend)
             fig_trend.update_traces(
-                fillcolor="rgba(224, 109, 51, 0.16)",
+                fillcolor="rgba(217, 93, 36, 0.14)",
                 line=dict(width=2.4),
                 marker=dict(size=6, color=ACCENT_ORANGE),
             )
