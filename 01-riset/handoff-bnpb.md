@@ -1,36 +1,39 @@
-# Handoff & Catatan Teknis: Data BNPB Banjir & Tanah Longsor Jawa Tengah
+# Handoff & Catatan Teknis: Data BNPB Banjir Jawa Tengah (2022–2026)
 
-**Tanggal Handoff**: 2026-11-29  
+**Tanggal Penarikan Data**: 2026-11-29  
+**Pembaruan Fokus Banjir**: 2026-12-04 (branch `feat/fokus-banjir`)  
 **Sumber Data**: [Tabel Pencarian Data Bencana BNPB](https://gis.bnpb.go.id/databencana/tabel/pencarian.php)
 
 ## Ringkasan Sumber Data
-Data kejadian banjir dan tanah longsor di Provinsi Jawa Tengah (periode 2022–2026) diambil langsung melalui permintaan `POST` ke halaman tabel pencarian BNPB tanpa memerlukan Selenium atau token sesi. Karena server tidak menyediakan filter provinsi, pengambilan dilakukan per tahun untuk seluruh Indonesia lalu difilter di Python pada kolom `provinsi == "JAWA TENGAH"`.
+Data kejadian **banjir** di Provinsi Jawa Tengah (periode 2022–2026) diambil langsung melalui permintaan `POST` ke halaman tabel pencarian BNPB tanpa memerlukan Selenium atau token sesi. Karena server tidak menyediakan filter provinsi, pengambilan dilakukan per tahun untuk seluruh Indonesia (`s_kejadian = BANJIR`) lalu difilter di Python pada kolom `provinsi == "JAWA TENGAH"`.
 
 Field form `POST`:
-- `s_kejadian`: `BANJIR` atau `TANAH LONGSOR`
+- `s_kejadian`: `BANJIR`
 - `tgl_awal`: `MM/DD/YYYY` (contoh `01/01/2022`)
 - `tgl_akhir`: `MM/DD/YYYY` (contoh `12/31/2022`)
 - `submit`: `Cari`
 
-Hasil uji coba pada 29 November 2026 (periode 1 Jan 2022 – 29 Nov 2026) menghasilkan **952 kejadian** di Jawa Tengah:
-- **Banjir**: 587 kejadian (2022: 184, 2023: 98, 2024: 80, 2025: 151, 2026 s.d. Nov: 74)
-- **Tanah Longsor**: 365 kejadian (2022: 147, 2023: 129, 2024: 19, 2025: 45, 2026 s.d. Nov: 25)
+Hasil penarikan pada **29 November 2026** (mencakup tanggal kejadian aktual **`2022-01-06` s.d. `2026-10-31`**) menghasilkan **587 baris mentah banjir** di Jawa Tengah. Setelah pembersihan dan deduplikasi melalui `scripts/fetch_bnpb.py`, dataset final `data/bnpb_jateng_banjir.csv` berisi **586 kejadian banjir bersih** di seluruh **35 kabupaten/kota**:
+- `2022`: 184 kejadian
+- `2023`: 97 kejadian *(1 baris duplikat pasti dibuang dari 98 baris mentah)*
+- `2024`: 80 kejadian
+- `2025`: 151 kejadian
+- `2026` (s.d. 31 Oktober 2026; bulan Agustus–September tidak ada catatan): 74 kejadian
 
-## Catatan Kualitas Data & Status Verifikasi
-Tindak lanjut terhadap dua butir yang sebelumnya terbuka:
-1. **Definisi Indikator Dampak untuk Alternatif B** *(Sudah dievaluasi; siap dipilih di dashboard)*:
-   - Tabel BNPB memuat kolom `meninggal`, `hilang`, `terluka`, `rumah_rusak`, `rumah_terendam`, dan `fasum_rusak`, namun **tidak** memuat kolom jumlah korban terdampak/mengungsi secara eksplisit sebagaimana disebut di `README.md`.
-   - Hasil validasi terhadap `data/sampel/2022 Data Banjir.csv` dan `2023 Data Banjir.csv` (Portal Data Jateng) menunjukkan dataset Jateng juga **tidak** memuat kolom korban terdampak/mengungsi, hanya mencakup bencana banjir (tanpa tanah longsor), dan hanya tersedia untuk tahun 2022–2023. Oleh karena itu, `data/sampel/` paling tepat digunakan sebagai **validasi silang kerusakan banjir 2022–2023**, bukan pengganti dataset BNPB.
-   - Uji sensitivitas menunjukkan penjumlahan mentah (`korban_jiwa + rumah_rusak + rumah_terendam`) didominasi lebih dari 98% oleh `rumah_terendam` (puluhan hingga ratusan ribu unit), sehingga menenggelamkan komponen korban jiwa dan wilayah rawan longsor seperti Kabupaten Banjarnegara.
-   - Untuk mengatasi bias skala antar-komponen tersebut, dashboard kini menyediakan opsi **`Indeks Komposit Terstandar (Korban + Rumah Rusak + Rumah Terendam)`** (normalisasi Min-Max 0–100 per komponen per 100.000 penduduk dengan bobot setara), di samping opsi penjumlahan langsung dan per-komponen, serta tab **Sensitivitas & Alternatif C** untuk membandingkan peringkat lintas definisi.
-2. **Anomali Tanah Longsor Tahun 2024** *(Sudah diverifikasi ke sumber BNPB)*:
-   - Pengecekan ulang langsung ke `gis.bnpb.go.id/databencana/tabel/pencarian.php` memastikan bahwa `scripts/fetch_bnpb.py` tidak melakukan pemotongan data: pada portal `pencarian.php`, catatan `TANAH LONGSOR` skala **nasional** memang turun drastis dari **684 baris (2022)** dan **608 baris (2023)** menjadi **212 baris (2024)**, **246 baris (2025)**, dan **115 baris (2026 s.d. Nov)** (sedangkan `BANJIR` tetap stabil di 1.265–1.702 baris/tahun).
-   - Sebagai pembanding, laporan resmi BNPB tahun 2024 mencatat **933 kejadian tanah longsor secara nasional**, dan BPBD Kabupaten Magelang sendiri mencatat **156 kejadian tanah longsor pada 2024**. Dengan demikian, angka 19 kejadian tanah longsor Jateng pada 2024 di `pencarian.php` mencerminkan **keterbatasan kelengkapan input/sinkronisasi pada tabel pencarian GIS BNPB mulai 2024**, bukan kondisi riil di lapangan.
-   - Hasil analisis rinci, perbandingan Alternatif A vs B vs C, dan rekomendasi prioritas didokumentasikan di [`01-riset/analisis-prioritas-dan-validasi.md`](analisis-prioritas-dan-validasi.md).
-
-Hal teknis pembersihan data yang diterapkan:
-- Sel kosong pada kolom numerik (`meninggal`, `hilang`, `terluka`, `rumah_rusak`, `rumah_terendam`, `fasum_rusak`) dikonversi menjadi `0` (integer).
-- Kolom `kode_identitas` dan `penyebab` banyak bernilai kosong pada periode terbaru sehingga tidak dijadikan kunci analisis.
-- Kolom `lokasi` dirapikan dari karakter baris baru (`\n` / `\r\n`) dan spasi berlebih.
-- Penggabungan (*join*) dengan data penduduk BPS wajib menggunakan `id_kabupaten` (kode wilayah BPS 4 digit, misalnya `3376` Kota Tegal dan `3328` Kabupaten Tegal) agar tidak tertukar antara kabupaten dan kota bernama sama.
-- Data tahun 2026 hanya mencakup periode hingga akhir November 2026 sehingga perbandingan antar-tahun perlu disertai catatan ketidaklengkapan tahun berjalan.
+## Catatan Kualitas Data & Pembersihan
+1. **Keputusan Pemfokusan ke Banjir Saja**:
+   - Sebelumnya proyek mencakup banjir dan tanah longsor, namun audit data (`01-riset/audit-proyek.md`) menunjukkan tabel `pencarian.php` BNPB mengalami penurunan tajam cakupan input `TANAH LONGSOR` sejak 2024, sementara dataset pembanding Portal Data Jateng (`data/sampel/`) juga hanya mencakup banjir.
+   - Dengan memfokuskan ruang lingkup ke **banjir saja**, tren data tahunan BNPB jauh lebih stabil (1.265–1.702 kejadian/tahun secara nasional; 80–184/tahun di Jawa Tengah) dan 100% selaras dengan `data/sampel/`.
+2. **Audit Duplikasi & Aturan Deduplikasi (`bersihkan_banjir`)**:
+   - Dari 587 baris banjir mentah, tidak ada duplikat baris identik penuh, tetapi terdapat **7 `kode_identitas` ganda**.
+   - Pemeriksaan manual satu per satu menunjukkan **6 pasangan adalah sub-kejadian sah** pada tanggal yang sama dengan kecamatan/desa atau besaran dampak berbeda (Cilacap `2022-04-20`, Banyumas `2022-06-26`, Brebes `2022-11-18` & `2025-01-20`, Pati `2023-02-24`, Tegal `2023-01-04`), sedangkan **1 pasangan adalah duplikat pasti**: `3307 101 2023 01 04 1` (Kab. Wonosobo, `2023-01-04`, sama-sama mencatat `rumah_terendam = 33`, namun satu baris kosong pada `lokasi` dan `penyebab`).
+   - Aturan deduplikasi di `scripts/fetch_bnpb.py` hanya membuang duplikat yang identik pada kombinasi `(kode_identitas, id_kabupaten, tanggal, kejadian, seluruh kolom angka)` dengan tetap mempertahankan baris yang memiliki `lokasi`/`penyebab` paling lengkap.
+3. **Definisi Operasional Indikator Dampak (Alternatif B)**:
+   - Tabel BNPB memuat `meninggal`, `hilang`, `terluka`, `rumah_rusak`, `rumah_terendam`, dan `fasum_rusak`, tetapi **tidak** menyediakan kolom jumlah korban terdampak/mengungsi.
+   - Dataset pembanding `data/sampel/2022 Data Banjir.csv` dan `2023 Data Banjir.csv` juga tidak memuat kolom korban jiwa/mengungsi sehingga tepat digunakan sebagai validasi silang kerusakan rumah banjir 2022–2023.
+   - Penjumlahan mentah (`korban_jiwa + rumah_rusak + rumah_terendam`) didominasi **99,26%** oleh `rumah_terendam`. Karena itu, `dashboard/app.py` menggunakan **`Indeks Komposit Terstandar`** berupa rata-rata skala proporsional terhadap maksimum (`x / max × 100`) dari `korban_per_100k`, `rusak_per_100k`, dan `terendam_per_100k`.
+4. **Pembersihan Teknis Lainnya**:
+   - Sel kosong pada kolom numerik (`meninggal`, `hilang`, `terluka`, `rumah_rusak`, `rumah_terendam`, `fasum_rusak`) dikonversi ke `0` (integer).
+   - Kolom `kabupaten` dinormalisasi menjadi huruf kapital seragam, serta `lokasi` dan `penyebab` dibersihkan dari karakter baris baru (`\n` / `\r\n`) dan spasi berlebih.
+   - Penggabungan (*join*) dengan data penduduk wajib menggunakan `id_kabupaten` (kode wilayah BPS 4 digit, misalnya `3376` Kota Tegal dan `3328` Kabupaten Tegal).
+   - Berkas lama `data/bnpb_jateng_banjir_longsor.csv` dan `bnpb_jateng_banjir_longsor.csv` belum dihapus sesuai aturan `AGENTS.md` (menunggu izin eksplisit tim), namun tidak lagi digunakan sebagai sumber utama.

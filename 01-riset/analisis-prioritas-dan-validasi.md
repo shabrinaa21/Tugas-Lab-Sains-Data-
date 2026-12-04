@@ -1,78 +1,93 @@
-# Analisis Prioritas Wilayah, Sensitivitas Indikator, dan Validasi Data (2022–2026)
+# Analisis Prioritas Wilayah Mitigasi Banjir, Sensitivitas Indikator, dan Validasi Data (2022–2026)
 
-**Tanggal Analisis**: 2026-11-29  
+**Tanggal Pembaruan Analisis**: 2026-12-04 (fokus banjir saja, branch `feat/fokus-banjir`)  
 **Dataset Utama**:
-- Kejadian & dampak bencana BNPB (`data/bnpb_jateng_banjir_longsor.csv`, 952 baris: 587 banjir, 365 tanah longsor; periode `2022-01-01` s.d. akhir November 2026).
-- Jumlah penduduk 35 kabupaten/kota Jawa Tengah (`data/penduduk_jateng_bps.csv`, Kepmendagri No. 300.2.2-2138 Tahun 2025 dengan kode wilayah BPS `3301`–`3376`).
-- Data pembanding banjir Portal Data Jateng (`data/sampel/2022 Data Banjir.csv` dan `data/sampel/2023 Data Banjir.csv`).
+- Kejadian & dampak banjir BNPB: `data/bnpb_jateng_banjir.csv` (**586 kejadian banjir bersih** di seluruh **35 kabupaten/kota**; tanggal kejadian aktual `2022-01-06` s.d. `2026-10-31`, ditarik `2026-11-29`).
+- Jumlah penduduk 35 kabupaten/kota Jawa Tengah: `data/penduduk_jateng_bps.csv` (Kepmendagri No. 300.2.2-2138 Tahun 2025 dengan kode wilayah BPS `3301`–`3376`).
+- Data pembanding banjir Portal Data Jateng: `data/sampel/2022 Data Banjir.csv` dan `data/sampel/2023 Data Banjir.csv`.
 
 ---
 
-## 1. Verifikasi Anomali Tanah Longsor 2024 & Kualitas Data
+## 1. Gambaran Umum & Kualitas Data Banjir (2022–2026)
 
-### A. Anomali `TANAH LONGSOR` 2024 pada Portal GIS BNPB
-Pengujian langsung melalui permintaan `POST` ke `https://gis.bnpb.go.id/databencana/tabel/pencarian.php` untuk seluruh Indonesia menunjukkan:
+### A. Distribusi Tahunan & Total Dampak Banjir Jawa Tengah
+Total beban banjir Jawa Tengah pada `data/bnpb_jateng_banjir.csv` (586 kejadian bersih):
+- **Sebaran tahunan**: `2022` (184), `2023` (97), `2024` (80), `2025` (151), `2026 s.d. 31 Okt` (74).
+- **Total dampak**: **100 korban jiwa** (59 meninggal, 2 hilang, 39 terluka), **6.471 rumah rusak**, **884.430 rumah terendam**, dan **231 fasilitas umum rusak**.
+- **Catatan kelengkapan 2026**: Data tahun 2026 baru memuat kejadian hingga `2026-10-31` (bulan Agustus–September 2026 kosong), sehingga perbandingan tahunan wajib disertai uji sensitivitas tahun penuh (`2022–2025`).
 
-| Tahun | Banjir (Nasional `<tr>` data) | Banjir (Jateng) | Tanah Longsor (Nasional `<tr>` data) | Tanah Longsor (Jateng) |
-| --- | ---: | ---: | ---: | ---: |
-| 2022 | 1.573 | 184 | 684 | 147 |
-| 2023 | 1.265 | 98 | 608 | 129 |
-| 2024 | 1.510 | 80 | **212** | **19** |
-| 2025 | 1.702 | 151 | **246** | **45** |
-| 2026 (s.d. Nov) | 626 | 74 | 115 | 25 |
-
-- Skrip `scripts/fetch_bnpb.py` menarik seluruh baris yang tersedia di halaman tersebut tanpa pemotongan; pengulangan query dengan `s_kejadian=""` (semua jenis bencana) pada Q1 2024 juga menghasilkan jumlah `TANAH LONGSOR` yang sama (67 nasional, 12 Jateng).
-- Secara nasional, publikasi resmi BNPB untuk tahun 2024 mencatat **933 kejadian tanah longsor** (jauh di atas 212 baris pada tabel `pencarian.php`), sementara BPBD Kabupaten Magelang mencatat 156 kejadian tanah longsor sepanjang 2024.
-- **Kesimpulan**: Penurunan tajam data `TANAH LONGSOR` tahun 2024 (dan masih rendahnya cakupan 2025) bersumber dari **ketidaklengkapan input/sinkronisasi pada tabel pencarian `gis.bnpb.go.id`**, sehingga perbandingan tren tahunan wajib disertai catatan kehati-hatian dan uji sensitivitas tanpa 2024/2026.
-
-### B. Outlier Pencatatan `rumah_rusak` Tunggal
-Beberapa kejadian banjir mencatat angka `rumah_rusak` sangat tinggi dalam satu baris:
-- **Kota Pekalongan** (`2024-01-10`, Banjir): `rumah_rusak = 2.215`, `rumah_terendam = 0`, `korban_jiwa = 0`.
-- **Kabupaten Rembang** (`2022-10-14`, Banjir): `rumah_rusak = 1.881`, `rumah_terendam = 1.880`, `korban_jiwa = 0`.
-- **Kabupaten Tegal** (`2026-02-02`, Tanah Longsor): `rumah_rusak = 691`, `rumah_terendam = 0`, `korban_jiwa = 0`.
+### B. Audit Duplikasi & Outlier Pencatatan Tunggal
+- **Deduplikasi**: Dari 587 baris banjir mentah, dibuang **1 duplikat pasti** (`3307 101 2023 01 04 1`, Kab. Wonosobo `2023-01-04`, `rumah_terendam = 33`, baris tanpa keterangan lokasi/penyebab). Enam pasangan `kode_identitas` ganda lainnya tetap dipertahankan karena merekam kecamatan/dampak yang berbeda.
+- **Outlier `rumah_rusak` tunggal**:
+  - **Kota Pekalongan** (`2024-01-10`): `rumah_rusak = 2.215`, `rumah_terendam = 0`, `korban_jiwa = 0`.
+  - **Kabupaten Rembang** (`2022-10-14`): `rumah_rusak = 1.881`, `rumah_terendam = 1.880`, `korban_jiwa = 0`.
+  - **Kabupaten Pati** (`2022-11-30`): `rumah_rusak = 632`, `rumah_terendam = 4.219`, `korban_jiwa = 9`.
+- **Kejadian `rumah_terendam` masif tunggal**:
+  - **Kabupaten Cilacap** (`2025-10-12`): `65.094` rumah terendam.
+  - **Kota Semarang** (`2024-03-13`): `48.250` rumah terendam.
+  - **Kabupaten Kudus** (`2022-12-31`): `44.713` rumah terendam.
+  - **Kabupaten Demak** (`2024-03-13` & `2022-12-31`): `40.354` dan `39.240` rumah terendam.
 
 ### C. Validasi Silang terhadap Dataset Portal Data Jateng (`data/sampel/`)
 Seluruh 35 kabupaten/kota pada `2022 Data Banjir.csv` dan `2023 Data Banjir.csv` berhasil dipetakan ke kode BPS `data/penduduk_jateng_bps.csv` tanpa ada wilayah yang tidak cocok:
-- **Tahun 2022 (Banjir)**: Dataset Jateng mencatat **6.096** unit rumah rusak (Berat: 611, Sedang: 869, Ringan: 4.616) dan belum memuat kategori `Rumah Terendam`; sementara BNPB mencatat **3.087** `rumah_rusak` dan **222.949** `rumah_terendam`.
-- **Tahun 2023 (Banjir)**: Dataset Jateng mencatat **2.874** unit rumah rusak (Berat: 210, Sedang: 257, Ringan: 2.407) dan **42.301** `Rumah Terendam`; sementara BNPB mencatat **87** `rumah_rusak` dan **100.172** `rumah_terendam` (beberapa kabupaten identik persis seperti Kabupaten Pekalongan: 6 rumah rusak dan 3.703 rumah terendam di kedua sumber, sementara Demak berbeda tajam).
-- **Kesimpulan**: Kedua sumber menggunakan definisi/cakupan pelaporan lapangan yang berbeda; `data/sampel/` juga tidak memuat korban terdampak/mengungsi maupun kejadian tanah longsor, sehingga tepat diposisikan sebagai **validasi silang banjir 2022–2023** sementara basis analisis utama 2022–2026 tetap menggunakan BNPB.
+- **Tahun 2022**: Portal Jateng mencatat **6.096** unit rumah rusak (Berat: 611, Sedang: 869, Ringan: 4.616) dan belum mencatat kategori `Rumah Terendam`; sementara BNPB mencatat **3.087** `rumah_rusak` dan **222.949** `rumah_terendam`.
+- **Tahun 2023**: Portal Jateng mencatat **2.874** unit rumah rusak (Berat: 210, Sedang: 257, Ringan: 2.407) dan **42.301** `Rumah Terendam`; sementara BNPB bersih mencatat **87** `rumah_rusak` dan **100.139** `rumah_terendam`.
+- **Kesimpulan**: Kedua sumber memiliki cakupan dan metode klasifikasi kerusakan yang berbeda, serta `data/sampel/` hanya tersedia untuk tahun 2022–2023 tanpa data korban jiwa. Dengan demikian, `data/sampel/` diposisikan sebagai **validasi silang banjir 2022–2023**, sementara basis analisis utama 2022–2026 menggunakan BNPB.
 
 ---
 
-## 2. Perbandingan Alternatif A, Alternatif B, dan Alternatif C (2022–2026)
+## 2. Perbandingan Alternatif A, Alternatif B, dan Alternatif C (Banjir 2022–2026)
 
-### A. Alternatif A (Top 5 Jumlah Kejadian Terbanyak)
-1. **Kabupaten Cilacap** — 75 kejadian (47 banjir, 28 longsor)
-2. **Kabupaten Brebes** — 62 kejadian (35 banjir, 27 longsor)
-3. **Kota Semarang** — 58 kejadian (35 banjir, 23 longsor)
-4. **Kabupaten Grobogan** — 50 kejadian (47 banjir, 3 longsor)
-5. **Kabupaten Banyumas** — 48 kejadian (23 banjir, 25 longsor)
+### A. Alternatif A (Top 5 Jumlah Kejadian Banjir Terbanyak)
+1. **Kabupaten Cilacap** — 47 kejadian (1 korban jiwa; 244 rumah rusak; 112.351 rumah terendam)
+2. **Kabupaten Grobogan** — 47 kejadian (6 korban jiwa; 170 rumah rusak; 94.182 rumah terendam)
+3. **Kota Semarang** — 35 kejadian (18 korban jiwa; 28 rumah rusak; 94.033 rumah terendam)
+4. **Kabupaten Brebes** — 35 kejadian (5 korban jiwa; 136 rumah rusak; 49.578 rumah terendam)
+5. **Kabupaten Pati** — 34 kejadian (9 korban jiwa; 793 rumah rusak; 33.957 rumah terendam)
 
-**Stabilitas**: Kelima wilayah di atas **tetap sama persis** pada Top 5 baik untuk rentang 2022–2026, tahun penuh 2022–2025, maupun saat tahun anomali 2024 dan 2026 dikeluarkan (`2022, 2023, 2025`).
+**Stabilitas periode**: Kelima wilayah di atas **konsisten bertahan pada Top 5** baik untuk rentang penuh `2022–2026` (586 kejadian) maupun saat tahun berjalan 2026 dikeluarkan (`2022–2025`, 512 kejadian).
 
-### B. Sensitivitas Alternatif B (Dampak per 100.000 Penduduk)
-Peringkat Top 5 Alternatif B sangat bergantung pada definisi indikator dampak:
+### B. Sensitivitas Alternatif B (Dampak Banjir per 100.000 Penduduk)
+Peringkat Top 5 Alternatif B bergantung pada definisi indikator dampak yang dipakai:
 
 | Definisi Alternatif B | Peringkat 1 | Peringkat 2 | Peringkat 3 | Peringkat 4 | Peringkat 5 | Catatan Teknis |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Penjumlahan langsung** (`Korban + Rumah Rusak + Rumah Terendam` / 100rb) | Kab. Demak | Kota Pekalongan | Kab. Kudus | Kab. Grobogan | Kab. Kendal | >98% skor ditentukan `rumah_terendam`; hanya menangkap 8,7% korban jiwa se-Jateng. |
-| **Korban + Rumah Rusak** / 100rb | Kota Pekalongan | Kab. Rembang | Kab. Pati | Kab. Tegal | Kab. Banjarnegara | Didominasi outlier `rumah_rusak` banjir tunggal (Kota Pekalongan & Rembang). |
-| **Korban Jiwa saja** (`M+H+L` / 100rb) | Kab. Banjarnegara | Kab. Cilacap | Kota Salatiga | Kab. Pekalongan | Kab. Kudus | Menangkap wilayah rawan longsor mematikan, namun mengabaikan kerusakan rumah banjir masif. |
-| **Indeks Komposit Terstandar** (rata-rata Min-Max 0–100 dari `Korban/100rb`, `Rumah Rusak/100rb`, `Rumah Terendam/100rb`) | **Kota Pekalongan** (60,0) | **Kab. Cilacap** (43,0) | **Kab. Demak** (36,2) | **Kab. Banjarnegara** (35,5) | **Kab. Pekalongan** (35,4) | Menyeimbangkan beban korban jiwa, kerusakan rumah, dan genangan banjir tanpa bias skala satuan. |
+| **Indeks Komposit Terstandar** *(rata-rata skala proporsional terhadap maksimum `x / max × 100` dari Korban/100rb, Rusak/100rb, Terendam/100rb)* | **Kota Pekalongan** (59,98) | **Kab. Kudus** (52,08) | **Kab. Demak** (42,29) | **Kota Semarang** (42,26) | **Kab. Grobogan** (26,78) | Menyeimbangkan beban korban jiwa, kerusakan rumah, dan genangan banjir tanpa bias skala satuan. |
+| **Penjumlahan langsung** (`Korban + Rumah Rusak + Rumah Terendam` / 100rb) | Kab. Demak (13.112,22) | Kota Pekalongan (11.169,60) | Kab. Kudus (7.367,33) | Kab. Grobogan (6.203,79) | Kab. Kendal (5.774,01) | **99,26%** skor ditentukan `rumah_terendam`; hanya menangkap 23,0% korban jiwa banjir se-Jateng. |
+| **Korban + Rumah Rusak** / 100rb | Kota Pekalongan (697,31) | Kab. Rembang (302,03) | Kab. Pati (57,87) | Kab. Pekalongan (16,73) | Kab. Purbalingga (14,18) | Didominasi outlier `rumah_rusak` tunggal (Kota Pekalongan & Rembang); hanya menangkap 12,4% rumah terendam. |
+| **Rumah Terdampak** (`Rusak + Terendam` / 100rb) | Kab. Demak (13.111,90) | Kota Pekalongan (11.169,60) | Kab. Kudus (7.366,08) | Kab. Grobogan (6.203,39) | Kab. Kendal (5.773,82) | Identik dengan penjumlahan langsung karena dominasi `rumah_terendam`. |
+| **Rumah Rusak Saja** / 100rb | Kota Pekalongan (697,31) | Kab. Rembang (302,03) | Kab. Pati (57,22) | Kab. Pekalongan (16,44) | Kab. Purbalingga (13,71) | Mengabaikan skala genangan luas dan korban jiwa. |
+| **Korban Jiwa Saja** (`M+H+L` / 100rb) | Kab. Kudus (1,25) | Kota Semarang (1,06) | Kab. Pati (0,65) | Kab. Pemalang (0,62) | Kab. Purbalingga (0,47) | Menangkap risiko fatalitas banjir, tetapi mengabaikan kerusakan dan genangan rumah masif. |
+
+**Stabilitas periode Alternatif B (`Indeks Komposit Terstandar`)**:
+- Pada `2022–2026`: **Kota Pekalongan, Kab. Kudus, Kab. Demak, Kota Semarang, Kab. Grobogan**.
+- Pada tahun penuh `2022–2025`: **Kab. Kudus, Kota Pekalongan, Kota Semarang, Kab. Demak, Kab. Pati** (4 dari 5 wilayah identik; posisi ke-5 bergeser antara Kab. Grobogan dan Kab. Pati karena kejadian banjir 2026).
 
 ### C. Evaluasi terhadap Alternatif C (Alokasi Merata 35 Kabupaten/Kota)
-Jika anggaran/fokus mitigasi dibagi rata ke 35 kabupaten/kota (**Alternatif C**), porsi perhatian untuk 5 wilayah hanya **5/35 = 14,29%**. Padahal data BNPB 2022–2026 menunjukkan konsentrasi risiko yang sangat timpang:
-- **Top 5 Alternatif A** (14,29% wilayah) menyumbang **30,8%** total kejadian (`293/952`), **34,0%** korban jiwa (`145/426`), dan **40,4%** rumah terendam (`357.384/884.492`).
-- **Top 5 Alternatif B (Penjumlahan langsung)** menyumbang **47,4%** rumah terendam (`419.659/884.492`), namun hanya **8,7%** korban jiwa (`37/426`).
-- **Top 5 Alternatif B (Indeks Komposit Terstandar)** menyumbang **48,4%** korban jiwa (`206/426`), **35,8%** rumah rusak (`3.406/9.508`), dan **39,4%** rumah terendam (`348.563/884.492`).
+Jika anggaran mitigasi dibagi rata ke seluruh 35 kabupaten/kota (**Alternatif C**), porsi untuk 5 wilayah hanya **5/35 = 14,29%**. Data banjir BNPB 2022–2026 menunjukkan konsentrasi risiko yang sangat timpang:
 
-Dengan demikian, **Alternatif C tidak efisien** karena membagi sumber daya secara seragam pada wilayah berisiko rendah sekaligus mengencerkan intervensi di kantong-kantong bencana utama.
+| Pendekatan (5 dari 35 Wilayah = 14,29%) | Pangsa Kejadian Banjir | Pangsa Korban Jiwa | Pangsa Rumah Rusak | Pangsa Rumah Terendam |
+| --- | ---: | ---: | ---: | ---: |
+| **Alternatif C (Alokasi Merata)** | 14,3% | 14,3% | 14,3% | 14,3% |
+| **Alternatif A (Top 5 Kejadian)** | **33,8%** (`198/586`) | **39,0%** (`39/100`) | 21,2% (`1.371/6.471`) | 43,4% (`384.101/884.430`) |
+| **Alternatif B — Penjumlahan Langsung** | 20,6% (`121/586`) | 23,0% (`23/100`) | 39,0% (`2.526/6.471`) | 47,4% (`419.659/884.430`) |
+| **Alternatif B — Indeks Komposit Terstandar** | 23,9% (`140/586`) | **39,0%** (`39/100`) | **39,3%** (`2.543/6.471`) | **50,9%** (`450.525/884.430`) |
+
+Dengan demikian, **Alternatif C tidak efisien** karena membagi sumber daya secara seragam pada wilayah berisiko rendah sekaligus mengencerkan intervensi pada kantong banjir utama Jawa Tengah.
 
 ---
 
-## 3. Rekomendasi Teknis untuk Keputusan Kelompok
-1. **Tolak Alternatif C** karena ketimpangan beban kejadian dan dampak di Jawa Tengah sangat tinggi (5 wilayah teratas menanggung 30–47% beban provinsi).
-2. **Gunakan Alternatif B berbasis `Indeks Komposit Terstandar` yang dipadukan dengan irisan Alternatif A** ketimbang penjumlahan mentah `Korban + Rumah Rusak + Rumah Terendam`:
-   - Penjumlahan mentah berisiko mengabaikan wilayah rawan longsor dengan korban jiwa tinggi seperti **Kabupaten Banjarnegara** (60 korban jiwa, 31 longsor) dan **Kabupaten Cilacap** (75 kejadian, 98 korban jiwa).
-   - Sebaliknya, `Indeks Komposit Terstandar` per 100.000 penduduk secara bersamaan menangkap wilayah terdampak banjir pesisir/pantura berintensitas tinggi (**Kota Pekalongan**, **Kabupaten Demak**, **Kabupaten Pekalongan**) dan wilayah berisiko korban jiwa/longsor tinggi (**Kabupaten Cilacap**, **Kabupaten Banjarnegara**).
-3. Apabila kelompok menginginkan kombinasi lintas pendekatan (frekuensi tinggi sekaligus dampak tinggi per penduduk), wilayah seperti **Kabupaten Cilacap** (Top 1 Alternatif A & Top 2 Indeks Komposit) dan **Kabupaten Grobogan** (Top 4 Alternatif A & Top 4 penjumlahan dampak) menjadi kandidat irisan terkuat.
+## 3. Rekomendasi Final 5 Kabupaten/Kota Prioritas Mitigasi Banjir
+
+Berdasarkan perbandingan efisiensi cakupan beban di atas, **pendekatan yang direkomendasikan adalah Alternatif B berbasis `Indeks Komposit Terstandar`**, dengan menolak Alternatif C:
+
+1. **Kota Pekalongan** *(Skor 59,98 — Top 1 Alternatif B; 18 kejadian, 2.219 rumah rusak, 33.325 rumah terendam pada populasi 318.221 jiwa)*.
+2. **Kabupaten Kudus** *(Skor 52,08 — Top 2 Alternatif B; 14 kejadian, 11 korban jiwa, 64.659 rumah terendam pada populasi 877.821 jiwa)*.
+3. **Kabupaten Demak** *(Skor 42,29 — Top 3 Alternatif B; 26 kejadian, 4 korban jiwa, 124 rumah rusak, 164.326 rumah terendam pada populasi 1.254.204 jiwa)*.
+4. **Kota Semarang** *(Skor 42,26 — **Irisan kuat Top 3 Alternatif A & Top 4 Alternatif B**; 35 kejadian, 18 korban jiwa, 28 rumah rusak, 94.033 rumah terendam)*.
+5. **Kabupaten Grobogan** *(Skor 26,78 — **Irisan kuat Top 2 Alternatif A & Top 5 Alternatif B**; 47 kejadian, 6 korban jiwa, 170 rumah rusak, 94.182 rumah terendam)*.
+
+**Alasan pemilihan**:
+- Menargetkan **50,9% rumah terendam**, **39,3% rumah rusak**, dan **39,0% korban jiwa banjir** di Jawa Tengah hanya dengan memprioritaskan 14,29% wilayah (5 dari 35 kabupaten/kota).
+- Secara otomatis mencakup dua wilayah irisan terkuat antara frekuensi dan dampak (**Kota Semarang** dan **Kabupaten Grobogan**) sekaligus menangkap wilayah berpenduduk lebih kecil namun menanggung intensitas banjir/rob sangat berat per kapita (**Kota Pekalongan**, **Kabupaten Kudus**, dan **Kabupaten Demak**).
+- *Catatan tambahan untuk pengambil keputusan*: **Kabupaten Cilacap** (47 kejadian, 112.351 rumah terendam) dan **Kabupaten Pati** (34 kejadian, 793 rumah rusak, masuk Top 5 periode 2022–2025) layak ditempatkan sebagai kandidat prioritas lapis kedua (*watchlist*) pada fase anggaran berikutnya.

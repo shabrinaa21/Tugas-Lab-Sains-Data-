@@ -1,10 +1,11 @@
 """
-Dashboard Prioritas Wilayah Mitigasi Banjir dan Tanah Longsor di Jawa Tengah (2022–2026).
+Dashboard Prioritas Wilayah Mitigasi Banjir di Jawa Tengah (2022–2026).
 
-Membaca data kejadian bencana dari CSV lokal hasil pengambilan situs BNPB,
-data jumlah penduduk per kabupaten/kota dari BPS/Kepmendagri, serta sampel data
-banjir Portal Data Jateng (2022–2023) untuk membandingkan Alternatif A (frekuensi),
-Alternatif B (dampak per 100.000 penduduk), dan Alternatif C (alokasi merata).
+Membaca data kejadian banjir dari CSV lokal hasil pengambilan situs BNPB,
+data jumlah penduduk per kabupaten/kota (35 wilayah kode BPS), serta data
+pembanding banjir Portal Data Jateng (2022–2023) untuk membandingkan
+Alternatif A (frekuensi kejadian banjir), Alternatif B (dampak banjir per
+100.000 penduduk), dan Alternatif C (alokasi merata).
 """
 from __future__ import annotations
 
@@ -17,8 +18,8 @@ import plotly.express as px
 import streamlit as st
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_BNPB_PATH = ROOT_DIR / "data" / "bnpb_jateng_banjir_longsor.csv"
-FALLBACK_BNPB_PATH = ROOT_DIR / "bnpb_jateng_banjir_longsor.csv"
+DATA_BNPB_PATH = ROOT_DIR / "data" / "bnpb_jateng_banjir.csv"
+FALLBACK_BNPB_PATH = ROOT_DIR / "data" / "bnpb_jateng_banjir_longsor.csv"
 DATA_PENDUDUK_PATH = ROOT_DIR / "data" / "penduduk_jateng_bps.csv"
 DATA_SAMPEL_DIR = ROOT_DIR / "data" / "sampel"
 
@@ -35,7 +36,8 @@ COMPOSITE_OPTION = "Indeks Komposit Terstandar (Korban, Rusak, Terendam)"
 
 IMPACT_OPTIONS = {
     COMPOSITE_OPTION: (
-        "Rata-rata normalisasi 0–100 dari korban jiwa, rumah rusak, dan rumah terendam per 100.000 penduduk"
+        "Rata-rata skala proporsional terhadap maksimum 0–100 (x / max × 100) "
+        "dari korban jiwa, rumah rusak, dan rumah terendam per 100.000 penduduk"
     ),
     "Korban + Rumah Rusak + Rumah Terendam": (
         "meninggal + hilang + terluka + rumah_rusak + rumah_terendam"
@@ -49,12 +51,11 @@ IMPACT_OPTIONS = {
 SENSITIVITY_PERIODS = {
     "Semua Tahun (2022–2026)": None,
     "Tahun Penuh (2022–2025)": {2022, 2023, 2024, 2025},
-    "Tanpa Anomali 2024 & 2026": {2022, 2023, 2025},
 }
 
 
 def resolve_bnpb_path() -> Path:
-    """Kembalikan lokasi berkas CSV BNPB yang tersedia."""
+    """Kembalikan lokasi berkas CSV banjir BNPB yang tersedia."""
     if DATA_BNPB_PATH.exists():
         return DATA_BNPB_PATH
     return FALLBACK_BNPB_PATH
@@ -62,15 +63,17 @@ def resolve_bnpb_path() -> Path:
 
 @st.cache_data
 def load_bencana(csv_path: str) -> pd.DataFrame:
-    """Muat dan bersihkan data kejadian bencana BNPB dari CSV."""
+    """Muat dan bersihkan data kejadian banjir BNPB dari CSV."""
     df = pd.read_csv(csv_path, dtype={"id_kabupaten": str, "kode_identitas": str})
     df["id_kabupaten"] = df["id_kabupaten"].astype(str).str.strip()
     df["tanggal"] = pd.to_datetime(df["tanggal"], errors="coerce")
     df = df.dropna(subset=["tanggal"]).copy()
 
     df["kejadian"] = df["kejadian"].astype(str).str.strip().str.upper()
-    df["kabupaten_norm"] = df["kabupaten"].astype(str).str.strip().str.title()
     df["provinsi"] = df["provinsi"].astype(str).str.strip().str.upper()
+    df = df[(df["provinsi"] == "JAWA TENGAH") & (df["kejadian"] == "BANJIR")].copy()
+
+    df["kabupaten_norm"] = df["kabupaten"].astype(str).str.strip().str.title()
     df["lokasi"] = (
         df["lokasi"]
         .fillna("")
@@ -127,8 +130,8 @@ def normalize_jateng_name(name: str) -> str:
     return f"Kabupaten {clean.title()}"
 
 
-def _minmax_scale(series: pd.Series) -> pd.Series:
-    """Skalakan seri numerik ke rentang 0–100 berbasis nilai maksimum."""
+def _max_scale(series: pd.Series) -> pd.Series:
+    """Skalakan seri numerik secara proporsional terhadap nilai maksimum (0–100)."""
     max_val = float(series.max())
     if max_val <= 0:
         return pd.Series(0.0, index=series.index)
@@ -136,7 +139,7 @@ def _minmax_scale(series: pd.Series) -> pd.Series:
 
 
 def compute_impact_columns(agg_df: pd.DataFrame, impact_choice: str) -> pd.DataFrame:
-    """Hitung kolom total_dampak, dampak_per_100k, dan skor_b sesuai definisi pilihan."""
+    """Hitung kolom total_dampak dan dampak_per_100k sesuai definisi pilihan."""
     out = agg_df.copy()
     pop = out["jumlah_penduduk"].replace(0, pd.NA)
 
@@ -148,9 +151,9 @@ def compute_impact_columns(agg_df: pd.DataFrame, impact_choice: str) -> pd.DataF
         out["total_dampak"] = out["korban_jiwa"] + out["rumah_rusak"] + out["rumah_terendam"]
         out["dampak_per_100k"] = (
             (
-                _minmax_scale(out["korban_per_100k"])
-                + _minmax_scale(out["rusak_per_100k"])
-                + _minmax_scale(out["terendam_per_100k"])
+                _max_scale(out["korban_per_100k"])
+                + _max_scale(out["rusak_per_100k"])
+                + _max_scale(out["terendam_per_100k"])
             )
             / 3.0
         ).round(2)
@@ -176,7 +179,7 @@ def aggregate_by_region(
     impact_choice: str,
     selected_kab: list[str] | None = None,
 ) -> pd.DataFrame:
-    """Agregasi data bencana per kabupaten/kota dan gabungkan dengan data penduduk BPS."""
+    """Agregasi data banjir per kabupaten/kota dan gabungkan dengan data penduduk BPS."""
     pop_scope = df_pop.copy()
     if selected_kab:
         pop_scope = pop_scope[pop_scope["kabupaten_bps"].isin(selected_kab)].copy()
@@ -185,8 +188,6 @@ def aggregate_by_region(
         merged = pop_scope.copy()
         for col in [
             "jumlah_kejadian",
-            "kejadian_banjir",
-            "kejadian_longsor",
             "meninggal",
             "hilang",
             "terluka",
@@ -201,8 +202,6 @@ def aggregate_by_region(
             df_filtered.groupby("id_kabupaten", as_index=False)
             .agg(
                 jumlah_kejadian=("kejadian", "size"),
-                kejadian_banjir=("kejadian", lambda s: int((s == "BANJIR").sum())),
-                kejadian_longsor=("kejadian", lambda s: int((s == "TANAH LONGSOR").sum())),
                 meninggal=("meninggal", "sum"),
                 hilang=("hilang", "sum"),
                 terluka=("terluka", "sum"),
@@ -239,10 +238,10 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
     is_composite = impact_choice == COMPOSITE_OPTION
     b_metric_label = "Indeks Komposit (0–100)" if is_composite else "Dampak / 100rb"
 
-    st.subheader(f"Perbandingan Alternatif A vs Alternatif B (Top {top_n})")
+    st.subheader(f"Perbandingan Alternatif A vs Alternatif B (Top {top_n} Banjir)")
     st.caption(
-        "Alternatif A memprioritaskan frekuensi kejadian terbanyak; "
-        f"Alternatif B memprioritaskan dampak per 100.000 penduduk ({impact_choice})."
+        "Alternatif A memprioritaskan frekuensi kejadian banjir terbanyak; "
+        f"Alternatif B memprioritaskan dampak banjir per 100.000 penduduk ({impact_choice})."
     )
 
     top_a = get_top_regions(agg, "jumlah_kejadian", top_n)
@@ -264,23 +263,23 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
 
     col_a, col_b = st.columns(2)
     with col_a:
-        st.markdown(f"**Alternatif A — Top {top_n} Jumlah Kejadian**")
+        st.markdown(f"**Alternatif A — Top {top_n} Jumlah Kejadian Banjir**")
         st.dataframe(
             top_a[
                 [
                     "Peringkat",
                     "kabupaten_bps",
                     "jumlah_kejadian",
-                    "kejadian_banjir",
-                    "kejadian_longsor",
+                    "kejadian_per_100k",
+                    "rumah_terendam",
                     "Status",
                 ]
             ].rename(
                 columns={
                     "kabupaten_bps": "Kabupaten/Kota",
-                    "jumlah_kejadian": "Total Kejadian",
-                    "kejadian_banjir": "Banjir",
-                    "kejadian_longsor": "Longsor",
+                    "jumlah_kejadian": "Kejadian Banjir",
+                    "kejadian_per_100k": "Kejadian / 100rb",
+                    "rumah_terendam": "Rumah Terendam",
                 }
             ),
             width="stretch",
@@ -333,17 +332,15 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
 
 
 def render_alternative_c_and_sensitivity(
-    df_filtered: pd.DataFrame,
     df_raw: pd.DataFrame,
     df_pop: pd.DataFrame,
     agg: pd.DataFrame,
     top_n: int,
     impact_choice: str,
-    selected_jenis: list[str],
     selected_kab: list[str],
 ) -> None:
-    """Tampilkan evaluasi Alternatif C (alokasi merata) serta uji sensitivitas definisi dan tahun."""
-    st.subheader(f"Evaluasi Alternatif C (Alokasi Merata) vs Prioritas Top {top_n}")
+    """Tampilkan evaluasi Alternatif C (alokasi merata) serta uji sensitivitas definisi dan periode."""
+    st.subheader(f"Evaluasi Alternatif C (Alokasi Merata) vs Prioritas Top {top_n} Banjir")
     n_wilayah = max(len(agg), 1)
     even_share = min(top_n, n_wilayah) / n_wilayah * 100.0
 
@@ -351,7 +348,7 @@ def render_alternative_c_and_sensitivity(
     top_b = get_top_regions(agg, "dampak_per_100k", top_n)
 
     metrics = [
-        ("Kejadian", "jumlah_kejadian"),
+        ("Kejadian Banjir", "jumlah_kejadian"),
         ("Korban Jiwa", "korban_jiwa"),
         ("Rumah Rusak", "rumah_rusak"),
         ("Rumah Terendam", "rumah_terendam"),
@@ -382,14 +379,15 @@ def render_alternative_c_and_sensitivity(
     st.caption(
         f"Jika anggaran dibagi rata ke seluruh {n_wilayah} wilayah (Alternatif C), {min(top_n, n_wilayah)} wilayah "
         f"hanya menerima **{even_share:.1f}%** porsi. Grafik menunjukkan seberapa besar konsentrasi kejadian dan "
-        "dampak yang berhasil ditargetkan oleh Top-N Alternatif A dan Alternatif B."
+        "dampak banjir yang berhasil ditargetkan oleh Top-N Alternatif A dan Alternatif B."
     )
 
     st.divider()
     st.subheader(f"Matriks Sensitivitas Definisi Alternatif B (Top {top_n})")
     st.caption(
-        "Membandingkan daftar Top-N pada seluruh variasi definisi indikator dampak. "
-        "Perhatikan bagaimana penjumlahan mentah yang menyertakan `rumah_terendam` menggeser wilayah rawan korban jiwa/longsor."
+        "Membandingkan daftar Top-N pada seluruh variasi definisi indikator dampak banjir. "
+        "Penjumlahan mentah yang menyertakan `rumah_terendam` didominasi >99% oleh jumlah rumah terendam "
+        "sehingga menekan bobot korban jiwa dan kerusakan rumah."
     )
     matrix_cols = {}
     appearance_counts: dict[str, int] = {}
@@ -412,11 +410,8 @@ def render_alternative_c_and_sensitivity(
     st.dataframe(freq_df, width="stretch", hide_index=True)
 
     st.divider()
-    st.subheader(f"Sensitivitas Periode terhadap Anomali 2024 & Tahun Berjalan 2026 (Top {top_n})")
-    base_mask = df_raw["kejadian"].isin(selected_jenis)
-    if selected_kab:
-        base_mask &= df_raw["kabupaten_display"].isin(selected_kab)
-    df_scope = df_raw[base_mask].copy()
+    st.subheader(f"Sensitivitas Periode terhadap Tahun Berjalan 2026 (Top {top_n})")
+    df_scope = df_raw[df_raw["kabupaten_display"].isin(selected_kab)].copy() if selected_kab else df_raw.copy()
 
     period_rows = []
     for label, years in SENSITIVITY_PERIODS.items():
@@ -458,9 +453,7 @@ def render_jateng_cross_check(df_raw: pd.DataFrame, df_pop: pd.DataFrame) -> Non
         .rename(columns={"tahun_data": "Tahun", "rr": "Jateng Rumah Rusak", "rt": "Jateng Rumah Terendam"})
     )
 
-    bnpb_banjir = df_raw[
-        (df_raw["kejadian"] == "BANJIR") & (df_raw["tanggal"].dt.year.isin([2022, 2023]))
-    ].copy()
+    bnpb_banjir = df_raw[df_raw["tanggal"].dt.year.isin([2022, 2023])].copy()
     bnpb_banjir["Tahun"] = bnpb_banjir["tanggal"].dt.year
     bnpb_agg = (
         bnpb_banjir.groupby(["Tahun", "kabupaten_display"], as_index=False)[["rumah_rusak", "rumah_terendam"]]
@@ -489,32 +482,33 @@ def render_jateng_cross_check(df_raw: pd.DataFrame, df_pop: pd.DataFrame) -> Non
     )
     st.dataframe(detail.rename(columns={"kabupaten_bps": "Kabupaten/Kota"}), width="stretch", hide_index=True)
     st.caption(
-        "Catatan: Dataset Portal Data Jateng (`2022 Data Banjir.csv` & `2023 Data Banjir.csv`) memetakan 35 kabupaten/kota "
-        "dengan baik, tetapi hanya mencakup banjir tahun 2022–2023 dan tidak memuat data tanah longsor maupun jumlah korban terdampak/mengungsi."
+        "Catatan: Dataset Portal Data Jateng (`2022 Data Banjir.csv` & `2023 Data Banjir.csv`) memetakan seluruh 35 "
+        "kabupaten/kota secara khusus untuk bencana banjir, tetapi hanya tersedia untuk tahun 2022–2023 dan tidak "
+        "memuat jumlah korban jiwa/terdampak."
     )
 
 
 def main() -> None:
-    """Jalankan aplikasi Streamlit dashboard mitigasi bencana Jawa Tengah."""
+    """Jalankan aplikasi Streamlit dashboard mitigasi banjir Jawa Tengah."""
     st.set_page_config(
-        page_title="Prioritas Mitigasi Bencana Jawa Tengah",
+        page_title="Prioritas Mitigasi Banjir Jawa Tengah",
         page_icon="🌊",
         layout="wide",
     )
 
-    st.title("Prioritas Wilayah Mitigasi Banjir & Tanah Longsor di Jawa Tengah")
+    st.title("Prioritas Wilayah Mitigasi Banjir di Jawa Tengah (2022–2026)")
     st.markdown(
-        "Analisis perbandingan **Alternatif A** (jumlah kejadian terbanyak), "
-        "**Alternatif B** (dampak per 100.000 penduduk), dan **Alternatif C** (alokasi merata) "
-        "untuk menetapkan 5 kabupaten/kota prioritas mitigasi sebelum penyusunan anggaran."
+        "Analisis perbandingan **Alternatif A** (jumlah kejadian banjir terbanyak), "
+        "**Alternatif B** (dampak banjir per 100.000 penduduk), dan **Alternatif C** (alokasi merata) "
+        "untuk menetapkan 5 kabupaten/kota prioritas mitigasi banjir sebelum penyusunan anggaran."
     )
 
     bnpb_path = resolve_bnpb_path()
     if not bnpb_path.exists():
-        st.error(f"Berkas data BNPB tidak ditemukan di `{DATA_BNPB_PATH}`.")
+        st.error(f"Berkas data banjir BNPB tidak ditemukan di `{DATA_BNPB_PATH}`.")
         st.stop()
     if not DATA_PENDUDUK_PATH.exists():
-        st.error(f"Berkas data penduduk BPS tidak ditemukan di `{DATA_PENDUDUK_PATH}`.")
+        st.error(f"Berkas data penduduk tidak ditemukan di `{DATA_PENDUDUK_PATH}`.")
         st.stop()
 
     df_raw = load_bencana(str(bnpb_path))
@@ -530,7 +524,7 @@ def main() -> None:
     default_start = max(min_date, date(2022, 1, 1))
 
     with st.sidebar:
-        st.header("Filter Analisis")
+        st.header("Filter Analisis Banjir")
         date_range = st.date_input(
             "Rentang tanggal",
             value=(default_start, max_date),
@@ -542,13 +536,6 @@ def main() -> None:
         else:
             tgl_awal, tgl_akhir = default_start, max_date
 
-        jenis_opsi = sorted(df_raw["kejadian"].unique().tolist())
-        selected_jenis = st.multiselect(
-            "Jenis bencana",
-            options=jenis_opsi,
-            default=jenis_opsi,
-        )
-
         kab_opsi = sorted(df_pop["kabupaten_bps"].unique().tolist())
         selected_kab = st.multiselect(
             "Kabupaten/kota",
@@ -559,8 +546,8 @@ def main() -> None:
 
         metrik_ranking = st.radio(
             "Metrik ranking grafik utama",
-            options=["Jumlah kejadian", "Dampak per 100.000 penduduk"],
-            index=0,
+            options=["Jumlah kejadian banjir", "Dampak banjir per 100.000 penduduk"],
+            index=1,
         )
 
         impact_choice = st.selectbox(
@@ -568,9 +555,10 @@ def main() -> None:
             options=list(IMPACT_OPTIONS.keys()),
             index=0,
             help=(
-                "Tabel BNPB tidak menyediakan kolom korban terdampak/mengungsi. "
-                "Indeks Komposit Terstandar menormalkan tiap komponen per 100rb penduduk agar "
-                "rumah terendam tidak mendominasi skor secara sepihak."
+                "Tabel BNPB tidak menyediakan kolom jumlah korban terdampak/mengungsi. "
+                "Indeks Komposit Terstandar menyetarakan skala korban jiwa, rumah rusak, "
+                "dan rumah terendam per 100.000 penduduk (x / max × 100) agar rumah terendam "
+                "tidak mendominasi skor secara sepihak."
             ),
         )
 
@@ -579,35 +567,31 @@ def main() -> None:
         st.divider()
         with st.expander("Pembaruan Data BNPB (Opsional)"):
             st.caption(
-                "Dashboard berjalan luring dari CSV tersimpan. "
-                "Gunakan tombol ini hanya jika ingin menarik ulang data terbaru dari situs BNPB."
+                "Dashboard berjalan luring dari CSV banjir tersimpan. "
+                "Gunakan tombol ini hanya jika ingin menarik ulang data banjir terbaru dari situs BNPB."
             )
-            if st.button("Perbarui data dari BNPB"):
+            if st.button("Perbarui data banjir dari BNPB"):
                 try:
                     if str(ROOT_DIR) not in sys.path:
                         sys.path.insert(0, str(ROOT_DIR))
                     from scripts.fetch_bnpb import simpan_jateng
 
-                    with st.spinner("Mengambil data terbaru dari gis.bnpb.go.id..."):
+                    with st.spinner("Mengambil data banjir terbaru dari gis.bnpb.go.id..."):
                         simpan_jateng(output_path=DATA_BNPB_PATH)
                     st.cache_data.clear()
-                    st.success("Data berhasil diperbarui dari BNPB.")
+                    st.success("Data banjir berhasil diperbarui dari BNPB.")
                     st.rerun()
                 except Exception as exc:
                     st.error(f"Gagal memperbarui data dari BNPB: {exc}")
 
-    mask = (
-        (df_raw["tanggal"].dt.date >= tgl_awal)
-        & (df_raw["tanggal"].dt.date <= tgl_akhir)
-        & (df_raw["kejadian"].isin(selected_jenis))
-    )
+    mask = (df_raw["tanggal"].dt.date >= tgl_awal) & (df_raw["tanggal"].dt.date <= tgl_akhir)
     if selected_kab:
         mask &= df_raw["kabupaten_display"].isin(selected_kab)
 
     df_filtered = df_raw[mask].copy()
 
     if df_filtered.empty:
-        st.warning("Tidak ada data kejadian yang sesuai dengan filter yang dipilih.")
+        st.warning("Tidak ada data kejadian banjir yang sesuai dengan filter yang dipilih.")
         st.stop()
 
     total_kejadian = len(df_filtered)
@@ -617,7 +601,7 @@ def main() -> None:
     total_fasum = int(df_filtered["fasum_rusak"].sum())
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Total Kejadian", f"{total_kejadian:,}".replace(",", "."))
+    k1.metric("Total Kejadian Banjir", f"{total_kejadian:,}".replace(",", "."))
     k2.metric("Rumah Rusak", f"{total_rusak:,}".replace(",", "."))
     k3.metric("Rumah Terendam", f"{total_terendam:,}".replace(",", "."))
     k4.metric(
@@ -633,26 +617,47 @@ def main() -> None:
 
     agg = aggregate_by_region(df_filtered, df_pop, impact_choice, selected_kab=selected_kab)
 
+    top_b_rec = get_top_regions(
+        compute_impact_columns(agg, COMPOSITE_OPTION), "dampak_per_100k", top_n
+    )
+    top_a_rec = get_top_regions(agg, "jumlah_kejadian", top_n)
+    irisan_rec = [
+        nm
+        for nm in top_b_rec["kabupaten_bps"].tolist()
+        if nm in set(top_a_rec["kabupaten_bps"])
+    ]
+    st.info(
+        f"**Ringkasan Rekomendasi (Alternatif B — {COMPOSITE_OPTION}, Top {top_n}):** "
+        + ", ".join(top_b_rec["kabupaten_bps"].tolist())
+        + (
+            f". **Irisan kuat dengan Alternatif A (frekuensi tinggi sekaligus dampak tinggi):** "
+            + ", ".join(irisan_rec)
+            + "."
+            if irisan_rec
+            else "."
+        )
+    )
+
     tab1, tab2, tab3, tab4 = st.tabs(
         [
             "Peringkat & Perbandingan (A vs B)",
             "Alternatif C & Sensitivitas",
             "Tren & Validasi Portal Jateng",
-            "Data Kejadian Terfilter",
+            "Data Kejadian Banjir",
         ]
     )
 
     with tab1:
         st.subheader("Peringkat Kabupaten/Kota")
-        if metrik_ranking == "Jumlah kejadian":
+        if metrik_ranking == "Jumlah kejadian banjir":
             sort_col = "jumlah_kejadian"
-            x_label = "Jumlah Kejadian"
+            x_label = "Jumlah Kejadian Banjir"
         else:
             sort_col = "dampak_per_100k"
             x_label = (
                 "Indeks Komposit Terstandar (0–100)"
                 if impact_choice == COMPOSITE_OPTION
-                else f"Dampak per 100.000 Penduduk ({impact_choice})"
+                else f"Dampak Banjir per 100.000 Penduduk ({impact_choice})"
             )
 
         chart_df = agg.sort_values(
@@ -662,7 +667,10 @@ def main() -> None:
         chart_df["Kategori"] = [
             f"Top {top_n}" if idx < top_n else "Lainnya" for idx in range(len(chart_df))
         ]
-        chart_plot = chart_df.sort_values(by=[sort_col, "kabupaten_bps"], ascending=[True, False])
+        chart_plot = chart_df.sort_values(
+            by=[sort_col, "total_dampak", "kabupaten_bps"],
+            ascending=[True, True, False],
+        )
 
         fig_rank = px.bar(
             chart_plot,
@@ -694,18 +702,16 @@ def main() -> None:
 
     with tab2:
         render_alternative_c_and_sensitivity(
-            df_filtered=df_filtered,
             df_raw=df_raw,
             df_pop=df_pop,
             agg=agg,
             top_n=top_n,
             impact_choice=impact_choice,
-            selected_jenis=selected_jenis,
             selected_kab=selected_kab,
         )
 
     with tab3:
-        st.subheader("Tren Kejadian Bencana")
+        st.subheader("Tren Kejadian Banjir")
         resolusi = st.radio(
             "Resolusi waktu",
             options=["Per Tahun", "Per Bulan"],
@@ -719,37 +725,35 @@ def main() -> None:
             trend_work["periode"] = trend_work["tanggal"].dt.to_period("M").astype(str)
 
         trend_df = (
-            trend_work.groupby(["periode", "kejadian"], as_index=False)
+            trend_work.groupby("periode", as_index=False)
             .size()
             .rename(columns={"size": "jumlah"})
+            .sort_values("periode")
         )
 
         fig_trend = px.line(
-            trend_df.sort_values("periode"),
+            trend_df,
             x="periode",
             y="jumlah",
-            color="kejadian",
             markers=True,
-            labels={"periode": "Periode", "jumlah": "Jumlah Kejadian", "kejadian": "Jenis Bencana"},
-            color_discrete_map={"BANJIR": "#1f77b4", "TANAH LONGSOR": "#ff7f0e"},
+            labels={"periode": "Periode", "jumlah": "Jumlah Kejadian Banjir"},
+            color_discrete_sequence=["#1f77b4"],
         )
         fig_trend.update_layout(margin=dict(l=10, r=20, t=20, b=20))
         st.plotly_chart(fig_trend, width="stretch")
         st.caption(
-            "Catatan kualitas data: (1) Data tahun 2026 baru mencakup hingga November 2026 (belum 1 tahun penuh). "
-            "(2) Verifikasi langsung ke tabel pencarian GIS BNPB memastikan data `TANAH LONGSOR` nasional di portal "
-            "tersebut turun dari 684 (2022) dan 608 (2023) menjadi 212 (2024) dan 246 (2025) — sehingga angka "
-            "19 kejadian di Jawa Tengah pada 2024 mencerminkan ketidaklengkapan sinkronisasi portal BNPB, bukan kondisi riil."
+            f"Catatan kualitas data: Data banjir pada berkas ini mencakup rentang `{min_date}` s.d. `{max_date}` "
+            "(ditarik pada 2026-11-29). Tahun 2026 belum mencakup 1 tahun penuh sehingga perbandingan antar-tahun "
+            "perlu melihat uji sensitivitas tahun penuh (2022–2025) di tab **Alternatif C & Sensitivitas**."
         )
 
         st.divider()
         render_jateng_cross_check(df_raw, df_pop)
 
     with tab4:
-        st.subheader("Data Kejadian Terfilter")
+        st.subheader("Data Kejadian Banjir Terfilter")
         display_cols = [
             "tanggal",
-            "kejadian",
             "id_kabupaten",
             "kabupaten_display",
             "lokasi",
@@ -766,9 +770,9 @@ def main() -> None:
 
         csv_bytes = df_table.to_csv(index=False).encode("utf-8")
         st.download_button(
-            label="Unduh Data Terfilter (CSV)",
+            label="Unduh Data Banjir Terfilter (CSV)",
             data=csv_bytes,
-            file_name="bnpb_jateng_terfilter.csv",
+            file_name="bnpb_jateng_banjir_terfilter.csv",
             mime="text/csv",
         )
         st.dataframe(df_table, width="stretch", hide_index=True)
@@ -777,8 +781,8 @@ def main() -> None:
     pop_year = int(df_pop["tahun"].iloc[0]) if "tahun" in df_pop.columns else "-"
     pop_source = str(df_pop["sumber"].iloc[0]) if "sumber" in df_pop.columns else "BPS Provinsi Jawa Tengah"
     st.caption(
-        f"**Sumber Data:** Kejadian bencana dari BNPB (`gis.bnpb.go.id/databencana`, "
-        f"rentang data tersedia `{min_date}` s.d. `{max_date}`; data 2026 belum satu tahun penuh). "
+        f"**Sumber Data:** Kejadian banjir dari BNPB (`gis.bnpb.go.id/databencana`, "
+        f"data kejadian per `{min_date}` s.d. `{max_date}`, ditarik `2026-11-29`; 2026 belum 1 tahun penuh). "
         f"Jumlah penduduk dari {pop_source} (tahun referensi {pop_year}, 35 kabupaten/kota Jawa Tengah)."
     )
 
