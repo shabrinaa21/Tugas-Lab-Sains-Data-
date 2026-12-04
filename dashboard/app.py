@@ -28,30 +28,30 @@ DATA_SAMPEL_DIR = ROOT_DIR / "data" / "sampel"
 
 PULL_DATE_LABEL = "2026-11-29"
 
-# Design tokens (Cairn Lab warm charcoal + terracotta/teal + Datawrapper rose ramp)
-ACCENT_ORANGE = "#e06d33"
-ACCENT_TEAL = "#2dd4bf"
-ACCENT_AMBER = "#eab308"
-MUTED_STONE = "#9c968c"
-SURFACE_DARK = "#191816"
-BORDER_DARK = "#2b2926"
-TEXT_LIGHT = "#f3f1ed"
+# Design tokens (Cairn Lab warm light editorial + terracotta/teal + Datawrapper rose ramp)
+ACCENT_ORANGE = "#d95d24"
+ACCENT_TEAL = "#0f766e"
+ACCENT_AMBER = "#d97706"
+MUTED_STONE = "#6b655d"
+SURFACE_LIGHT = "#ffffff"
+BORDER_LIGHT = "#e4dfd7"
+TEXT_INK = "#1c1917"
 
-DATAWRAPPER_RAMP = ["#fbe4d1", "#f4b792", "#e27d60", "#b83b56", "#6b1838"]
+DATAWRAPPER_RAMP = ["#fce7d6", "#f4b792", "#e07a5f", "#b83b56", "#6b1838"]
 
 PRIORITY_STATUS_COLORS = {
     "Masuk A & B (Irisan)": ACCENT_ORANGE,
     "Hanya Alternatif B": ACCENT_TEAL,
     "Hanya Alternatif A": ACCENT_AMBER,
-    "Di luar Top-N": "#2f2c28",
+    "Di luar Top-N": "#e5e1d8",
 }
 
 # Titik label kota/wilayah utama di daratan Jawa Tengah (id_kabupaten, nama, lon, lat, textposition)
 MAP_CITY_LABELS = [
     ("3329", "Brebes", 108.95, -7.02, "middle right"),
-    ("3375", "Pekalongan", 109.6733, -6.8958, "top center"),
-    ("3374", "Semarang", 110.3866, -6.9961, "top left"),
-    ("3319", "Kudus", 110.8546, -6.7856, "top center"),
+    ("3375", "Pekalongan", 109.6733, -6.86, "top center"),
+    ("3374", "Semarang", 110.3866, -6.95, "top left"),
+    ("3319", "Kudus", 110.8546, -6.7856, "top left"),
     ("3318", "Pati", 111.08, -6.76, "top right"),
     ("3315", "Grobogan", 110.8366, -7.1184, "bottom center"),
     ("3316", "Blora", 111.4131, -7.1094, "middle left"),
@@ -94,7 +94,7 @@ SENSITIVITY_PERIODS = {
 
 
 def inject_design_system() -> None:
-    """Terapkan tipografi editorial serif + sans dan detail styling bergaya Cairn Lab."""
+    """Terapkan tipografi editorial serif + sans dan detail styling light editorial."""
     st.markdown(
         """
         <style>
@@ -118,13 +118,13 @@ def inject_design_system() -> None:
                 font-size: 2.05rem !important;
                 font-weight: 600 !important;
                 letter-spacing: -0.02em;
-                color: #f3f1ed;
+                color: #1c1917;
                 margin: 0 0 0.2rem 0;
                 line-height: 1.18;
             }
             .hero-subtitle {
                 font-size: 0.88rem;
-                color: #9c968c;
+                color: #6b655d;
                 margin: 0 0 0.85rem 0;
             }
 
@@ -135,14 +135,14 @@ def inject_design_system() -> None:
                 gap: 0.65rem;
                 padding-bottom: 0.85rem;
                 margin-bottom: 0.9rem;
-                border-bottom: 1px solid #2b2926;
+                border-bottom: 1px solid #e4dfd7;
             }
             .brand-mark {
                 width: 30px;
                 height: 30px;
                 border-radius: 7px;
-                background: #e06d33;
-                color: #121110;
+                background: #d95d24;
+                color: #ffffff;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -154,65 +154,67 @@ def inject_design_system() -> None:
                 font-family: 'Newsreader', Georgia, serif;
                 font-size: 1.18rem;
                 font-weight: 600;
-                color: #f3f1ed;
+                color: #1c1917;
                 line-height: 1.05;
             }
             .brand-tag {
                 font-size: 0.68rem;
                 letter-spacing: 0.09em;
                 text-transform: uppercase;
-                color: #9c968c;
+                color: #6b655d;
                 margin-left: 0.25rem;
             }
 
             /* Bordered card polish */
             div[data-testid="stVerticalBlockBorderWrapper"] {
-                background-color: #191816;
-                border: 1px solid #2b2926 !important;
+                background-color: #ffffff;
+                border: 1px solid #e4dfd7 !important;
                 border-radius: 12px !important;
+                box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
             }
 
             /* KPI metric cards */
             div[data-testid="stMetric"] {
-                background-color: #191816;
-                border-color: #2b2926 !important;
+                background-color: #ffffff;
+                border-color: #e4dfd7 !important;
                 border-radius: 12px !important;
                 padding: 0.72rem 0.85rem !important;
+                box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
             }
             div[data-testid="stMetricValue"] {
                 font-variant-numeric: tabular-nums;
                 letter-spacing: -0.02em;
-                color: #f3f1ed !important;
+                color: #1c1917 !important;
             }
             div[data-testid="stMetricLabel"] p {
                 font-size: 0.78rem !important;
-                color: #b7b1a6 !important;
+                color: #57534e !important;
                 font-weight: 500 !important;
             }
             div[data-testid="stMetricDelta"] {
-                background-color: #262421;
+                background-color: #f2efe9;
                 padding: 2px 7px;
                 border-radius: 999px;
                 width: fit-content;
                 font-size: 0.72rem !important;
-                color: #cfc9be !important;
+                color: #57534e !important;
             }
 
             /* Card section titles */
             .card-title {
                 font-size: 1.02rem;
                 font-weight: 600;
-                color: #f3f1ed;
+                color: #1c1917;
                 margin: 0;
                 line-height: 1.25;
             }
             .card-subtitle {
                 font-size: 0.79rem;
-                color: #9c968c;
+                color: #6b655d;
                 margin: 0.15rem 0 0.5rem 0;
             }
 
-            /* Editorial brief bullets (Cairn Lab style) */
+            /* Editorial brief bullets */
             .brief-list {
                 display: flex;
                 flex-direction: column;
@@ -225,7 +227,7 @@ def inject_design_system() -> None:
                 align-items: flex-start;
                 font-size: 0.84rem;
                 line-height: 1.45;
-                color: #d6d1c8;
+                color: #44403c;
             }
             .brief-dot {
                 width: 7px;
@@ -235,7 +237,7 @@ def inject_design_system() -> None:
                 flex-shrink: 0;
             }
             .brief-item strong {
-                color: #f3f1ed;
+                color: #1c1917;
                 font-weight: 600;
             }
 
@@ -247,20 +249,20 @@ def inject_design_system() -> None:
                 margin: 0.55rem 0 0.75rem 0;
             }
             .stat-box {
-                background: #141311;
-                border: 1px solid #2b2926;
+                background: #faf8f5;
+                border: 1px solid #e4dfd7;
                 border-radius: 8px;
                 padding: 0.55rem 0.7rem;
             }
             .stat-label {
                 font-size: 0.72rem;
-                color: #9c968c;
+                color: #6b655d;
                 margin-bottom: 0.15rem;
             }
             .stat-val {
                 font-size: 1.08rem;
                 font-weight: 600;
-                color: #f3f1ed;
+                color: #1c1917;
                 font-variant-numeric: tabular-nums;
             }
 
@@ -272,14 +274,14 @@ def inject_design_system() -> None:
                 display: flex;
                 justify-content: space-between;
                 font-size: 0.76rem;
-                color: #c5bfb5;
+                color: #44403c;
                 margin-bottom: 0.18rem;
                 font-variant-numeric: tabular-nums;
             }
             .comp-track {
                 width: 100%;
                 height: 6px;
-                background: #262421;
+                background: #ebe6de;
                 border-radius: 999px;
                 overflow: hidden;
             }
@@ -301,30 +303,31 @@ def inject_design_system() -> None:
                 }
             }
             .top5-card {
-                background: #141311;
-                border: 1px solid #2b2926;
+                background: #faf8f5;
+                border: 1px solid #e4dfd7;
                 border-radius: 10px;
                 padding: 0.7rem 0.8rem;
             }
             .top5-card.irisan {
-                border-color: rgba(224, 109, 51, 0.55);
+                background: #fff7f2;
+                border-color: rgba(217, 93, 36, 0.5);
             }
             .top5-rank {
                 font-size: 0.7rem;
                 font-weight: 600;
-                color: #9c968c;
+                color: #6b655d;
                 text-transform: uppercase;
                 letter-spacing: 0.06em;
             }
             .top5-name {
                 font-size: 0.9rem;
                 font-weight: 600;
-                color: #f3f1ed;
+                color: #1c1917;
                 margin: 0.15rem 0 0.2rem 0;
             }
             .top5-meta {
                 font-size: 0.75rem;
-                color: #a8a29e;
+                color: #57534e;
                 font-variant-numeric: tabular-nums;
             }
             .top5-pill {
@@ -354,30 +357,30 @@ def inject_design_system() -> None:
 
 
 def apply_editorial_plotly_theme(fig: go.Figure) -> go.Figure:
-    """Terapkan tema Plotly dark editorial seragam bergaya Cairn Lab."""
+    """Terapkan tema Plotly light editorial seragam."""
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color=TEXT_LIGHT, size=12),
+        font=dict(family="Inter, sans-serif", color=TEXT_INK, size=12),
         hoverlabel=dict(
-            bgcolor="#fafaf9",
-            bordercolor="#d6d3d1",
-            font=dict(family="Inter, sans-serif", size=12, color="#1c1917"),
+            bgcolor="#ffffff",
+            bordercolor="#d6d1c8",
+            font=dict(family="Inter, sans-serif", size=12, color=TEXT_INK),
         ),
         xaxis=dict(
-            gridcolor=BORDER_DARK,
-            zerolinecolor=BORDER_DARK,
+            gridcolor="#ebe6de",
+            zerolinecolor="#e4dfd7",
             tickfont=dict(color=MUTED_STONE),
             title_font=dict(color=MUTED_STONE),
         ),
         yaxis=dict(
-            gridcolor=BORDER_DARK,
-            zerolinecolor=BORDER_DARK,
+            gridcolor="#ebe6de",
+            zerolinecolor="#e4dfd7",
             tickfont=dict(color=MUTED_STONE),
             title_font=dict(color=MUTED_STONE),
         ),
         legend=dict(
-            font=dict(color="#d6d1c8", size=11),
+            font=dict(color="#44403c", size=11),
             bgcolor="rgba(0,0,0,0)",
         ),
     )
@@ -695,8 +698,8 @@ def build_datawrapper_choropleth(
         )
         fig.update_traces(
             hovertemplate="%{customdata[0]}<extra></extra>",
-            marker_line_width=0.75,
-            marker_line_color="#57534e",
+            marker_line_width=0.85,
+            marker_line_color="#ffffff",
         )
     else:
         max_v = max(float(df_plot[metric_col].max()), 1e-6)
@@ -710,8 +713,8 @@ def build_datawrapper_choropleth(
                 zmin=min_v,
                 zmax=max_v,
                 colorscale=DATAWRAPPER_RAMP,
-                marker_line_width=0.7,
-                marker_line_color="#f5efe9",
+                marker_line_width=0.75,
+                marker_line_color="#ffffff",
                 customdata=df_plot["hover_html"],
                 hovertemplate="%{customdata}<extra></extra>",
                 colorbar=dict(
@@ -727,13 +730,13 @@ def build_datawrapper_choropleth(
                     title=dict(
                         text=metric_label,
                         side="top",
-                        font=dict(color="#d6d1c8", size=11),
+                        font=dict(color="#44403c", size=11),
                     ),
                 ),
             )
         )
 
-    # Highlight border putih tebal pada wilayah terpilih (ala Datawrapper South Australia highlight)
+    # Highlight border gelap tegas pada wilayah terpilih (identik dengan Datawrapper South Australia highlight)
     if selected_id and selected_id in set(df_plot["id_kabupaten"]):
         sel_features = [
             feat
@@ -749,31 +752,18 @@ def build_datawrapper_choropleth(
                     z=[1],
                     colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]],
                     showscale=False,
-                    marker_line_width=2.5,
-                    marker_line_color="#fafaf9",
+                    marker_line_width=2.3,
+                    marker_line_color="#1c1917",
                     hoverinfo="skip",
                     showlegend=False,
                 )
             )
 
-    # Label kota utama langsung di atas peta (kontras adaptif gelap/terang ala Datawrapper)
+    # Titik label kota/wilayah utama di daratan Jawa Tengah (id_kabupaten, nama, lon, lat, textposition)
+    # Posisi pantai utara ditempatkan sedikit ke atas (di atas ruang laut terang) agar tidak bertabrakan dengan poligon gelap.
     label_points = list(MAP_CITY_LABELS)
     if include_karimunjawa:
         label_points.append(("3320", "Karimunjawa (Jepara)", 110.45, -5.82, "top center"))
-
-    val_lookup = df_plot.set_index("id_kabupaten")[metric_col].to_dict()
-    max_num = max(float(df_plot[metric_col].max()), 1e-6) if layer_kind != "categorical" else 1.0
-
-    def _label_color(kid: str, name: str) -> str:
-        if "Karimunjawa" in name:
-            return "#fafaf9"
-        if layer_kind == "categorical":
-            st_val = str(val_lookup.get(kid, ""))
-            return "#1c1917" if st_val in {"Hanya Alternatif B", "Hanya Alternatif A"} else "#fafaf9"
-        ratio = float(val_lookup.get(kid, 0.0)) / max_num
-        return "#fafaf9" if ratio >= 0.52 else "#1c1917"
-
-    label_colors = [_label_color(p[0], p[1]) for p in label_points]
 
     fig.add_trace(
         go.Scattergeo(
@@ -784,13 +774,13 @@ def build_datawrapper_choropleth(
             mode="markers+text",
             marker=dict(
                 size=4.5,
-                color="#fafaf9",
+                color="#ffffff",
                 line=dict(color="#1c1917", width=1.2),
             ),
             textfont=dict(
                 family="Inter, sans-serif",
                 size=10.5,
-                color=label_colors,
+                color="#1c1917",
             ),
             hoverinfo="skip",
             showlegend=False,
@@ -822,7 +812,7 @@ def build_datawrapper_choropleth(
             y=-0.03,
             xanchor="left",
             x=0.0,
-            font=dict(color="#d6d1c8", size=11),
+            font=dict(color="#44403c", size=11),
             bgcolor="rgba(0,0,0,0)",
         ),
     )
@@ -840,7 +830,7 @@ def render_top5_priority_strip(agg_ranked: pd.DataFrame, top_n: int, impact_choi
         status = str(r["status_prioritas"])
         is_irisan = status == "Masuk A & B (Irisan)"
         cls = "top5-card irisan" if is_irisan else "top5-card"
-        pill_bg = "rgba(224,109,51,0.18)" if is_irisan else "rgba(45,212,191,0.14)"
+        pill_bg = "rgba(217,93,36,0.12)" if is_irisan else "rgba(15,118,110,0.11)"
         pill_fg = ACCENT_ORANGE if is_irisan else ACCENT_TEAL
         pill_txt = "Irisan A & B" if is_irisan else "Prioritas Alt B"
         cards_html.append(
@@ -1112,12 +1102,12 @@ def render_map_and_profile_tab(
                     apply_editorial_plotly_theme(fig_mini)
                     fig_mini.update_traces(
                         textposition="outside",
-                        textfont=dict(color="#d6d1c8", size=10.5),
+                        textfont=dict(color="#44403c", size=10.5),
                         marker_line_width=0,
                     )
                     fig_mini.update_layout(
                         margin=dict(l=0, r=0, t=22, b=0),
-                        title=dict(text="Kejadian Banjir per Tahun", font=dict(size=12, color="#b7b1a6")),
+                        title=dict(text="Kejadian Banjir per Tahun", font=dict(size=12, color="#57534e")),
                         xaxis=dict(title="", showgrid=False),
                         yaxis=dict(
                             title="",
@@ -1277,7 +1267,7 @@ def render_alternative_c_and_sensitivity(
             color="Pendekatan",
             barmode="group",
             text="Pangsa (%)",
-            color_discrete_sequence=[ACCENT_ORANGE, ACCENT_TEAL, "#57534e"],
+            color_discrete_sequence=[ACCENT_ORANGE, ACCENT_TEAL, "#a8a29e"],
             labels={"Pangsa (%)": "Pangsa Beban Provinsi (%)"},
             height=350,
         )
@@ -1813,7 +1803,7 @@ def main() -> None:
                 y="kabupaten_bps",
                 color="Kategori",
                 orientation="h",
-                color_discrete_map={f"Top {top_n}": ACCENT_ORANGE, "Lainnya": "#3f3b36"},
+                color_discrete_map={f"Top {top_n}": ACCENT_ORANGE, "Lainnya": "#d6d1c8"},
                 hover_data={
                     "jumlah_kejadian": True,
                     "korban_jiwa": ":,",
