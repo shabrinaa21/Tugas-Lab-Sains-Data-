@@ -1,229 +1,236 @@
 kode_identitas,id_kabupaten,tanggal,kejadian,lokasi,kabupaten,provinsi,penyebab,meninggal,hilang,terluka,rumah_rusak,rumah_terendam,fasum_rusak
-,3301,2026-10-31,BANJIR,Kecamatan: Kec. Sampang,CILACAP,JAWA TENGAH,,0,0,0,0,44,0
-,3302,2026-10-30,BANJIR,"Kecamatan: Kec. Wangon , Ds. Wangon, Kec. Purwojati, Ds. Gerduren",BANYUMAS,JAWA TENGAH,,0,0,0,0,9,0
-,3314,2026-10-30,BANJIR,Kecamatan: Kec. Karangmalang,SRAGEN,JAWA TENGAH,,0,0,0,0,6,0
-,3318,2026-06-20,BANJIR,"Kecamatan: Kec. Tayu, Ds.Tunggulsari, Ds. Jepat Kidul, Kec. Juwana , Ds. Margomulyo",PATI,JAWA TENGAH,,0,0,0,0,73,0
-,3318,2026-05-23,BANJIR,"Kecamatan: Kec. Gabus, Kec. Batangan, Kec. Wedarijaksa",PATI,JAWA TENGAH,,0,0,0,0,765,0
-,3316,2026-05-22,BANJIR,"Kecamatan: Kec. Cepu, Ds. Mulyorejo, Kel. Balun",BLORA,JAWA TENGAH,,0,0,0,0,40,0
-,3374,2026-05-15,BANJIR,"Kecamatan: Kec. Semarang Barat, Kel. Kembangarum, Kel. Kalibanteng Kulon, Kel. Krapyak, Kec. Tugu, Kel. Mangkang Kulon, Kel. Mangunharjo, Kec. Ngaliyan, Kel. Purwoyoso",KOTA SEMARANG,JAWA TENGAH,,2,0,1,1,504,0
-,3308,2026-05-03,BANJIR,"Kecamatan: Kec. Grabag, Ds.Citrosono",MAGELANG,JAWA TENGAH,,0,0,0,1,11,0
-,3322,2026-04-30,BANJIR,"Kecamatan: Kec. Banyubiru, Ds. Rowoboni, Kec. Pringapus, Kel. Pringapus",SEMARANG,JAWA TENGAH,,0,0,0,0,17,0
-,3374,2026-04-30,BANJIR,"Kecamatan: Kec. Tugu, Kel. Mangkang Kulon, Kel. Mangunharjo, Kec. Tembalang, Kel. Meteseh, Kel. Rowosari, Kec. Ngaliyan, Kel. Wates",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,401,0
-,3310,2026-04-28,BANJIR,"Kecamatan: Kec. Pedan , Ds. Keden, Ds. Bendo",KLATEN,JAWA TENGAH,,0,0,0,0,11,0
-,3374,2026-04-19,BANJIR,"Kecamatan: Kec. Tugu, Kel. Karanganyar",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,27,0
-,3310,2026-04-15,BANJIR,"Kecamatan: Kec. Delanggu, Ds. Banaran, Ds. Krecek, Kec. Ceper, Ds. Ceper, Ds. Klepu, Kec. Juwiring, Ds. Jetis, Ds. Sawahan, Ds. Ketitang, Kec. Karangdowo, Ds. Kupang, Ds. Tulas’, Ds. Bulusan , Ds. Soko, Kec. Wonosari, Ds. Kingkang, Ds. Tegalgondo, Ds. Gunting, Kec. Cawas, Ds. Bogor",KLATEN,JAWA TENGAH,,0,0,0,2,34,0
-,3313,2026-04-15,BANJIR,"Kecamatan: Kec. Jaten, Ds.Ngringo, Kec. Kebakkramat, Ds. Waru",KARANGANYAR,JAWA TENGAH,,0,0,0,0,41,0
-,3311,2026-04-14,BANJIR,"Kecamatan: Kec. Baki, Ds. Gentan, Ds. Manang, Ds. Bakipandeyan, Ds. Menuran, Ds. Jetis, Kec. Grogol, Ds. Sanggrahan, Ds. Banaran, Ds. Langenharjo, Ds. Magegondo, Ds. Kwarasan, Ds. Gedangan, Ds. Cemani, Kec. Kartasura, Ds. Makamhaji, Kec. Gatak, Ds. Blimbing, Ds. Klaseman, Ds. Kagokan, Ds. Mayang, Kec. Mojolaban, Ds. Laban, Ds. Tegalmade",SUKOHARJO,JAWA TENGAH,,1,0,0,0,258,0
-,3372,2026-04-14,BANJIR,"Kecamatan: Kec. Laweyan, Kel. Pajang, Kel. Bumi, Kel. Panularan, Kel. Sondakan, Kel. Laweyan, Kel. Purwosari, Kec. Pasar Kliwon, Kel. Joyosuran, Kel. Kedung Lumbu",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,1939,0
-,3315,2026-04-12,BANJIR,"Kecamatan: Kec. Purwodadi, Kel. Purwodadi, Ds. Karanganyar, Kec. Tawangharjo, Ds. Jono, Kec. Toroh, Ds. Bolloh, Kec. Geyer, Ds. Monggot, Kec. Wirosari, Ds. Mojorebo",GROBOGAN,JAWA TENGAH,,0,0,0,0,475,0
-,3309,2026-04-10,BANJIR,"Kecamatan: Kec. Juwangi, Ds. Pilangrejo , Ds. Juwangi",BOYOLALI,JAWA TENGAH,,0,0,0,0,106,0
-,3316,2026-04-10,BANJIR,"Kecamatan: Kec. Cepu, Ds. Mulyorejo, Kel. Cepu, Kel. Balun, Kel. Karangboyo, Kel. Ngelo, Kel. Tambakromo",BLORA,JAWA TENGAH,,1,0,1,0,150,0
-,3302,2026-04-09,BANJIR,"Kecamatan: Desa), Kec. Sokaraja, Ds. Klahang, Ds. Karangduren, Kec. Kembaran , Ds. Ledung, Ds. Pliken",BANYUMAS,JAWA TENGAH,,0,0,0,1,120,0
-,3307,2026-04-03,BANJIR,"Kecamatan: Kec. Wonosobo, Ds. Jogoyitnan, Kel. Pagerkukuh, Kel. Jaraksari, Kec. Kejajar, Ds. Sigedang, Kec. Mojotengah, Ds. Blederan, Kec. Garung, Ds. Sendangsari",WONOSOBO,JAWA TENGAH,,0,0,0,2,25,0
-,3321,2026-04-03,BANJIR,"Kecamatan: Kec. Guntur , Ds. Trimulyo, Ds. Sidoharjo, Ds. Turirejo, Ds. Sumberejo, Ds. Bumiharjo, Kec. Karangtengah, Ds. Ploso, Ds. Grogol, Kec. Wonosalam, Ds. Lempuyang, Kec. Kebonagung, Ds. Solowire, Ds. Sarimulyo",DEMAK,JAWA TENGAH,,1,0,0,15,525,0
-,3315,2026-04-02,BANJIR,"Kecamatan: Kec. Kedungjati, Ds. Ngombak, Ds. Kedungjati, Ds. Wates, Ds. Karanglangu, Ds. Kalimaro, Ds. Jumo, Ds. Padas, Ds. Deras, Ds. Kentengsari, Ds. Klitikan, Kec. Tanggungharjo, Ds. Sugihmanik, Ds. Mrisi, Kec. Gubug, Ds. Penadaran, Ds. Ringinharjo, Kec. Tegowanu, Ds. Sukorejo, Ds. Tanggirejo, Kec. Purwodadi, Ds. Candisari",GROBOGAN,JAWA TENGAH,,0,0,0,11,3176,0
-,3321,2026-03-27,BANJIR,"Kecamatan: Kec. Dempet, Ds. Botosengon, Kec. Demak, Kel. Bintoro",DEMAK,JAWA TENGAH,,0,0,0,0,185,0
-,3315,2026-03-26,BANJIR,"Kecamatan: Kec. Purwodadi, Kec. Karangrayung, Ds. Mojoagung, Kec. Tegowaru, Ds. Sukorejo, Ds. Tlogorejo",GROBOGAN,JAWA TENGAH,,0,0,0,0,0,0
-,3319,2026-03-26,BANJIR,"Kecamatan: Kec. Jekulo, Ds. Pladen",KUDUS,JAWA TENGAH,,0,0,0,0,20,0
-,3326,2026-03-26,BANJIR,"Kecamatan: Kec. Pekalongan Utara, Kel. Pabean, Ds. Tegaldowo, Ds. Mulyorejo, Ds. Karangjompo",PEKALONGAN,JAWA TENGAH,,0,0,0,0,355,0
+,3327,2026-11-29,BANJIR,"Kecamatan:, (2 Kecamatan / 4 , Desa) , Kec. Pulosari , Ds. Penakir , Ds. Siremeng , Ds. Pulosari , Kec. Moga , Ds. Sima",PEMALANG,JAWA TENGAH,,0,0,0,6,0,0
+,3301,2026-11-27,BANJIR,"Kecamatan:, (6 Kecamatan / 1 , Kelurahan / 10 Desa) , Kec. Jeruklegi , Kel. Tritih Lor , Kec. Kroya , Ds. Gentasari , Ds. Kroya , Ds. Kedawung , Ds. Mujur Lor , Ds. Mujur , Kec. Kesugihan , Ds. Ciwuni , Kec. , Gandrungmangu , Ds. Kertajaya , Kec. Bantarsari , Ds. Cikedondong , Ds. Rawajaya , Kec. Kampung , Laut , Ds. Panikel",CILACAP,JAWA TENGAH,,0,0,0,0,832,0
+,3302,2026-11-27,BANJIR,"Kecamatan:, (8 Kecamatan / 26 , Desa) , Kec. Kebasen , Kec. Kemranjen, Kec. Banyumas, Kec. Sumpiuh, Kec. Lumbir , Kec. Patikraja , Kec. Somagede, Kec. Gumelar",BANYUMAS,JAWA TENGAH,,0,0,0,16,20,0
+,3309,2026-11-19,BANJIR,"Kecamatan:, Kec. Ngemplak",BOYOLALI,JAWA TENGAH,,0,0,0,0,50,0
+,3372,2026-11-19,BANJIR,"Kecamatan:, Kec. Banjarsari",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,275,0
+,3374,2026-11-18,BANJIR,"Kecamatan:, Kec. Tugu",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,453,0
+,3305,2026-11-16,BANJIR,"Kecamatan:, Kec. Karanganyar",KEBUMEN,JAWA TENGAH,,0,0,0,0,20,0
+,3301,2026-10-31,BANJIR,"Kecamatan:, Kec. Sampang",CILACAP,JAWA TENGAH,,0,0,0,0,44,0
+,3302,2026-10-30,BANJIR,"Kecamatan:, Kec. Wangon , Ds. Wangon, Kec. Purwojati, Ds. Gerduren",BANYUMAS,JAWA TENGAH,,0,0,0,0,9,0
+,3314,2026-10-30,BANJIR,"Kecamatan:, Kec. Karangmalang",SRAGEN,JAWA TENGAH,,0,0,0,0,6,0
+,3318,2026-06-20,BANJIR,"Kecamatan:, Kec. Tayu, Ds.Tunggulsari, Ds. Jepat Kidul, Kec. Juwana , Ds. Margomulyo",PATI,JAWA TENGAH,,0,0,0,0,73,0
+,3318,2026-05-23,BANJIR,"Kecamatan:, Kec. Gabus, Kec. Batangan, Kec. Wedarijaksa",PATI,JAWA TENGAH,,0,0,0,0,765,0
+,3316,2026-05-22,BANJIR,"Kecamatan:, Kec. Cepu, Ds. Mulyorejo, Kel. Balun",BLORA,JAWA TENGAH,,0,0,0,0,40,0
+,3374,2026-05-15,BANJIR,"Kecamatan:, Kec. Semarang Barat, Kel. Kembangarum, Kel. Kalibanteng Kulon, Kel. Krapyak, Kec. Tugu, Kel. Mangkang Kulon, Kel. Mangunharjo, Kec. Ngaliyan, Kel. Purwoyoso",KOTA SEMARANG,JAWA TENGAH,,2,0,1,1,504,0
+,3308,2026-05-03,BANJIR,"Kecamatan:, Kec. Grabag, Ds.Citrosono",MAGELANG,JAWA TENGAH,,0,0,0,1,11,0
+,3322,2026-04-30,BANJIR,"Kecamatan:, Kec. Banyubiru, Ds. Rowoboni, Kec. Pringapus, Kel. Pringapus",SEMARANG,JAWA TENGAH,,0,0,0,0,17,0
+,3374,2026-04-30,BANJIR,"Kecamatan:, Kec. Tugu, Kel. Mangkang Kulon, Kel. Mangunharjo, Kec. Tembalang, Kel. Meteseh, Kel. Rowosari, Kec. Ngaliyan, Kel. Wates",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,401,0
+,3310,2026-04-28,BANJIR,"Kecamatan:, Kec. Pedan , Ds. Keden, Ds. Bendo",KLATEN,JAWA TENGAH,,0,0,0,0,11,0
+,3374,2026-04-19,BANJIR,"Kecamatan:, Kec. Tugu, Kel. Karanganyar",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,27,0
+,3310,2026-04-15,BANJIR,"Kecamatan:, Kec. Delanggu, Ds. Banaran, Ds. Krecek, Kec. Ceper, Ds. Ceper, Ds. Klepu, Kec. Juwiring, Ds. Jetis, Ds. Sawahan, Ds. Ketitang, Kec. Karangdowo, Ds. Kupang, Ds. Tulas’, Ds. Bulusan , Ds. Soko, Kec. Wonosari, Ds. Kingkang, Ds. Tegalgondo, Ds. Gunting, Kec. Cawas, Ds. Bogor",KLATEN,JAWA TENGAH,,0,0,0,2,34,0
+,3313,2026-04-15,BANJIR,"Kecamatan:, Kec. Jaten, Ds.Ngringo, Kec. Kebakkramat, Ds. Waru",KARANGANYAR,JAWA TENGAH,,0,0,0,0,41,0
+,3311,2026-04-14,BANJIR,"Kecamatan:, Kec. Baki, Ds. Gentan, Ds. Manang, Ds. Bakipandeyan, Ds. Menuran, Ds. Jetis, Kec. Grogol, Ds. Sanggrahan, Ds. Banaran, Ds. Langenharjo, Ds. Magegondo, Ds. Kwarasan, Ds. Gedangan, Ds. Cemani, Kec. Kartasura, Ds. Makamhaji, Kec. Gatak, Ds. Blimbing, Ds. Klaseman, Ds. Kagokan, Ds. Mayang, Kec. Mojolaban, Ds. Laban, Ds. Tegalmade",SUKOHARJO,JAWA TENGAH,,1,0,0,0,258,0
+,3372,2026-04-14,BANJIR,"Kecamatan:, Kec. Laweyan, Kel. Pajang, Kel. Bumi, Kel. Panularan, Kel. Sondakan, Kel. Laweyan, Kel. Purwosari, Kec. Pasar Kliwon, Kel. Joyosuran, Kel. Kedung Lumbu",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,1939,0
+,3315,2026-04-12,BANJIR,"Kecamatan:, Kec. Purwodadi, Kel. Purwodadi, Ds. Karanganyar, Kec. Tawangharjo, Ds. Jono, Kec. Toroh, Ds. Bolloh, Kec. Geyer, Ds. Monggot, Kec. Wirosari, Ds. Mojorebo",GROBOGAN,JAWA TENGAH,,0,0,0,0,475,0
+,3309,2026-04-10,BANJIR,"Kecamatan:, Kec. Juwangi, Ds. Pilangrejo , Ds. Juwangi",BOYOLALI,JAWA TENGAH,,0,0,0,0,106,0
+,3316,2026-04-10,BANJIR,"Kecamatan:, Kec. Cepu, Ds. Mulyorejo, Kel. Cepu, Kel. Balun, Kel. Karangboyo, Kel. Ngelo, Kel. Tambakromo",BLORA,JAWA TENGAH,,1,0,1,0,150,0
+,3302,2026-04-09,BANJIR,"Kecamatan:, Desa), Kec. Sokaraja, Ds. Klahang, Ds. Karangduren, Kec. Kembaran , Ds. Ledung, Ds. Pliken",BANYUMAS,JAWA TENGAH,,0,0,0,1,120,0
+,3307,2026-04-03,BANJIR,"Kecamatan:, Kec. Wonosobo, Ds. Jogoyitnan, Kel. Pagerkukuh, Kel. Jaraksari, Kec. Kejajar, Ds. Sigedang, Kec. Mojotengah, Ds. Blederan, Kec. Garung, Ds. Sendangsari",WONOSOBO,JAWA TENGAH,,0,0,0,2,25,0
+,3321,2026-04-03,BANJIR,"Kecamatan:, Kec. Guntur , Ds. Trimulyo, Ds. Sidoharjo, Ds. Turirejo, Ds. Sumberejo, Ds. Bumiharjo, Kec. Karangtengah, Ds. Ploso, Ds. Grogol, Kec. Wonosalam, Ds. Lempuyang, Kec. Kebonagung, Ds. Solowire, Ds. Sarimulyo",DEMAK,JAWA TENGAH,,1,0,0,15,525,0
+,3315,2026-04-02,BANJIR,"Kecamatan:, Kec. Kedungjati, Ds. Ngombak, Ds. Kedungjati, Ds. Wates, Ds. Karanglangu, Ds. Kalimaro, Ds. Jumo, Ds. Padas, Ds. Deras, Ds. Kentengsari, Ds. Klitikan, Kec. Tanggungharjo, Ds. Sugihmanik, Ds. Mrisi, Kec. Gubug, Ds. Penadaran, Ds. Ringinharjo, Kec. Tegowanu, Ds. Sukorejo, Ds. Tanggirejo, Kec. Purwodadi, Ds. Candisari",GROBOGAN,JAWA TENGAH,,0,0,0,11,3176,0
+,3321,2026-03-27,BANJIR,"Kecamatan:, Kec. Dempet, Ds. Botosengon, Kec. Demak, Kel. Bintoro",DEMAK,JAWA TENGAH,,0,0,0,0,185,0
+,3315,2026-03-26,BANJIR,"Kecamatan:, Kec. Purwodadi, Kec. Karangrayung, Ds. Mojoagung, Kec. Tegowaru, Ds. Sukorejo, Ds. Tlogorejo",GROBOGAN,JAWA TENGAH,,0,0,0,0,0,0
+,3319,2026-03-26,BANJIR,"Kecamatan:, Kec. Jekulo, Ds. Pladen",KUDUS,JAWA TENGAH,,0,0,0,0,20,0
+,3326,2026-03-26,BANJIR,"Kecamatan:, Kec. Pekalongan Utara, Kel. Pabean, Ds. Tegaldowo, Ds. Mulyorejo, Ds. Karangjompo",PEKALONGAN,JAWA TENGAH,,0,0,0,0,355,0
 ,3327,2026-03-26,BANJIR,Kecamatan:,PEMALANG,JAWA TENGAH,,0,0,0,0,6727,0
-,3329,2026-03-25,BANJIR,"Kecamatan: Kec. Ketanggungan, Ds. Karangmalang, Ds. Ketanggungan , Ds. Cikeusal Lor, Ds. Padakaton, Ds. Dukuhturi, Ds. Buara, Ds. Kubangwungu, Ds. Dukuhtengah",BREBES,JAWA TENGAH,,0,0,1,0,7270,0
-,3374,2026-03-25,BANJIR,"Kecamatan: Kec. Tembalang, Kel. Rowosari",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,0,0
-,3374,2026-03-14,BANJIR,"Kecamatan: Kec. Tembalang, Kel. Rowosari, Kel. Meteseh, Kec. Ngaliyan, Kel. Kalipancur",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,303,0
-,3314,2026-03-04,BANJIR,"Kecamatan: Kec. Ngrampal, Ds. Pilangsari, Ds. Kebonromo, Ds. Bener, Kec. Sragen, Kel. Karangtengah , Ds. Tangkil, Ds. Kedungupit, Kec. Sidoharjo , Ds. Sidoharjo, Ds. Sribit, Ds. Pandak, Kec. Masaran, Ds. Pringanom, Kec. Sambungmacan, Ds. Banaran",SRAGEN,JAWA TENGAH,,0,0,0,0,176,0
-,3374,2026-03-04,BANJIR,"Kecamatan: Kec. Tugu, Kel. Mangkang Kulon",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,40,0
-,3305,2026-03-03,BANJIR,"Kecamatan: Kec. Kebumen, Kel. Kebumen, Kec. Kutowinangun, Ds. Pekunden, Kec. Buayan, Ds. Rogodono, Ds. Tugu, Kec. Pejagoan, Ds. Kewayuhan",KEBUMEN,JAWA TENGAH,,0,0,0,0,33,0
-,3310,2026-03-03,BANJIR,"Kecamatan: Kec. Trucuk (5 Desa), Ds. Kalikebo, Ds. Trucuk, Ds. Karangpakel, Ds. Gaden, Ds. Planggu, Kec. Prambanan (3 Desa), Ds. Kebondalem Lor, Ds. Tlogo, Ds. Pereng, Kec. Wedi (1 Desa), Ds. Melikan, Kec. Bayat (2 Desa), Ds. Paseban, Ds. Balong, Kec. Cawas (5 Desa), Ds. Cawas, Ds. Plosowangi, Ds. Baran, Ds. Japanan, Ds. Tlingsing, Ds. Bawak",KLATEN,JAWA TENGAH,,0,0,0,0,1565,0
-,3374,2026-02-26,BANJIR,"Kecamatan: Kec. Ngaliyan, Kel. Wates, Kel. Purwoyoso",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,12,0
-,3321,2026-02-24,BANJIR,"Kecamatan: Kec. Biringkanaya, Kel. Katimbang, Kel. Paccerakkang, Kec. Manggala, Kel. Manggala, Kel. Batua",DEMAK,JAWA TENGAH,,0,0,0,0,126,0
-,3311,2026-02-22,BANJIR,"Kecamatan: Kec. Polokarto, Kec. Mojolaban , Kec. Grogol",SUKOHARJO,JAWA TENGAH,,1,0,0,0,46,0
-,3312,2026-02-22,BANJIR,"Kecamatan: Kec. Wonogiri, Ds. Purworejo",WONOGIRI,JAWA TENGAH,,0,0,0,0,17,0
-,3310,2026-02-17,BANJIR,"Kecamatan: Kec. Bayat, Ds. Ngerangan, Ds. Dukuh, Kec. Cawas, Ds. Karangasem, Ds. Burikan",KLATEN,JAWA TENGAH,,0,0,0,0,11,0
-,3315,2026-02-16,BANJIR,"Kecamatan: Kec. Kedungjati, Ds. Klitikan, Ds. Kedungjati, Ds. Wates, Ds. Jumo, Ds. Deras, Ds. Kalimaro, Ds. Padas, Kec. Tegowanu, Ds. Tajemsari, Ds. Sukorejo, Ds. Kebonagung, Ds. Tlogorejo, Ds. Mangunsari, Ds. Medani, Ds. Karangpasar, Kec. Gubug, Ds. Penadaran, Ds. Baturagung, Ds. Papanrejo, Ds. Glapan, Ds. Ringinharjo, Kec. Purwodadi, Kel. Purwodadi, Kel. Kalongan, Ds. Karanganyar, Ds. Ngraji, Ds. Kuripan, Ds. Cingkrong, Ds. Kedungrejo, Kec. Karangrayung, Ds. Karangsono, Ds. Mojoagung, Ds. Termas, Kec. Geyer, Ds. Bangsri, Kec. Toroh, Ds. Tambirejo, Ds. Sindurejo, Ds. Katong, Ds. Sugihan , Ds. Depok, Ds. Boloh, Ds. Tunggak, Ds. Kenteng, Ds. Ngrandah, Ds. Krangganharjo, Ds. Plosoharjo, Kec. Pulokulon, Ds. Karangharjo, Kec. Penawangan, Ds. Leyangan, Ds. Toko, Ds. Sedadi, Ds. Tunggu, Ds. Karangwader, Ds. Pengkol, Kec. Godong, Ds. Tinanding, Kec. Tawangharjo, Ds. Mayahan, Ds. Jono, Kec. Klambu, Ds. Kandangrejo, Ds. Menawan, Ds. Terkesi",GROBOGAN,JAWA TENGAH,,0,0,0,2,10061,0
-,3321,2026-02-16,BANJIR,"Kecamatan: Kec. Guntur, Ds. Tlogoweru, Kec. Kebonagung, Ds. Kebonagung",DEMAK,JAWA TENGAH,,0,0,0,0,3558,0
-,3328,2026-02-16,BANJIR,"Kecamatan: Kec. Kramat, Ds. Plumbungan, Ds. Kemuning, Kec. Suradadi, Ds. Sidaharja",TEGAL,JAWA TENGAH,,0,0,1,1,896,0
-,3374,2026-02-16,BANJIR,"Kecamatan: Kec. Tembalang, Kel. Mangunharjo, Kel. Rowosari, Kel. Meteseh, Kec. Genuk, Kel. Bangetan Wetan",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,613,0
-,3327,2026-02-15,BANJIR,"Kecamatan: Kec. Pemalang, Ds. Tambakrejo, Ds. Bojongnangka, Ds. Wanamulya, Ds. Lawangrejo",PEMALANG,JAWA TENGAH,,0,0,0,0,5256,0
-,3315,2026-02-11,BANJIR,"Kecamatan: Kec. Karangrayung , Ds. Nampu",GROBOGAN,JAWA TENGAH,,0,0,0,0,15,0
-,3329,2026-02-11,BANJIR,"Kecamatan: Kec. Songgom, Ds. Songgom, Ds. Jatimakmur, Kec. Losari, Ds. Pekauman , Ds. Losari Kidul, Ds. Randusari , Kec. Jatibarang, Ds. Bojong Dk. Bayur, Ds. Kebogadung , Ds. Kedungtukang",BREBES,JAWA TENGAH,,0,0,0,0,340,0
-,3324,2026-02-10,BANJIR,"Kecamatan: Kec. Boja, Ds. Campurejo, Ds. Tampingan, Ds. Boja , Kec. Kaliwungu Selatan, Ds. Kedungsuren, Ds. Darupono, Kec. Ngampel, Ds. Rejosari, Ds. Ngampelkulon, Ds. Ngampelwetan, Ds Sudipayung, Kec. Brangsong, Ds. Tunggulsari, Ds. Kertomulyo",KENDAL,JAWA TENGAH,,0,0,0,0,1300,0
-,3328,2026-02-10,BANJIR,"Kecamatan: Kec. Margasari, Ds. Dukuhtengah",TEGAL,JAWA TENGAH,,0,0,0,0,26,0
-,3327,2026-02-05,BANJIR,"Kecamatan: Kec. Pemalang, Kec. Taman, Kel. Wanarejan Selatan, Kel. Beji, Ds. Pedurungan, Kec. Petarukan, Ds. Kendaldoyong, Kec. Comal, Kec. Ampelgading, Kec. Ulujami, Ds. Pesantren, Ds. Mojo, Ds. Limbangan",PEMALANG,JAWA TENGAH,,0,0,0,0,8364,0
-,3376,2026-02-04,BANJIR,"Kecamatan: Kec. Margadana, Kel. Pesurungan Lor, Kel. Krandon, Kec. Tegal Barat, Kel. Kraton, Kel Tegalsari, Kel. Pekauman, Kec. Tegal Timur, Kel. Mintaragen, Kel. Panggung",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,2381,0
-,3327,2026-01-31,BANJIR,"Kecamatan: Kec. Pemalang, Kel.Widuri, Ds. Sugihwaras, Ds Tambakrejo,, Ds. Kebondalem,, Ds. Pelutan,, Ds. Mulyoharjo,, Kel. Wanarejan Selatan.",PEMALANG,JAWA TENGAH,,0,0,0,0,1147,0
-,3328,2026-01-24,BANJIR,"Kecamatan: Kec. Bumijawa, Ds. Guci",TEGAL,JAWA TENGAH,,0,0,0,0,0,19
-,3329,2026-01-24,BANJIR,"Kecamatan: Kec. Sirampog, Ds. Kaligiri, Ds. Sridadi, Kec. Bumiayu, Ds. Adisana, Ds. Penggarutan, Ds. Dukuhturi, Ds. Kalierang, Kec. Paguyangan, Ds. Wanatirta",BREBES,JAWA TENGAH,,0,0,0,16,84,0
-,3303,2026-01-23,BANJIR,"Kecamatan: Kec. Karangreja, Ds. Kutabawa, Ds. Serang, Kec Mrebet, Ds. Sangkanayu, Ds. Lambur, Kec. Bobotsari",PURBALINGGA,JAWA TENGAH,,1,0,1,125,0,3
-,3327,2026-01-23,BANJIR,"Kecamatan: Kec. Pulosari, Ds. Gunung sari, Ds. Penakir, Ds. Clekatakan, Ds. Batursari, Ds. Karangsari, Ds. Nyalambeng, Ds. Pulosari, Ds. Jurangmangu, Kec. Moga, Ds. Sima",PEMALANG,JAWA TENGAH,,1,0,9,34,285,20
-,3320,2026-01-18,BANJIR,"Kecamatan: Kec.Keling, Kec.Jepara, Kec.Pakisaji, Kec.Nalumsari, Kec.Kembang, Kec.Donorojo, Kec.Kedung, Kec.Mayong, Kec.Batealit, Kec.Bangsri, Kec.Welahan, Kec.Pecangaan",JEPARA,JAWA TENGAH,,0,0,0,0,3415,0
-,3375,2026-01-17,BANJIR,"Kecamatan: Kec. Pekalongan Barat, Kel. Tirto, Kec. Siwalan, Ds. Pait, Kec. Wonokerto, Ds. Rowoyoso, Kec. Tirto, Ds. Pacar, Ds. Jeruksari, Ds. Karangjompo",KOTA PEKALONGAN,JAWA TENGAH,,0,0,0,0,14397,0
-,3325,2026-01-16,BANJIR,"Kecamatan: Kec. Batang, Kel. Karangasem Utara, Kel. Kasepuhan, Kel. Watesalit, Kel. Proyonanggan Tengah, Ds. Klidang Lor, Ds. Denasri, Ds. Kalipucang Wetan, Ds. Kalipucang Kulon, Ds. Kalisalak",BATANG,JAWA TENGAH,,0,0,0,0,2800,0
-,3326,2026-01-16,BANJIR,"Kecamatan: Kec. Siwalan, (3 Ds), Ds. Pait, Ds. Depok, Ds. Mejasem, Kec. Sragi, (1 Kel/ 1 Ds), Kel. Sragi, Ds. Klunjukan, Kec. Tirto, (9 Ds), Ds. Pacar, Ds. Mulyorejo, Ds. Karangjompo, Ds. Tegaldowo, Ds. Jeruksari, Ds. Curug, Ds. Pandanarum, Ds. Tanjung, Ds. Samborejo, Kec. Buaran, Kel. Simbang Kulon, Kec.Wonokerto, (8 Ds), Ds. Wonokerto Wetan, Ds. Tratebang, Ds. Pesanggrahan, Ds. Wonokerto Kulon, Ds. Api Api, Ds. Pecakaran, Ds. Sijambe, Ds. Rowoyoso, Kec. Wiradesa, (2 Kel / 1 Ds), Kel. Pekuncen, Kel. Bener, Ds. Bondansari",PEKALONGAN,JAWA TENGAH,,1,0,0,0,11582,0
-,3327,2026-01-16,BANJIR,"Kecamatan: Kec. Ulujami, Ds. Sido Mulyo, Kec. Randudongkal, Ds. Randudongkal, Kec. Petarukan, Ds. Klagen",PEMALANG,JAWA TENGAH,,0,0,0,0,2987,0
-,3320,2026-01-15,BANJIR,"Kecamatan: Kec. Donorojo, Ds. Ujungwatu",JEPARA,JAWA TENGAH,,0,0,0,0,136,0
-,3324,2026-01-15,BANJIR,"Kecamatan: Kec. Kaliwungu, Ds. Sarirejo, Ds. Wonorejo, Kec. Kaluwung Selatan, Kec. Brangsong, Ds. Purwokerto, Ds. Turunrejo, Ds. Rejosari, Kec. Ringinarum, Ds. Kedunggading, Kec. Ngampel, Ds. Ngampel, Ds. Banyuurip, Ds. Dempelrejo, Ds. Putatgede, Kec. Kendal, Kel. Trompo, Kel. Sijeruk, Kel. Candiroto, Kel. Kebondalem, Kel. Kalibuntu Wetan, Kel. Langenharjo, Kel. Pegulon, Kel. Patukangan, Kel. Pekauman, Kel. Ngilir, Kel. Balok, Kel. Ketapang, Kel. Karangsari, Kel. Jetis, Kec. Rowosari, Ds. Rowosari, Ds. Bulak, Ds. Pojoksari, Ds. Tambaksari, Ds. Gempolsewu, Kec. Plantungan",KENDAL,JAWA TENGAH,,0,0,0,0,11479,0
-,3374,2026-01-15,BANJIR,"Kecamatan: Kec. Ngaliyan , Kel. Wonosari, Kec. Tugu, Kel. Mangkang Kulon, Kel. Mangunharjo",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,530,0
-,3310,2026-01-12,BANJIR,"Kecamatan: Kec. Delanggu, Ds. Banaran, Ds. Bowan, Kec. Juwiring, Ds. Jetis, Kec. Karangdowo, Ds. Kupang",KLATEN,JAWA TENGAH,,0,0,0,0,10,0
-,3325,2026-01-10,BANJIR,"Kecamatan: Kec. Batang, Ds. Karangasem Utara, Ds. Klidang Lor",BATANG,JAWA TENGAH,,0,0,0,0,0,0
-,3318,2026-01-09,BANJIR,"Kecamatan: Kecamatan Pati:, Ds. Purworejo, Ds. Widorokandang, Ds. Sugiharjo, Ds. Dengkek, Ds. Sidoharjo, Ds. Semampir, Ds. Kalidoro, Ds. Pati Wetan, Ds. Pati Lor, Ds. Parenggan, Ds. Kutoharjo, Ds. Payang, Ds. Mulyoharjo, Ds. Sidokerto, Kecamatan Wedarijaksa:, Ds. Jatimulyo, Ds. Ngurensiti, Ds. Panggungroyom, Ds. Pagerharjo, Ds. Margorejo, Kecamatan Margoyoso:, Sekarjalak, Ds. Bulumanis Kidul, Ds. Tunjungrejo, Kecamatan Tayu:, Ds. Sambiroto, Ds. Keboromo, Ds. Tunggulsari, Kecamatan Dukuhseti:, Ds. Banyutowo, Ds. Tegalombo, Ds. Dumpil, Ds. Puncel, Ds. Ngagel, Ds. Kembang, Kecamatan Margorejo:, Ds. Sukoharjo, Ds. Sukokulon, Ds. Jimbaran, Kecamatan Tambakromo:, Ds. Sinomwidodo, Ds. Angkatan Kidul, Ds. Angkatan Lor, Kecamatan Gabus:, Ds. Tanjunganom, Ds. Penanggungan, Kecamatan Winong:, Ds. Bumiharjo, Ds. Winong, Kecamatan Batangan:, Ds. Ketitang Wetan, Ds. Raci, Ds. Ngening, Ds. Klayusiwalan, Kecamatan Juwana:, Ds. Jepuro, Ds. Kedungpancing, Ds. Bumirejo, Ds. Doropayung, Ds. Kudukeras, Kecamatan Pucakwangi:, Ds. Grogolsari, Kec. Tlogowungu, Kec. Jakenan, Kec. Sukolilo, Kec. Gunungwungkal, Kec. Gembong, Kec. Trangkil, Kec. Cluwak, Kec. Kayen",PATI,JAWA TENGAH,,0,0,0,123,706,1
-,3319,2026-01-09,BANJIR,"Kecamatan: Ds. Kesambi, Ds. Jojo, Ds. Mejobo, Ds. Golantepus, Ds. Temulus, Ds. Tenggeles, Ds. Hadiwarno, Ds. Payaman, Ds. Kirig, Ds. Gulang, Kec. Kota Kudus, Ds. Demangan, Ds. Singocandi, Kec. Jekulo, Ds. Hadipolo, Ds. Bulungcangkring, Ds. Bulung Kulon, Ds. Sadang, Ds. Pladen, Kec. Bae, Ds. Ngembalrejo, Kec. Kaliwungu, Ds. Sidorekso, Ds. Mijen, Ds. Papringan, Ds. Gamong, Ds. Prambatan Kidul, Ds. Setrokalangan, Ds. Kedungdowo, Ds. Kaliwungu, Kec. Undaan, Ds. Ngemplak, Ds. Karangrowo, Kec. Jati, Ds. Ploso, Ds. Ngembal Kulon, Ds. Pasuruhan Lor, Ds. Loram Kulon, Ds. Jetiskapuan, Ds. Tanjungkarang",KUDUS,JAWA TENGAH,,3,0,0,0,4870,0
-,3318,2026-01-08,BANJIR,"Kecamatan: Kecamatan / 2 Desa), Kec. Dukuhseti, Ds.Tawangrejo, Tegalombo",PATI,JAWA TENGAH,,0,0,0,0,75,0
-,3321,2026-01-08,BANJIR,"Kecamatan: Kec. Sayung, Ds. Kalisari, Ds. Sayung, Kec. Demak, Kel. Betokan, Ds. Karangmlati, Kel. Bintoro, Kel. Kadilangu, Kel. Mangunjiwan, Kec. Karanganyar, Ds. Wonorejo, Kec. Bonang, Ds. Bonangrejo, Ds. Tridonorejo, Ds. Jatimulyo, Kec. Mijen, Ds. Klaten, Ds. Pasir, Ds. Ngelokulon, Ds. Mlaten, Ds. Pecuk, Ds. Jleper",DEMAK,JAWA TENGAH,,0,0,0,0,1668,0
-,3320,2026-01-05,BANJIR,"Kecamatan: Kec. Kalinyamatan, Ds. Batukali",JEPARA,JAWA TENGAH,,0,0,0,0,0,0
-,3321,2026-01-05,BANJIR,"Kecamatan: Kec. Sayung, Ds. Kalisari, Ds. Sayung",DEMAK,JAWA TENGAH,,0,0,0,0,130,0
-,3315,2026-01-04,BANJIR,"Kecamatan: Kec. Klambu, Ds. Klambu, Kec. Karang gayung, Ds. Karangsono, Kec. Toroh, Ds. Katong",GROBOGAN,JAWA TENGAH,,0,0,0,0,140,0
-,3376,2026-01-01,BANJIR,"Kecamatan: Kec. Margadana, - Kel. Sumurpanggang, - Kel. Kaligangsa, - Kel. Krandon",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,386,0
-,3376,2025-12-30,BANJIR,"Kecamatan: Kec. Margadana, Kel. Sumurpanggang, ⁠Kel. Kaligangsa, Kel. Krandon",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,386,0
-,3328,2025-12-29,BANJIR,"Kecamatan: Kec. Adiwerna , Ds. Pesaren , Ds. Banjaran , Kec. Dukuhturi , Ds. Kepandean , Ds. Pagongan , Ds. Dukuhturi , Ds. Sidakaton , Ds. Sidapurna",TEGAL,JAWA TENGAH,,0,0,0,0,210,0
-,3306,2025-12-28,BANJIR,"Kecamatan: Kec. Grabak, Ds. Trimulyo",PURWOREJO,JAWA TENGAH,,0,0,0,0,50,0
-,3315,2025-12-26,BANJIR,"Kecamatan: Kec. Pulokulon, Ds. Pojok, Kec. Toroh, Ds. Kantong, Kec. Purwodadi, Kel. Purwodadi, Ds. Candisari",GROBOGAN,JAWA TENGAH,,0,0,0,0,100,0
-,3374,2025-12-26,BANJIR,"Kecamatan: Kec. Ngaliyan, Kel. Wonosari",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,980,0
-,3376,2025-12-26,BANJIR,"Kecamatan: Kec. Tegal Barat , Kel. Muarareja, Kel. Tegalsari, Kec. Tegal Timur, Kel. Mintaragen, Kel. Panggung",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,86,0
-,3320,2025-12-25,BANJIR,"Kecamatan: Kec. Tahunan, Ds. Tegalsambi",JEPARA,JAWA TENGAH,,0,0,0,0,15,0
-,3328,2025-12-23,BANJIR,"Kecamatan: Kec. Adiwerna, Ds. Benjaran",TEGAL,JAWA TENGAH,,0,0,0,0,10,0
-,3310,2025-12-21,BANJIR,"Kecamatan: Kec. Juwiring, Ds. Carikan, Ds.Taji, Kec. Wonosari, Ds. Kingkang, Ds. Gunting",KLATEN,JAWA TENGAH,,0,0,0,0,35,0
-,3328,2025-12-20,BANJIR,"Kecamatan: Kec. Bumijawa, Ds. Guci, Wisata Pemandian Air Panas Guci",TEGAL,JAWA TENGAH,,0,0,0,0,0,13
-,3302,2025-12-19,BANJIR,"Kecamatan: Kec. Purwokerto Timur, Kel. Kranji",BANYUMAS,JAWA TENGAH,,0,0,0,0,24,0
-,3302,2025-12-19,BANJIR,"Kecamatan: Kec. Kembaran, Ds. Pliken",BANYUMAS,JAWA TENGAH,,0,0,0,0,11,0
-,3374,2025-12-14,BANJIR,"Kecamatan: Kec. Tembalang , Kel. Meteseh",KOTA SEMARANG,JAWA TENGAH,,0,0,0,16,0,0
-,3318,2025-12-11,BANJIR,"Kecamatan: Kec. Batangan , Ds. Ketitang Wetan",PATI,JAWA TENGAH,,0,0,0,0,27,0
-,3374,2025-12-10,BANJIR,"Kecamatan: Kec. Tugu, Kel. Mangunharjo",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,20,0
-,3315,2025-12-06,BANJIR,"Kecamatan: Kec. Tanggungharjo, Kec. Tegowanu",GROBOGAN,JAWA TENGAH,,0,0,0,0,80,0
-,3314,2025-12-04,BANJIR,Kecamatan: Kec. Sidoharjo,SRAGEN,JAWA TENGAH,,0,0,0,0,93,0
-,3310,2025-12-02,BANJIR,"Kecamatan: Kec. Dlanggu, Ds. Banaran, Ds. Karang",KLATEN,JAWA TENGAH,,0,0,0,0,9,0
-,3301,2025-11-23,BANJIR,"Kecamatan: Kec. Bantarsari, Ds. Cikedondong, Ds. Bantarsari, Kec. Wanareja, Ds. Limbangan,, Ds. Madura, Ds. Tarisi, Ds. Sidamulyo, Kec. Kroya , Ds. Mujur, Ds. Mujur Lor , Ds. Gentasari",CILACAP,JAWA TENGAH,,0,0,0,0,841,0
-,3305,2025-11-23,BANJIR,"Kecamatan: Kec. Karangsambung, Kec Kebumen, Kec. Alian",KEBUMEN,JAWA TENGAH,,0,0,0,0,1,0
-,3301,2025-11-21,BANJIR,Kecamatan: Kec. Wanareja,CILACAP,JAWA TENGAH,,0,0,0,0,2042,0
-,3376,2025-11-21,BANJIR,Kecamatan: Kec. Tegal Barat,KOTA TEGAL,JAWA TENGAH,,0,0,0,0,18,0
-,3376,2025-11-19,BANJIR,Kecamatan: Kec. Tegal Barat,KOTA TEGAL,JAWA TENGAH,,0,0,0,0,20,0
-,3328,2025-11-15,BANJIR,Kecamatan: Kec. Tegal Barat,TEGAL,JAWA TENGAH,,0,0,0,0,82,0
-,3301,2025-11-14,BANJIR,Kecamatan: Kec. Kroya,CILACAP,JAWA TENGAH,,0,0,0,0,81,0
-,3302,2025-11-14,BANJIR,Kecamatan: Kec. Kemranjen,BANYUMAS,JAWA TENGAH,,0,0,0,0,185,0
-,3302,2025-11-12,BANJIR,"Kecamatan: Kec. Tambak, Kec. Sumpiuh",BANYUMAS,JAWA TENGAH,,0,0,0,0,399,0
-,3326,2025-11-12,BANJIR,Kecamatan: Kec. Siwalan,PEKALONGAN,JAWA TENGAH,,0,0,0,0,0,0
-,3376,2025-11-12,BANJIR,Kecamatan: Kec. Tegal Barat,KOTA TEGAL,JAWA TENGAH,,0,0,0,0,66,0
-,3376,2025-11-10,BANJIR,"Kecamatan: Kec. Tegal Barat, Kel. Pekauman, Kel. Tegalsari, Kec. Margadana, Kel. Cabawan, Kel. Sumurpanggang, Kec. Tegal Timur, Kel. Panggung",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,53,0
+,3329,2026-03-25,BANJIR,"Kecamatan:, Kec. Ketanggungan, Ds. Karangmalang, Ds. Ketanggungan , Ds. Cikeusal Lor, Ds. Padakaton, Ds. Dukuhturi, Ds. Buara, Ds. Kubangwungu, Ds. Dukuhtengah",BREBES,JAWA TENGAH,,0,0,1,0,7270,0
+,3374,2026-03-25,BANJIR,"Kecamatan:, Kec. Tembalang, Kel. Rowosari",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,0,0
+,3374,2026-03-14,BANJIR,"Kecamatan:, Kec. Tembalang, Kel. Rowosari, Kel. Meteseh, Kec. Ngaliyan, Kel. Kalipancur",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,303,0
+,3314,2026-03-04,BANJIR,"Kecamatan:, Kec. Ngrampal, Ds. Pilangsari, Ds. Kebonromo, Ds. Bener, Kec. Sragen, Kel. Karangtengah , Ds. Tangkil, Ds. Kedungupit, Kec. Sidoharjo , Ds. Sidoharjo, Ds. Sribit, Ds. Pandak, Kec. Masaran, Ds. Pringanom, Kec. Sambungmacan, Ds. Banaran",SRAGEN,JAWA TENGAH,,0,0,0,0,176,0
+,3374,2026-03-04,BANJIR,"Kecamatan:, Kec. Tugu, Kel. Mangkang Kulon",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,40,0
+,3305,2026-03-03,BANJIR,"Kecamatan:, Kec. Kebumen, Kel. Kebumen, Kec. Kutowinangun, Ds. Pekunden, Kec. Buayan, Ds. Rogodono, Ds. Tugu, Kec. Pejagoan, Ds. Kewayuhan",KEBUMEN,JAWA TENGAH,,0,0,0,0,33,0
+,3310,2026-03-03,BANJIR,"Kecamatan:, Kec. Trucuk (5 Desa), Ds. Kalikebo, Ds. Trucuk, Ds. Karangpakel, Ds. Gaden, Ds. Planggu, Kec. Prambanan (3 Desa), Ds. Kebondalem Lor, Ds. Tlogo, Ds. Pereng, Kec. Wedi (1 Desa), Ds. Melikan, Kec. Bayat (2 Desa), Ds. Paseban, Ds. Balong, Kec. Cawas (5 Desa), Ds. Cawas, Ds. Plosowangi, Ds. Baran, Ds. Japanan, Ds. Tlingsing, Ds. Bawak",KLATEN,JAWA TENGAH,,0,0,0,0,1565,0
+,3374,2026-02-26,BANJIR,"Kecamatan:, Kec. Ngaliyan, Kel. Wates, Kel. Purwoyoso",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,12,0
+,3321,2026-02-24,BANJIR,"Kecamatan:, Kec. Biringkanaya, Kel. Katimbang, Kel. Paccerakkang, Kec. Manggala, Kel. Manggala, Kel. Batua",DEMAK,JAWA TENGAH,,0,0,0,0,126,0
+,3311,2026-02-22,BANJIR,"Kecamatan:, Kec. Polokarto, Kec. Mojolaban , Kec. Grogol",SUKOHARJO,JAWA TENGAH,,1,0,0,0,46,0
+,3312,2026-02-22,BANJIR,"Kecamatan:, Kec. Wonogiri, Ds. Purworejo",WONOGIRI,JAWA TENGAH,,0,0,0,0,17,0
+,3310,2026-02-17,BANJIR,"Kecamatan:, Kec. Bayat, Ds. Ngerangan, Ds. Dukuh, Kec. Cawas, Ds. Karangasem, Ds. Burikan",KLATEN,JAWA TENGAH,,0,0,0,0,11,0
+,3315,2026-02-16,BANJIR,"Kecamatan:, Kec. Kedungjati, Ds. Klitikan, Ds. Kedungjati, Ds. Wates, Ds. Jumo, Ds. Deras, Ds. Kalimaro, Ds. Padas, Kec. Tegowanu, Ds. Tajemsari, Ds. Sukorejo, Ds. Kebonagung, Ds. Tlogorejo, Ds. Mangunsari, Ds. Medani, Ds. Karangpasar, Kec. Gubug, Ds. Penadaran, Ds. Baturagung, Ds. Papanrejo, Ds. Glapan, Ds. Ringinharjo, Kec. Purwodadi, Kel. Purwodadi, Kel. Kalongan, Ds. Karanganyar, Ds. Ngraji, Ds. Kuripan, Ds. Cingkrong, Ds. Kedungrejo, Kec. Karangrayung, Ds. Karangsono, Ds. Mojoagung, Ds. Termas, Kec. Geyer, Ds. Bangsri, Kec. Toroh, Ds. Tambirejo, Ds. Sindurejo, Ds. Katong, Ds. Sugihan , Ds. Depok, Ds. Boloh, Ds. Tunggak, Ds. Kenteng, Ds. Ngrandah, Ds. Krangganharjo, Ds. Plosoharjo, Kec. Pulokulon, Ds. Karangharjo, Kec. Penawangan, Ds. Leyangan, Ds. Toko, Ds. Sedadi, Ds. Tunggu, Ds. Karangwader, Ds. Pengkol, Kec. Godong, Ds. Tinanding, Kec. Tawangharjo, Ds. Mayahan, Ds. Jono, Kec. Klambu, Ds. Kandangrejo, Ds. Menawan, Ds. Terkesi",GROBOGAN,JAWA TENGAH,,0,0,0,2,10061,0
+,3321,2026-02-16,BANJIR,"Kecamatan:, Kec. Guntur, Ds. Tlogoweru, Kec. Kebonagung, Ds. Kebonagung",DEMAK,JAWA TENGAH,,0,0,0,0,3558,0
+,3328,2026-02-16,BANJIR,"Kecamatan:, Kec. Kramat, Ds. Plumbungan, Ds. Kemuning, Kec. Suradadi, Ds. Sidaharja",TEGAL,JAWA TENGAH,,0,0,1,1,896,0
+,3374,2026-02-16,BANJIR,"Kecamatan:, Kec. Tembalang, Kel. Mangunharjo, Kel. Rowosari, Kel. Meteseh, Kec. Genuk, Kel. Bangetan Wetan",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,613,0
+,3327,2026-02-15,BANJIR,"Kecamatan:, Kec. Pemalang, Ds. Tambakrejo, Ds. Bojongnangka, Ds. Wanamulya, Ds. Lawangrejo",PEMALANG,JAWA TENGAH,,0,0,0,0,5256,0
+,3315,2026-02-11,BANJIR,"Kecamatan:, Kec. Karangrayung , Ds. Nampu",GROBOGAN,JAWA TENGAH,,0,0,0,0,15,0
+,3329,2026-02-11,BANJIR,"Kecamatan:, Kec. Songgom, Ds. Songgom, Ds. Jatimakmur, Kec. Losari, Ds. Pekauman , Ds. Losari Kidul, Ds. Randusari , Kec. Jatibarang, Ds. Bojong Dk. Bayur, Ds. Kebogadung , Ds. Kedungtukang",BREBES,JAWA TENGAH,,0,0,0,0,340,0
+,3324,2026-02-10,BANJIR,"Kecamatan:, Kec. Boja, Ds. Campurejo, Ds. Tampingan, Ds. Boja , Kec. Kaliwungu Selatan, Ds. Kedungsuren, Ds. Darupono, Kec. Ngampel, Ds. Rejosari, Ds. Ngampelkulon, Ds. Ngampelwetan, Ds Sudipayung, Kec. Brangsong, Ds. Tunggulsari, Ds. Kertomulyo",KENDAL,JAWA TENGAH,,0,0,0,0,1300,0
+,3328,2026-02-10,BANJIR,"Kecamatan:, Kec. Margasari, Ds. Dukuhtengah",TEGAL,JAWA TENGAH,,0,0,0,0,26,0
+,3327,2026-02-05,BANJIR,"Kecamatan:, Kec. Pemalang, Kec. Taman, Kel. Wanarejan Selatan, Kel. Beji, Ds. Pedurungan, Kec. Petarukan, Ds. Kendaldoyong, Kec. Comal, Kec. Ampelgading, Kec. Ulujami, Ds. Pesantren, Ds. Mojo, Ds. Limbangan",PEMALANG,JAWA TENGAH,,0,0,0,0,8364,0
+,3376,2026-02-04,BANJIR,"Kecamatan:, Kec. Margadana, Kel. Pesurungan Lor, Kel. Krandon, Kec. Tegal Barat, Kel. Kraton, Kel Tegalsari, Kel. Pekauman, Kec. Tegal Timur, Kel. Mintaragen, Kel. Panggung",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,2381,0
+,3327,2026-01-31,BANJIR,"Kecamatan:, Kec. Pemalang, Kel.Widuri, Ds. Sugihwaras, Ds Tambakrejo,, Ds. Kebondalem,, Ds. Pelutan,, Ds. Mulyoharjo,, Kel. Wanarejan Selatan.",PEMALANG,JAWA TENGAH,,0,0,0,0,1147,0
+,3328,2026-01-24,BANJIR,"Kecamatan:, Kec. Bumijawa, Ds. Guci",TEGAL,JAWA TENGAH,,0,0,0,0,0,19
+,3329,2026-01-24,BANJIR,"Kecamatan:, Kec. Sirampog, Ds. Kaligiri, Ds. Sridadi, Kec. Bumiayu, Ds. Adisana, Ds. Penggarutan, Ds. Dukuhturi, Ds. Kalierang, Kec. Paguyangan, Ds. Wanatirta",BREBES,JAWA TENGAH,,0,0,0,16,84,0
+,3303,2026-01-23,BANJIR,"Kecamatan:, Kec. Karangreja, Ds. Kutabawa, Ds. Serang, Kec Mrebet, Ds. Sangkanayu, Ds. Lambur, Kec. Bobotsari",PURBALINGGA,JAWA TENGAH,,1,0,1,125,0,3
+,3327,2026-01-23,BANJIR,"Kecamatan:, Kec. Pulosari, Ds. Gunung sari, Ds. Penakir, Ds. Clekatakan, Ds. Batursari, Ds. Karangsari, Ds. Nyalambeng, Ds. Pulosari, Ds. Jurangmangu, Kec. Moga, Ds. Sima",PEMALANG,JAWA TENGAH,,1,0,9,34,285,20
+,3320,2026-01-18,BANJIR,"Kecamatan:, Kec.Keling, Kec.Jepara, Kec.Pakisaji, Kec.Nalumsari, Kec.Kembang, Kec.Donorojo, Kec.Kedung, Kec.Mayong, Kec.Batealit, Kec.Bangsri, Kec.Welahan, Kec.Pecangaan",JEPARA,JAWA TENGAH,,0,0,0,0,3415,0
+,3375,2026-01-17,BANJIR,"Kecamatan:, Kec. Pekalongan Barat, Kel. Tirto, Kec. Siwalan, Ds. Pait, Kec. Wonokerto, Ds. Rowoyoso, Kec. Tirto, Ds. Pacar, Ds. Jeruksari, Ds. Karangjompo",KOTA PEKALONGAN,JAWA TENGAH,,0,0,0,0,14397,0
+,3325,2026-01-16,BANJIR,"Kecamatan:, Kec. Batang, Kel. Karangasem Utara, Kel. Kasepuhan, Kel. Watesalit, Kel. Proyonanggan Tengah, Ds. Klidang Lor, Ds. Denasri, Ds. Kalipucang Wetan, Ds. Kalipucang Kulon, Ds. Kalisalak",BATANG,JAWA TENGAH,,0,0,0,0,2800,0
+,3326,2026-01-16,BANJIR,"Kecamatan:, Kec. Siwalan, (3 Ds), Ds. Pait, Ds. Depok, Ds. Mejasem, Kec. Sragi, (1 Kel/ 1 Ds), Kel. Sragi, Ds. Klunjukan, Kec. Tirto, (9 Ds), Ds. Pacar, Ds. Mulyorejo, Ds. Karangjompo, Ds. Tegaldowo, Ds. Jeruksari, Ds. Curug, Ds. Pandanarum, Ds. Tanjung, Ds. Samborejo, Kec. Buaran, Kel. Simbang Kulon, Kec.Wonokerto, (8 Ds), Ds. Wonokerto Wetan, Ds. Tratebang, Ds. Pesanggrahan, Ds. Wonokerto Kulon, Ds. Api Api, Ds. Pecakaran, Ds. Sijambe, Ds. Rowoyoso, Kec. Wiradesa, (2 Kel / 1 Ds), Kel. Pekuncen, Kel. Bener, Ds. Bondansari",PEKALONGAN,JAWA TENGAH,,1,0,0,0,11582,0
+,3327,2026-01-16,BANJIR,"Kecamatan:, Kec. Ulujami, Ds. Sido Mulyo, Kec. Randudongkal, Ds. Randudongkal, Kec. Petarukan, Ds. Klagen",PEMALANG,JAWA TENGAH,,0,0,0,0,2987,0
+,3320,2026-01-15,BANJIR,"Kecamatan:, Kec. Donorojo, Ds. Ujungwatu",JEPARA,JAWA TENGAH,,0,0,0,0,136,0
+,3324,2026-01-15,BANJIR,"Kecamatan:, Kec. Kaliwungu, Ds. Sarirejo, Ds. Wonorejo, Kec. Kaluwung Selatan, Kec. Brangsong, Ds. Purwokerto, Ds. Turunrejo, Ds. Rejosari, Kec. Ringinarum, Ds. Kedunggading, Kec. Ngampel, Ds. Ngampel, Ds. Banyuurip, Ds. Dempelrejo, Ds. Putatgede, Kec. Kendal, Kel. Trompo, Kel. Sijeruk, Kel. Candiroto, Kel. Kebondalem, Kel. Kalibuntu Wetan, Kel. Langenharjo, Kel. Pegulon, Kel. Patukangan, Kel. Pekauman, Kel. Ngilir, Kel. Balok, Kel. Ketapang, Kel. Karangsari, Kel. Jetis, Kec. Rowosari, Ds. Rowosari, Ds. Bulak, Ds. Pojoksari, Ds. Tambaksari, Ds. Gempolsewu, Kec. Plantungan",KENDAL,JAWA TENGAH,,0,0,0,0,11479,0
+,3374,2026-01-15,BANJIR,"Kecamatan:, Kec. Ngaliyan , Kel. Wonosari, Kec. Tugu, Kel. Mangkang Kulon, Kel. Mangunharjo",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,530,0
+,3310,2026-01-12,BANJIR,"Kecamatan:, Kec. Delanggu, Ds. Banaran, Ds. Bowan, Kec. Juwiring, Ds. Jetis, Kec. Karangdowo, Ds. Kupang",KLATEN,JAWA TENGAH,,0,0,0,0,10,0
+,3325,2026-01-10,BANJIR,"Kecamatan:, Kec. Batang, Ds. Karangasem Utara, Ds. Klidang Lor",BATANG,JAWA TENGAH,,0,0,0,0,0,0
+,3318,2026-01-09,BANJIR,"Kecamatan:, Kecamatan Pati:, Ds. Purworejo, Ds. Widorokandang, Ds. Sugiharjo, Ds. Dengkek, Ds. Sidoharjo, Ds. Semampir, Ds. Kalidoro, Ds. Pati Wetan, Ds. Pati Lor, Ds. Parenggan, Ds. Kutoharjo, Ds. Payang, Ds. Mulyoharjo, Ds. Sidokerto, Kecamatan Wedarijaksa:, Ds. Jatimulyo, Ds. Ngurensiti, Ds. Panggungroyom, Ds. Pagerharjo, Ds. Margorejo, Kecamatan Margoyoso:, Sekarjalak, Ds. Bulumanis Kidul, Ds. Tunjungrejo, Kecamatan Tayu:, Ds. Sambiroto, Ds. Keboromo, Ds. Tunggulsari, Kecamatan Dukuhseti:, Ds. Banyutowo, Ds. Tegalombo, Ds. Dumpil, Ds. Puncel, Ds. Ngagel, Ds. Kembang, Kecamatan Margorejo:, Ds. Sukoharjo, Ds. Sukokulon, Ds. Jimbaran, Kecamatan Tambakromo:, Ds. Sinomwidodo, Ds. Angkatan Kidul, Ds. Angkatan Lor, Kecamatan Gabus:, Ds. Tanjunganom, Ds. Penanggungan, Kecamatan Winong:, Ds. Bumiharjo, Ds. Winong, Kecamatan Batangan:, Ds. Ketitang Wetan, Ds. Raci, Ds. Ngening, Ds. Klayusiwalan, Kecamatan Juwana:, Ds. Jepuro, Ds. Kedungpancing, Ds. Bumirejo, Ds. Doropayung, Ds. Kudukeras, Kecamatan Pucakwangi:, Ds. Grogolsari, Kec. Tlogowungu, Kec. Jakenan, Kec. Sukolilo, Kec. Gunungwungkal, Kec. Gembong, Kec. Trangkil, Kec. Cluwak, Kec. Kayen",PATI,JAWA TENGAH,,0,0,0,123,706,1
+,3319,2026-01-09,BANJIR,"Kecamatan:, Ds. Kesambi, Ds. Jojo, Ds. Mejobo, Ds. Golantepus, Ds. Temulus, Ds. Tenggeles, Ds. Hadiwarno, Ds. Payaman, Ds. Kirig, Ds. Gulang, Kec. Kota Kudus, Ds. Demangan, Ds. Singocandi, Kec. Jekulo, Ds. Hadipolo, Ds. Bulungcangkring, Ds. Bulung Kulon, Ds. Sadang, Ds. Pladen, Kec. Bae, Ds. Ngembalrejo, Kec. Kaliwungu, Ds. Sidorekso, Ds. Mijen, Ds. Papringan, Ds. Gamong, Ds. Prambatan Kidul, Ds. Setrokalangan, Ds. Kedungdowo, Ds. Kaliwungu, Kec. Undaan, Ds. Ngemplak, Ds. Karangrowo, Kec. Jati, Ds. Ploso, Ds. Ngembal Kulon, Ds. Pasuruhan Lor, Ds. Loram Kulon, Ds. Jetiskapuan, Ds. Tanjungkarang",KUDUS,JAWA TENGAH,,3,0,0,0,4870,0
+,3318,2026-01-08,BANJIR,"Kecamatan:, Kecamatan / 2 Desa), Kec. Dukuhseti, Ds.Tawangrejo, Tegalombo",PATI,JAWA TENGAH,,0,0,0,0,75,0
+,3321,2026-01-08,BANJIR,"Kecamatan:, Kec. Sayung, Ds. Kalisari, Ds. Sayung, Kec. Demak, Kel. Betokan, Ds. Karangmlati, Kel. Bintoro, Kel. Kadilangu, Kel. Mangunjiwan, Kec. Karanganyar, Ds. Wonorejo, Kec. Bonang, Ds. Bonangrejo, Ds. Tridonorejo, Ds. Jatimulyo, Kec. Mijen, Ds. Klaten, Ds. Pasir, Ds. Ngelokulon, Ds. Mlaten, Ds. Pecuk, Ds. Jleper",DEMAK,JAWA TENGAH,,0,0,0,0,1668,0
+,3320,2026-01-05,BANJIR,"Kecamatan:, Kec. Kalinyamatan, Ds. Batukali",JEPARA,JAWA TENGAH,,0,0,0,0,0,0
+,3321,2026-01-05,BANJIR,"Kecamatan:, Kec. Sayung, Ds. Kalisari, Ds. Sayung",DEMAK,JAWA TENGAH,,0,0,0,0,130,0
+,3315,2026-01-04,BANJIR,"Kecamatan:, Kec. Klambu, Ds. Klambu, Kec. Karang gayung, Ds. Karangsono, Kec. Toroh, Ds. Katong",GROBOGAN,JAWA TENGAH,,0,0,0,0,140,0
+,3376,2026-01-01,BANJIR,"Kecamatan:, Kec. Margadana, - Kel. Sumurpanggang, - Kel. Kaligangsa, - Kel. Krandon",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,386,0
+,3376,2025-12-30,BANJIR,"Kecamatan:, Kec. Margadana, Kel. Sumurpanggang, ⁠Kel. Kaligangsa, Kel. Krandon",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,386,0
+,3328,2025-12-29,BANJIR,"Kecamatan:, Kec. Adiwerna , Ds. Pesaren , Ds. Banjaran , Kec. Dukuhturi , Ds. Kepandean , Ds. Pagongan , Ds. Dukuhturi , Ds. Sidakaton , Ds. Sidapurna",TEGAL,JAWA TENGAH,,0,0,0,0,210,0
+,3306,2025-12-28,BANJIR,"Kecamatan:, Kec. Grabak, Ds. Trimulyo",PURWOREJO,JAWA TENGAH,,0,0,0,0,50,0
+,3315,2025-12-26,BANJIR,"Kecamatan:, Kec. Pulokulon, Ds. Pojok, Kec. Toroh, Ds. Kantong, Kec. Purwodadi, Kel. Purwodadi, Ds. Candisari",GROBOGAN,JAWA TENGAH,,0,0,0,0,100,0
+,3374,2025-12-26,BANJIR,"Kecamatan:, Kec. Ngaliyan, Kel. Wonosari",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,980,0
+,3376,2025-12-26,BANJIR,"Kecamatan:, Kec. Tegal Barat , Kel. Muarareja, Kel. Tegalsari, Kec. Tegal Timur, Kel. Mintaragen, Kel. Panggung",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,86,0
+,3320,2025-12-25,BANJIR,"Kecamatan:, Kec. Tahunan, Ds. Tegalsambi",JEPARA,JAWA TENGAH,,0,0,0,0,15,0
+,3328,2025-12-23,BANJIR,"Kecamatan:, Kec. Adiwerna, Ds. Benjaran",TEGAL,JAWA TENGAH,,0,0,0,0,10,0
+,3310,2025-12-21,BANJIR,"Kecamatan:, Kec. Juwiring, Ds. Carikan, Ds.Taji, Kec. Wonosari, Ds. Kingkang, Ds. Gunting",KLATEN,JAWA TENGAH,,0,0,0,0,35,0
+,3328,2025-12-20,BANJIR,"Kecamatan:, Kec. Bumijawa, Ds. Guci, Wisata Pemandian Air Panas Guci",TEGAL,JAWA TENGAH,,0,0,0,0,0,13
+,3302,2025-12-19,BANJIR,"Kecamatan:, Kec. Purwokerto Timur, Kel. Kranji",BANYUMAS,JAWA TENGAH,,0,0,0,0,24,0
+,3302,2025-12-19,BANJIR,"Kecamatan:, Kec. Kembaran, Ds. Pliken",BANYUMAS,JAWA TENGAH,,0,0,0,0,11,0
+,3374,2025-12-14,BANJIR,"Kecamatan:, Kec. Tembalang , Kel. Meteseh",KOTA SEMARANG,JAWA TENGAH,,0,0,0,16,0,0
+,3318,2025-12-11,BANJIR,"Kecamatan:, Kec. Batangan , Ds. Ketitang Wetan",PATI,JAWA TENGAH,,0,0,0,0,27,0
+,3374,2025-12-10,BANJIR,"Kecamatan:, Kec. Tugu, Kel. Mangunharjo",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,20,0
+,3315,2025-12-06,BANJIR,"Kecamatan:, Kec. Tanggungharjo, Kec. Tegowanu",GROBOGAN,JAWA TENGAH,,0,0,0,0,80,0
+,3314,2025-12-04,BANJIR,"Kecamatan:, Kec. Sidoharjo",SRAGEN,JAWA TENGAH,,0,0,0,0,93,0
+,3310,2025-12-02,BANJIR,"Kecamatan:, Kec. Dlanggu, Ds. Banaran, Ds. Karang",KLATEN,JAWA TENGAH,,0,0,0,0,9,0
+,3301,2025-11-23,BANJIR,"Kecamatan:, Kec. Bantarsari, Ds. Cikedondong, Ds. Bantarsari, Kec. Wanareja, Ds. Limbangan,, Ds. Madura, Ds. Tarisi, Ds. Sidamulyo, Kec. Kroya , Ds. Mujur, Ds. Mujur Lor , Ds. Gentasari",CILACAP,JAWA TENGAH,,0,0,0,0,841,0
+,3305,2025-11-23,BANJIR,"Kecamatan:, Kec. Karangsambung, Kec Kebumen, Kec. Alian",KEBUMEN,JAWA TENGAH,,0,0,0,0,1,0
+,3301,2025-11-21,BANJIR,"Kecamatan:, Kec. Wanareja",CILACAP,JAWA TENGAH,,0,0,0,0,2042,0
+,3376,2025-11-21,BANJIR,"Kecamatan:, Kec. Tegal Barat",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,18,0
+,3376,2025-11-19,BANJIR,"Kecamatan:, Kec. Tegal Barat",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,20,0
+,3328,2025-11-15,BANJIR,"Kecamatan:, Kec. Tegal Barat",TEGAL,JAWA TENGAH,,0,0,0,0,82,0
+,3301,2025-11-14,BANJIR,"Kecamatan:, Kec. Kroya",CILACAP,JAWA TENGAH,,0,0,0,0,81,0
+,3302,2025-11-14,BANJIR,"Kecamatan:, Kec. Kemranjen",BANYUMAS,JAWA TENGAH,,0,0,0,0,185,0
+,3302,2025-11-12,BANJIR,"Kecamatan:, Kec. Tambak, Kec. Sumpiuh",BANYUMAS,JAWA TENGAH,,0,0,0,0,399,0
+,3326,2025-11-12,BANJIR,"Kecamatan:, Kec. Siwalan",PEKALONGAN,JAWA TENGAH,,0,0,0,0,0,0
+,3376,2025-11-12,BANJIR,"Kecamatan:, Kec. Tegal Barat",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,66,0
+,3376,2025-11-10,BANJIR,"Kecamatan:, Kec. Tegal Barat, Kel. Pekauman, Kel. Tegalsari, Kec. Margadana, Kel. Cabawan, Kel. Sumurpanggang, Kec. Tegal Timur, Kel. Panggung",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,53,0
 ,3305,2025-11-09,BANJIR,Kecamatan:,KEBUMEN,JAWA TENGAH,,0,0,0,0,715,0
-,3301,2025-11-08,BANJIR,"Kecamatan: Kec. Kampung Laut, Kec. Wanareja, Kec. Dayeuhluhur, Kec. Majenang, Kec. Cimanggu, Kec. Bantarsari, Kec. Wanareja",CILACAP,JAWA TENGAH,,0,0,0,0,2067,0
-,3302,2025-11-08,BANJIR,"Kecamatan: Kec. Ajibarang, Ds. Pancasan , Ds. Tipar Kidul, Ds. Sawangan , Kec. Purwokerto Selatan, Kel. Karangklesem, Kel. Tanjung , Kec. Gumelar, Ds. Paningkaban , Ds. Gancang , Ds. Tlaga , Ds. Gumelar , Ds. Cilangkap , Ds. Karangkemojing , Kec. Pekuncen, Ds. Cibangkong , Ds. Pasiraman Lor , Ds. Sawangan , Kec. Lumbir, Ds. Parungkamal , Ds. Canduk, Ds. Lumbir , Ds. Dermaji , Ds. Cidora , Kec. Somagede, Ds. Somagede, Ds. Kanding, Ds. Kemawi , Kec. Kebasen, Ds. Mandirancan , Ds. Kaliwedi , Ds. Tumiyang , Ds. Kalisalak , Kec. Tambak, Ds. Watuagung , Kec. Purwojati, Ds. Karangtalun Kidul, Kec. Purwokerto Barat, Kel. Pasir Kidul, Kec. Cilongok, Ds. Jatisaba, Ds. Gununglurah, Ds. Sokawera , Kec. Sokaraja, Ds. Wiradadi , Ds. Kalikidang, Kec. Patikraja, Ds. Pegalongan, Kec. Kalibagor, Ds. pekaja, Kec. Banyumas, Ds. Sudagaran",BANYUMAS,JAWA TENGAH,,0,0,0,0,56,0
-,3303,2025-11-08,BANJIR,Kecamatan: Kec. Bobotsari,PURBALINGGA,JAWA TENGAH,,0,0,0,0,0,0
-,3329,2025-11-08,BANJIR,"Kecamatan: Kec. Sirampog , Kec. Bumiayu, Kec. Bantarkawung",BREBES,JAWA TENGAH,,3,0,0,24,41,1
-,3314,2025-11-03,BANJIR,Kecamatan: Kec. Gondang,SRAGEN,JAWA TENGAH,,0,0,0,0,0,0
-,3329,2025-11-03,BANJIR,Kecamatan: Kec. Losari,BREBES,JAWA TENGAH,,0,0,0,0,2378,0
-,3315,2025-10-31,BANJIR,Kecamatan: Kec. Karangrayung,GROBOGAN,JAWA TENGAH,,0,0,0,0,0,0
-,3321,2025-10-29,BANJIR,"Kecamatan: Kec. Karangtengah, Kec. Sayung, Kec. Guntur, Kec. Karanganyar, Kec. Wonosalam",DEMAK,JAWA TENGAH,,0,0,0,0,6779,0
-,3317,2025-10-26,BANJIR,"Kecamatan: Kec. Sumber , Kec. Kaliori",REMBANG,JAWA TENGAH,,0,0,0,0,25,0
-,3318,2025-10-26,BANJIR,"Kecamatan: Kec. Batangan, Kec. Juwana",PATI,JAWA TENGAH,,0,0,0,0,653,0
-,3321,2025-10-24,BANJIR,"Kecamatan: Kec. Karangtengah, Kec. Sayung, Kec. Guntur, Kec. Karanganyar, Kec. Wonosalam",DEMAK,JAWA TENGAH,,0,0,0,0,2762,0
-,3304,2025-10-23,BANJIR,"Kecamatan: Kec. Banjarnegara, Kec. Purwanegara, Kec. Bawang",BANJARNEGARA,JAWA TENGAH,,0,0,0,0,0,0
-,3374,2025-10-22,BANJIR,"Kecamatan: Kec. Genuk , Kec. Pedurungan, Kec. Gayamsari",KOTA SEMARANG,JAWA TENGAH,,4,1,0,0,22653,0
-,3314,2025-10-21,BANJIR,Kecamatan: Kec. Plupuh,SRAGEN,JAWA TENGAH,,0,0,0,0,26,0
-,3315,2025-10-21,BANJIR,"Kecamatan: Kec. Geyer , Kec. Tanggungharjo, Kec. Tegowanu, Kec. Kedungjati, Kec. Gubug, Kec. Klambu, Kec. Kradenan, Kec.Purwodadi, Kec. Godong, Kec. Penawangan, Kec. Toroh, Kec. Brati, Kec. Karangrayung, Kec. Grobogan",GROBOGAN,JAWA TENGAH,,0,0,0,0,2378,0
-,3301,2025-10-12,BANJIR,"Kecamatan: Kec. Cilacap Selatan, Kec. Jeruklegi, Kec. Cilacap Tengah",CILACAP,JAWA TENGAH,,0,0,0,0,65094,0
-,3310,2025-10-12,BANJIR,"Kecamatan: Kec. Cawas , Kec. Gantiwarno , Kec. Jogonalan",KLATEN,JAWA TENGAH,,0,0,1,38,0,4
-,3302,2025-09-11,BANJIR,Kecamatan: Kec. Sokaraja,BANYUMAS,JAWA TENGAH,,0,0,0,0,3,0
-,3303,2025-09-11,BANJIR,Kecamatan: Kec. Kemangkon,PURBALINGGA,JAWA TENGAH,,0,0,0,0,0,0
-,3301,2025-08-18,BANJIR,Kecamatan: Kec. Kawunganten,CILACAP,JAWA TENGAH,,0,0,0,0,122,0
-,3303,2025-08-03,BANJIR,Kecamatan: Kec. Kaligondang,PURBALINGGA,JAWA TENGAH,,2,1,0,0,0,0
-,3324,2025-06-27,BANJIR,"Kecamatan: Kec. Kendal, Kec. Patebon, Kec. Kaliwungu",KENDAL,JAWA TENGAH,,0,0,0,0,374,0
-,3315,2025-06-18,BANJIR,"Kecamatan: Kec. Tegowanu , Kec. Gubug",GROBOGAN,JAWA TENGAH,,0,0,0,0,100,0
-,3318,2025-06-18,BANJIR,Kecamatan: Kec. Batangan,PATI,JAWA TENGAH,,0,0,0,0,63,0
-,3325,2025-06-05,BANJIR,Kecamatan: Kec. Batang,BATANG,JAWA TENGAH,,0,0,0,0,0,0
-3375 101 20250528 1,3375,2025-05-28,BANJIR,Kecamatan: Kec. Pekalongan Utara,KOTA PEKALONGAN,JAWA TENGAH,,0,0,0,0,1843,0
-3301 101 20250524 1,3301,2025-05-24,BANJIR,Kecamatan: Kec. Wanareja,CILACAP,JAWA TENGAH,,0,0,0,0,140,0
-3327 101 20250523 1,3327,2025-05-23,BANJIR,Kecamatan: Kec. Ulujami,PEMALANG,JAWA TENGAH,,0,0,0,0,7108,0
-3374 101 20250523 1,3374,2025-05-23,BANJIR,Kecamatan: Kec. Semarang Utara,KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,35,0
-3302 101 20250522 1,3302,2025-05-22,BANJIR,Kecamatan: Kec. Tambak,BANYUMAS,JAWA TENGAH,,0,0,0,0,0,0
-3310 101 20250522 1,3310,2025-05-22,BANJIR,"Kecamatan: Kec. Klaten Utara, Kec. Truncuk, Kec. Klaten Tengah",KLATEN,JAWA TENGAH,,0,0,0,2,52,1
-3315 101 20250521 1,3315,2025-05-21,BANJIR,"Kecamatan: Kec. Tawangharjo, Ds. Jono, Ds. Mahayan, Kec. Purwodadi, Kel. Purwodadi, Ds. Karanganyar, Ds. Kedungrejo, Kel. Kuripan, Kec. Grobogan, Ds. Getasrejo, Kec. Brati, Ds. Jangkungharjo",GROBOGAN,JAWA TENGAH,,0,0,0,0,427,0
-3318 101 20250521 1,3318,2025-05-21,BANJIR,Kecamatan: Kec. Tayu,PATI,JAWA TENGAH,,0,0,0,0,926,0
-3326 101 20250521 1,3326,2025-05-21,BANJIR,"Kecamatan: Kec. Siwalan, Kec. Tirto",PEKALONGAN,JAWA TENGAH,,0,0,0,0,993,0
-3329 101 20250521 1,3329,2025-05-21,BANJIR,Kecamatan: Kec. Losari,BREBES,JAWA TENGAH,,0,0,0,0,4500,0
-3316 101 20250519 1,3316,2025-05-19,BANJIR,"Kecamatan: Kec. Ngawen, Ds. Bergolo, Ds. Bradag, Ds. Punggursugih, Ds. Talokwohmojo, Ds. Gedebeg, Ds. Karangtengah, Ds. Kendayaan, Ds. Bandungrojo, Ds. Sambonganyar, Ds. Sendangagung , Kec. Kradenan, Ds. Mojorembun, Ds. Sumber, Kec. Blora, Ds. Pelem, Ds. Jepangrejo, Ds. Andongrejo, Ds. Sendangharjo, Kec. Banjarrejo, Ds. Klopoduwur, Ds. Gedongsari, Ds. Balongsari, Ds. Mojowetan, Ds. Jatisari, Ds. Klopoduwur, Kec. Jepon, Ds. Ngampon, Ds. Jomblang, Ds. Palon, Kec. Kedungtuban, Ds. Kedungtuban, Ds. Ngraho, Ds. Sidorejo, Ds. Gondel, Kec. Cepu, Ds. Ngelo , Ds. Ngroto , Ds. Karangboyo, Ds. Tambakromo, Kec. Kunduran, Ds. Bakah , Ds. Ngilen , Ds. Tawangrejo , Ds. Kemiri, Kec. RanduBlatung, Ds. Ngliron, Kec. Sambong, Ds. Biting",BLORA,JAWA TENGAH,,0,0,0,21,2401,9
-3318 101 20250519 1,3318,2025-05-19,BANJIR,"Kecamatan: Kec. Jakenan, Kec. Batangan, Kec. Tambakromo, Kec. Winong, Kec. Gabus",PATI,JAWA TENGAH,,0,0,0,0,220,0
-3321 101 20250517 1,3321,2025-05-17,BANJIR,"Kecamatan: Kec. Karang Tengah, Kec. Kebonagung, Kec. Bonang, Kec. Sayung, Kec. Guntur",DEMAK,JAWA TENGAH,,0,0,0,0,10104,0
-3308 101 20250516 1,3308,2025-05-16,BANJIR,Kecamatan: Kajoran,MAGELANG,JAWA TENGAH,,2,0,0,0,0,0
-3315 101 20250516 1,3315,2025-05-16,BANJIR,"Kecamatan: (8 Kec , 19 Desa/Kel), Kec. Tegowanu, Ds. Tanggirejo, Ds. Sukorejo, Ds. Medani, Kec. Tanggungharjo, Ds. Sugihmanik, Kec. Gubug, Ds. Penadaran, Kec. Godong, Ds. Tungu, Ds. Latak, Ds. Manggarmas, Ds. Harjowinangun, Kec. Karangrayung, Ds. Termas, Ds. Putatnganten, Ds. Temurejo, Kec. Tawangharjo, Ds. Jono, Ds. Mayahan, Kec. Purwodadi, Kel. Purwodadi, Ds. Karanganyar, Ds. Kedungrejo, Kel. Kuripan, Kec. Grobogan, Ds. Getasrejo",GROBOGAN,JAWA TENGAH,,0,0,0,0,439,0
-3302 101 20250514 1,3302,2025-05-14,BANJIR,"Kecamatan: Kec. Purwokerto Timur, Kec. Kemranjen, Kec. Kebasen",BANYUMAS,JAWA TENGAH,,0,0,0,0,30,0
-3303 101 20250514 1,3303,2025-05-14,BANJIR,Kecamatan: Kemangon,PURBALINGGA,JAWA TENGAH,,0,0,0,0,98,0
-3373 101 20250511 1,3373,2025-05-11,BANJIR,"Kecamatan: Kec. Tingkir, Kec. Sidorejo",KOTA SALATIGA,JAWA TENGAH,,0,0,0,0,67,0
-3310 101 20250509 1,3310,2025-05-09,BANJIR,"Kecamatan: Kec. Prambanan, Kec. Tulung, Kec. Kebonarum",KLATEN,JAWA TENGAH,,0,0,0,2,34,0
-3318 101 20250428 1,3318,2025-04-28,BANJIR,Kecamatan: Kec. Jakenan,PATI,JAWA TENGAH,,0,0,0,0,145,0
-3318 101 20250427 1,3318,2025-04-27,BANJIR,Kecamatan: Tambakromo,PATI,JAWA TENGAH,,0,0,0,0,60,0
-3303 101 20250418 1,3303,2025-04-18,BANJIR,Kecamatan: Bobotsari,PURBALINGGA,JAWA TENGAH,,0,0,0,0,1,0
-3317 101 20250417 1,3317,2025-04-17,BANJIR,"Kecamatan: Kec. Rembang, Kec. Pamotan, Kec. Sarang",REMBANG,JAWA TENGAH,,0,0,0,0,85,0
-3329 101 20250416 1,3329,2025-04-16,BANJIR,Kecamatan: Bantarkawung,BREBES,JAWA TENGAH,,0,0,0,0,0,2
-3323 101 20250408 1,3323,2025-04-08,BANJIR,Kecamatan: Selopampang,TEMANGGUNG,JAWA TENGAH,,0,0,0,0,27,0
-3372 101 20250408 1,3372,2025-04-08,BANJIR,"Kecamatan: Kec. Banjarsari, Kec. Lawean",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,125,0
-3316 101 20250404 1,3316,2025-04-04,BANJIR,Kecamatan: Cepu,BLORA,JAWA TENGAH,,0,0,0,0,468,0
-3309 101 20250403 1,3309,2025-04-03,BANJIR,Kecamatan: Ngemplak,BOYOLALI,JAWA TENGAH,,0,0,0,0,0,0
-3372 101 20250403 1,3372,2025-04-03,BANJIR,Kecamatan: Banjarsari,KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,158,0
-3301 101 20250402 1,3301,2025-04-02,BANJIR,"Kecamatan: Kec. Cimanggu, Kec. Wanareja",CILACAP,JAWA TENGAH,,0,0,0,0,80,0
-3305 101 20250328 1,3305,2025-03-28,BANJIR,"Kecamatan: Kec. Kebumen , Kec. Sruweng, Kec. Karang Anyar , Kec. Alian , Kec. Adimulyo , Kec. Padureso, Kec. Rowokele, Kec. Gombong",KEBUMEN,JAWA TENGAH,,0,0,0,0,1762,0
-3306 101 20250328 1,3306,2025-03-28,BANJIR,"Kecamatan: Kec. Kemiri, Ds. Rowobayem, Kec. Pituruh, Ds. Brengkol, Kec. Bagelen, Ds. Kalirejo, Ds. Bapangsari, Ds. Bagelen, Kec. Gebang, Ds. Seren, Kec. Purwodadi, Ds. Keduren, Ds. Jenarwetan, Kec. Bayan, Ds. Sambeng",PURWOREJO,JAWA TENGAH,,0,0,0,0,280,0
-3314 101 20250328 1,3314,2025-03-28,BANJIR,Kecamatan: Kec. Plupuh,SRAGEN,JAWA TENGAH,,0,0,0,0,0,0
-3318 101 20250325 1,3318,2025-03-25,BANJIR,Kecamatan: Kec. Juwana,PATI,JAWA TENGAH,,0,0,0,0,138,0
-3319 101 20250325 1,3319,2025-03-25,BANJIR,"Kecamatan: Bae, Mejobo, Jeluko",KUDUS,JAWA TENGAH,,0,0,0,0,99,0
-3317 101 20250322 1,3317,2025-03-22,BANJIR,"Kecamatan: Kab. Rembang (5 Kec / 22 Desa), Kec. Sedan, Ds. Gesikan,, Ds. Bogorejo,, Ds. Sambiroto,, Ds. Gandrirejo, Ds. Sidomulyo , Ds. Menoro, Ds. Mojosari, Kec. Lasem, Ds. Dasun, Ds. Bonang, Ds. Sendangasri, Kec. Kragan, Ds. Narukan, Ds. Sendangwaru, Ds. Sumurpule, Ds. Sendangmulyo, Kec. Sluke, Ds. Pangkalan, Ds. Trahan, Ds. Leran, Ds. Jurangjero , Ds. Jatisari, Ds. Sluke, Kec. Sarang, Ds. Gonggang, Ds. Sumbermulyo",REMBANG,JAWA TENGAH,,0,0,0,0,241,0
-3320 101 20250322 1,3320,2025-03-22,BANJIR,Kecamatan: Kec. Donorojo,JEPARA,JAWA TENGAH,,0,0,0,0,128,0
-3376 101 20250318 1,3376,2025-03-18,BANJIR,"Kecamatan: Kec. Margadana , Kec. Tegal Barat , Kec. Tegal Timur",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,26,0
-3318 101 20250316 1,3318,2025-03-16,BANJIR,Kecamatan: Batangan,PATI,JAWA TENGAH,,0,0,0,0,576,0
-3328 101 20250315 1,3328,2025-03-15,BANJIR,Kecamatan: Tarub,TEGAL,JAWA TENGAH,,0,0,0,0,44,0
-3321 101 20250313 1,3321,2025-03-13,BANJIR,Kecamatan: Guntur,DEMAK,JAWA TENGAH,,0,0,0,0,100,0
-3309 101 20250308 1,3309,2025-03-08,BANJIR,"Kecamatan: Kec. Sambi, Kec. Nogosari, Kec. Simo",BOYOLALI,JAWA TENGAH,,0,0,0,0,77,1
-3314 101 20250308 1,3314,2025-03-08,BANJIR,"Kecamatan: Kec. Kalijambe, Kec. Sragen, Kec. Sidoharjo",SRAGEN,JAWA TENGAH,,0,0,0,0,5,0
-3315 101 20250308 1,3315,2025-03-08,BANJIR,"Kecamatan: (6 Kec / 27 Desa, 2 Kel), Kec. Toroh, Ds. Boloh, Kec. Purwodadi, Kel. Purwodadi, Kel. Kalongan, Ds. Karanganyar, Kec. Tawangharjo, Ds. Jono, Kec. Kedungjati, Ds. Kedungjati, Ds. Klitikan, Ds. Panimbo, Ds. Kentengsari, Ds. Padas, Ds. Deras, Ds. Ngombak, Ds. Wates, Ds. Jumo, Ds. Kalimaro, Ds. Karanglangu, Kec. Gubug, Ds. Penadaran, Ds. Papanrejo, Ds. Baturagung, Ds. Ringin Kidul, Ds. Tlogomulyo, Ds. Tambakan, Kec. Tegowanu, Ds. Sukorejo, Ds. Pepe, Ds. Cangkring, Ds. Curug, Ds. Mangunsari, Ds. Gaji, Ds. Tanjungharjo",GROBOGAN,JAWA TENGAH,,0,0,0,0,6364,18
-3372 101 20250228 1,3372,2025-02-28,BANJIR,"Kecamatan: Kec. Jebres , Ds. Sewu, Kec. Banjarsari, Ds. Sambirejo",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,105,0
-3315 101 20250227 1,3315,2025-02-27,BANJIR,"Kecamatan: Kec. Toroh, Ds. Katong, Kec. Karangrayung, Ds. Sedadi, Kec. Purwodadi, Ds. Cingkrong, Ds. Pulorejo , Kec. Toroh , Ds. Tunggak , Ds. Katong, Ds. Sugih , Kec. Geyer",GROBOGAN,JAWA TENGAH,,0,0,0,0,44,0
-3314 101 20250225 1,3314,2025-02-25,BANJIR,Kecamatan: Kec. Gemolong,SRAGEN,JAWA TENGAH,,0,0,0,0,4,0
-3372 101 20250225 1,3372,2025-02-25,BANJIR,"Kecamatan: Kec. Pasar Kliwon, Kec. Jebres, Kec. Laweyan",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,108,0
-3311 101 20250224 1,3311,2025-02-24,BANJIR,"Kecamatan: Kec. Nguter, Ds. Kedungwinong, Ds. Celep, Ds. Kepuh, Ds. Pengkol, Ds. Daleman, Kec. Sukoharjo, Ds. Joho, Ds. Begajah, Kec. Tawangsari, Ds. Dalangan , Kec. Polokarto, Ds. Kemasan, Kec. Grogol, Ds. Gentan, Ds. Pandeyan, Kec. Baki, Ds. Gentan, Kec. Mojolaban, Ds. Laban, Kec. Baku",SUKOHARJO,JAWA TENGAH,,0,0,1,0,0,1
-3314 101 20250224 1,3314,2025-02-24,BANJIR,Kecamatan: Kec. Sidoharjo,SRAGEN,JAWA TENGAH,,0,0,0,0,0,0
-3310 101 20250221 1,3310,2025-02-21,BANJIR,"Kecamatan: Kec.Tembarak, Kec. Prambanan, Kec. Jogonalan",KLATEN,JAWA TENGAH,,0,0,0,0,68,0
-3328 101 20250210 1,3328,2025-02-10,BANJIR,"Kecamatan: Kec. Warureja, Kec. Adiwena, Kec. Suradadi, Kec. Kramat",TEGAL,JAWA TENGAH,,0,0,0,0,1168,0
-3318 101 20250206 1,3318,2025-02-06,BANJIR,"Kecamatan: Kec. Sukolilo, Ds. kasiyan, Kec. Juwana, Ds. Doropayung, Ds. Kedungpacing, Ds. Jepuro, Ds. Kudukeras, Ds. Gadingrejo, Kec. Gabus, Ds. Banjarsari, Ds. Kosekan, Ds. Tanjang, Ds. Babalan, Ds. Sunggingwarno, Ds. Soko, Kec. Margorejo, Ds. Sukokulon, Ds. Jimbaran, Ds. Bumirejo, Ds. Jambean Kidul, Kec. Pati, Ds. Mustokoharjo",PATI,JAWA TENGAH,,0,0,0,0,125,0
-3319 101 20250206 1,3319,2025-02-06,BANJIR,"Kecamatan: Kec. Kaliwungu (9 Desa) , Ds. Mijen, Ds. Sidorekso, Ds. Prambatan Lor, Ds. Prambatan Kidul, Ds. Garung Lor, Ds. Garung Kidul, Ds. Gamong, Ds. Kedungdowo, Ds. Karangampel, Kec. Jekulo (6 Desa), Ds. Hadipolo, Ds. Gondoharum, Ds. Terban, Ds. Sadang, Ds. Pladen, Ds. Sidomulyo , Kec. Mejobo (11 Desa), Ds. Golantepus, Ds. Gulang, Ds. Hadiwarno, Ds. Jepang, Ds. Jojo, Ds. Kesambi, Ds. Kirig, Ds. Mejobo, Ds. Payaman, Ds. Temulus, Ds. Tenggeles , Kec. Undaan (2 Desa), Ds. Ngemplak, Ds. Wates, Kec. Bae (6 Desa), Ds. Bacin, Ds. Dersalam, Ds. Ngembalrejo, Ds. Gondangmanis, Ds. Pedawang, Ds. Panjang, Kec. Jati (7 Desa) , Ds. Pasuruhan Lor, Ds. Pasuruhan Kidul, Ds. Jati Kulon, Ds. Jati Wetan, Ds. Tanjung Karang, Ds. Jetis Kapuan, Ds. Tumpang Krasak, Ds. Getas Pejaten, Ds. Ngembal Kulon",KUDUS,JAWA TENGAH,,0,0,0,1,0,0
-3321 101 20250131 1,3321,2025-01-31,BANJIR,"Kecamatan: Sayung, Karangtengah, Bonang",DEMAK,JAWA TENGAH,,0,0,0,0,4200,0
-3318 101 20250130 1,3318,2025-01-30,BANJIR,"Kecamatan: Kec. Sukolilo, Kec. Juwana, Kec. Gabus",PATI,JAWA TENGAH,,0,0,0,0,81,0
-3324 101 20250130 1,3324,2025-01-30,BANJIR,"Kecamatan: Kendal, Weleri, Kaliwungu, Rowosari, Patebon, Ringinarum",KENDAL,JAWA TENGAH,,0,0,0,0,10443,1
-3320 101 20250129 1,3320,2025-01-29,BANJIR,"Kecamatan: Kec. Mayong, Ds. Kuanyar, Kec. Mlonggo",JEPARA,JAWA TENGAH,,0,0,0,0,80,0
-3325 101 20250129 1,3325,2025-01-29,BANJIR,"Kecamatan: Kec. Batang, Kec. Tulis, Kec. Bawang",BATANG,JAWA TENGAH,,0,0,2,60,575,36
-3326 101 20250129 1,3326,2025-01-29,BANJIR,"Kecamatan: Kec. Siwalan, Kec. Tirto",PEKALONGAN,JAWA TENGAH,,0,0,0,0,3271,0
-3375 101 20250129 1,3375,2025-01-29,BANJIR,"Kecamatan: Kec. Pekalongan Barat, Kel. Medoro, Kel. Tirto, Kel. Podosugih, Kel. Pasirkratonkramat , Kec. Pekalongan Timur, Kel. Gamer , Kel. Siantoro, Kel. Kauman, Kel. Kalibaros, Kel. Klego, Kel. Karangmalang, Kec. Pekalongan Selatan, Kel. Jenggot, Kel. Banyurip, Kel. Buaran Kradenan, Kec. Pekalongan Utara, Kel. Krapyak, Kel. Pedukuhan Kraton, Kel. Bandengan, Kel. Poncol, Kel. Pringrejo",KOTA PEKALONGAN,JAWA TENGAH,,0,0,0,0,786,0
-3301 101 20250127 1,3301,2025-01-27,BANJIR,"Kecamatan: Kec. Wanareja, Kel. Sidomulyo",CILACAP,JAWA TENGAH,,0,0,0,0,0,0
-3372 101 20250127 1,3372,2025-01-27,BANJIR,Kecamatan: Banjarsari,KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,0,0
-3316 101 20250126 1,3316,2025-01-26,BANJIR,"Kecamatan: Kradenan, Kedungtuban, Cepu",BLORA,JAWA TENGAH,,0,0,0,0,30,0
-3320 101 20250126 1,3320,2025-01-26,BANJIR,Kecamatan: Kec. Mayong,JEPARA,JAWA TENGAH,,0,0,0,0,50,0
+,3301,2025-11-08,BANJIR,"Kecamatan:, Kec. Kampung Laut, Kec. Wanareja, Kec. Dayeuhluhur, Kec. Majenang, Kec. Cimanggu, Kec. Bantarsari, Kec. Wanareja",CILACAP,JAWA TENGAH,,0,0,0,0,2067,0
+,3302,2025-11-08,BANJIR,"Kecamatan:, Kec. Ajibarang, Ds. Pancasan , Ds. Tipar Kidul, Ds. Sawangan , Kec. Purwokerto Selatan, Kel. Karangklesem, Kel. Tanjung , Kec. Gumelar, Ds. Paningkaban , Ds. Gancang , Ds. Tlaga , Ds. Gumelar , Ds. Cilangkap , Ds. Karangkemojing , Kec. Pekuncen, Ds. Cibangkong , Ds. Pasiraman Lor , Ds. Sawangan , Kec. Lumbir, Ds. Parungkamal , Ds. Canduk, Ds. Lumbir , Ds. Dermaji , Ds. Cidora , Kec. Somagede, Ds. Somagede, Ds. Kanding, Ds. Kemawi , Kec. Kebasen, Ds. Mandirancan , Ds. Kaliwedi , Ds. Tumiyang , Ds. Kalisalak , Kec. Tambak, Ds. Watuagung , Kec. Purwojati, Ds. Karangtalun Kidul, Kec. Purwokerto Barat, Kel. Pasir Kidul, Kec. Cilongok, Ds. Jatisaba, Ds. Gununglurah, Ds. Sokawera , Kec. Sokaraja, Ds. Wiradadi , Ds. Kalikidang, Kec. Patikraja, Ds. Pegalongan, Kec. Kalibagor, Ds. pekaja, Kec. Banyumas, Ds. Sudagaran",BANYUMAS,JAWA TENGAH,,0,0,0,0,56,0
+,3303,2025-11-08,BANJIR,"Kecamatan:, Kec. Bobotsari",PURBALINGGA,JAWA TENGAH,,0,0,0,0,0,0
+,3329,2025-11-08,BANJIR,"Kecamatan:, Kec. Sirampog , Kec. Bumiayu, Kec. Bantarkawung",BREBES,JAWA TENGAH,,3,0,0,24,41,1
+,3314,2025-11-03,BANJIR,"Kecamatan:, Kec. Gondang",SRAGEN,JAWA TENGAH,,0,0,0,0,0,0
+,3329,2025-11-03,BANJIR,"Kecamatan:, Kec. Losari",BREBES,JAWA TENGAH,,0,0,0,0,2378,0
+,3315,2025-10-31,BANJIR,"Kecamatan:, Kec. Karangrayung",GROBOGAN,JAWA TENGAH,,0,0,0,0,0,0
+,3321,2025-10-29,BANJIR,"Kecamatan:, Kec. Karangtengah, Kec. Sayung, Kec. Guntur, Kec. Karanganyar, Kec. Wonosalam",DEMAK,JAWA TENGAH,,0,0,0,0,6779,0
+,3317,2025-10-26,BANJIR,"Kecamatan:, Kec. Sumber , Kec. Kaliori",REMBANG,JAWA TENGAH,,0,0,0,0,25,0
+,3318,2025-10-26,BANJIR,"Kecamatan:, Kec. Batangan, Kec. Juwana",PATI,JAWA TENGAH,,0,0,0,0,653,0
+,3321,2025-10-24,BANJIR,"Kecamatan:, Kec. Karangtengah, Kec. Sayung, Kec. Guntur, Kec. Karanganyar, Kec. Wonosalam",DEMAK,JAWA TENGAH,,0,0,0,0,2762,0
+,3304,2025-10-23,BANJIR,"Kecamatan:, Kec. Banjarnegara, Kec. Purwanegara, Kec. Bawang",BANJARNEGARA,JAWA TENGAH,,0,0,0,0,0,0
+,3374,2025-10-22,BANJIR,"Kecamatan:, Kec. Genuk , Kec. Pedurungan, Kec. Gayamsari",KOTA SEMARANG,JAWA TENGAH,,4,1,0,0,22653,0
+,3314,2025-10-21,BANJIR,"Kecamatan:, Kec. Plupuh",SRAGEN,JAWA TENGAH,,0,0,0,0,26,0
+,3315,2025-10-21,BANJIR,"Kecamatan:, Kec. Geyer , Kec. Tanggungharjo, Kec. Tegowanu, Kec. Kedungjati, Kec. Gubug, Kec. Klambu, Kec. Kradenan, Kec.Purwodadi, Kec. Godong, Kec. Penawangan, Kec. Toroh, Kec. Brati, Kec. Karangrayung, Kec. Grobogan",GROBOGAN,JAWA TENGAH,,0,0,0,0,2378,0
+,3301,2025-10-12,BANJIR,"Kecamatan:, Kec. Cilacap Selatan, Kec. Jeruklegi, Kec. Cilacap Tengah",CILACAP,JAWA TENGAH,,0,0,0,0,65094,0
+,3310,2025-10-12,BANJIR,"Kecamatan:, Kec. Cawas , Kec. Gantiwarno , Kec. Jogonalan",KLATEN,JAWA TENGAH,,0,0,1,38,0,4
+,3302,2025-09-11,BANJIR,"Kecamatan:, Kec. Sokaraja",BANYUMAS,JAWA TENGAH,,0,0,0,0,3,0
+,3303,2025-09-11,BANJIR,"Kecamatan:, Kec. Kemangkon",PURBALINGGA,JAWA TENGAH,,0,0,0,0,0,0
+,3301,2025-08-18,BANJIR,"Kecamatan:, Kec. Kawunganten",CILACAP,JAWA TENGAH,,0,0,0,0,122,0
+,3303,2025-08-03,BANJIR,"Kecamatan:, Kec. Kaligondang",PURBALINGGA,JAWA TENGAH,,2,1,0,0,0,0
+,3324,2025-06-27,BANJIR,"Kecamatan:, Kec. Kendal, Kec. Patebon, Kec. Kaliwungu",KENDAL,JAWA TENGAH,,0,0,0,0,374,0
+,3315,2025-06-18,BANJIR,"Kecamatan:, Kec. Tegowanu , Kec. Gubug",GROBOGAN,JAWA TENGAH,,0,0,0,0,100,0
+,3318,2025-06-18,BANJIR,"Kecamatan:, Kec. Batangan",PATI,JAWA TENGAH,,0,0,0,0,63,0
+,3325,2025-06-05,BANJIR,"Kecamatan:, Kec. Batang",BATANG,JAWA TENGAH,,0,0,0,0,0,0
+3375 101 20250528 1,3375,2025-05-28,BANJIR,"Kecamatan:, Kec. Pekalongan Utara",KOTA PEKALONGAN,JAWA TENGAH,,0,0,0,0,1843,0
+3301 101 20250524 1,3301,2025-05-24,BANJIR,"Kecamatan:, Kec. Wanareja",CILACAP,JAWA TENGAH,,0,0,0,0,140,0
+3327 101 20250523 1,3327,2025-05-23,BANJIR,"Kecamatan:, Kec. Ulujami",PEMALANG,JAWA TENGAH,,0,0,0,0,7108,0
+3374 101 20250523 1,3374,2025-05-23,BANJIR,"Kecamatan:, Kec. Semarang Utara",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,35,0
+3302 101 20250522 1,3302,2025-05-22,BANJIR,"Kecamatan:, Kec. Tambak",BANYUMAS,JAWA TENGAH,,0,0,0,0,0,0
+3310 101 20250522 1,3310,2025-05-22,BANJIR,"Kecamatan:, Kec. Klaten Utara, Kec. Truncuk, Kec. Klaten Tengah",KLATEN,JAWA TENGAH,,0,0,0,2,52,1
+3315 101 20250521 1,3315,2025-05-21,BANJIR,"Kecamatan:, Kec. Tawangharjo, Ds. Jono, Ds. Mahayan, Kec. Purwodadi, Kel. Purwodadi, Ds. Karanganyar, Ds. Kedungrejo, Kel. Kuripan, Kec. Grobogan, Ds. Getasrejo, Kec. Brati, Ds. Jangkungharjo",GROBOGAN,JAWA TENGAH,,0,0,0,0,427,0
+3318 101 20250521 1,3318,2025-05-21,BANJIR,"Kecamatan:, Kec. Tayu",PATI,JAWA TENGAH,,0,0,0,0,926,0
+3326 101 20250521 1,3326,2025-05-21,BANJIR,"Kecamatan:, Kec. Siwalan, Kec. Tirto",PEKALONGAN,JAWA TENGAH,,0,0,0,0,993,0
+3329 101 20250521 1,3329,2025-05-21,BANJIR,"Kecamatan:, Kec. Losari",BREBES,JAWA TENGAH,,0,0,0,0,4500,0
+3316 101 20250519 1,3316,2025-05-19,BANJIR,"Kecamatan:, Kec. Ngawen, Ds. Bergolo, Ds. Bradag, Ds. Punggursugih, Ds. Talokwohmojo, Ds. Gedebeg, Ds. Karangtengah, Ds. Kendayaan, Ds. Bandungrojo, Ds. Sambonganyar, Ds. Sendangagung , Kec. Kradenan, Ds. Mojorembun, Ds. Sumber, Kec. Blora, Ds. Pelem, Ds. Jepangrejo, Ds. Andongrejo, Ds. Sendangharjo, Kec. Banjarrejo, Ds. Klopoduwur, Ds. Gedongsari, Ds. Balongsari, Ds. Mojowetan, Ds. Jatisari, Ds. Klopoduwur, Kec. Jepon, Ds. Ngampon, Ds. Jomblang, Ds. Palon, Kec. Kedungtuban, Ds. Kedungtuban, Ds. Ngraho, Ds. Sidorejo, Ds. Gondel, Kec. Cepu, Ds. Ngelo , Ds. Ngroto , Ds. Karangboyo, Ds. Tambakromo, Kec. Kunduran, Ds. Bakah , Ds. Ngilen , Ds. Tawangrejo , Ds. Kemiri, Kec. RanduBlatung, Ds. Ngliron, Kec. Sambong, Ds. Biting",BLORA,JAWA TENGAH,,0,0,0,21,2401,9
+3318 101 20250519 1,3318,2025-05-19,BANJIR,"Kecamatan:, Kec. Jakenan, Kec. Batangan, Kec. Tambakromo, Kec. Winong, Kec. Gabus",PATI,JAWA TENGAH,,0,0,0,0,220,0
+3321 101 20250517 1,3321,2025-05-17,BANJIR,"Kecamatan:, Kec. Karang Tengah, Kec. Kebonagung, Kec. Bonang, Kec. Sayung, Kec. Guntur",DEMAK,JAWA TENGAH,,0,0,0,0,10104,0
+3308 101 20250516 1,3308,2025-05-16,BANJIR,"Kecamatan:, Kajoran",MAGELANG,JAWA TENGAH,,2,0,0,0,0,0
+3315 101 20250516 1,3315,2025-05-16,BANJIR,"Kecamatan:, (8 Kec , 19 Desa/Kel), Kec. Tegowanu, Ds. Tanggirejo, Ds. Sukorejo, Ds. Medani, Kec. Tanggungharjo, Ds. Sugihmanik, Kec. Gubug, Ds. Penadaran, Kec. Godong, Ds. Tungu, Ds. Latak, Ds. Manggarmas, Ds. Harjowinangun, Kec. Karangrayung, Ds. Termas, Ds. Putatnganten, Ds. Temurejo, Kec. Tawangharjo, Ds. Jono, Ds. Mayahan, Kec. Purwodadi, Kel. Purwodadi, Ds. Karanganyar, Ds. Kedungrejo, Kel. Kuripan, Kec. Grobogan, Ds. Getasrejo",GROBOGAN,JAWA TENGAH,,0,0,0,0,439,0
+3302 101 20250514 1,3302,2025-05-14,BANJIR,"Kecamatan:, Kec. Purwokerto Timur, Kec. Kemranjen, Kec. Kebasen",BANYUMAS,JAWA TENGAH,,0,0,0,0,30,0
+3303 101 20250514 1,3303,2025-05-14,BANJIR,"Kecamatan:, Kemangon",PURBALINGGA,JAWA TENGAH,,0,0,0,0,98,0
+3373 101 20250511 1,3373,2025-05-11,BANJIR,"Kecamatan:, Kec. Tingkir, Kec. Sidorejo",KOTA SALATIGA,JAWA TENGAH,,0,0,0,0,67,0
+3310 101 20250509 1,3310,2025-05-09,BANJIR,"Kecamatan:, Kec. Prambanan, Kec. Tulung, Kec. Kebonarum",KLATEN,JAWA TENGAH,,0,0,0,2,34,0
+3318 101 20250428 1,3318,2025-04-28,BANJIR,"Kecamatan:, Kec. Jakenan",PATI,JAWA TENGAH,,0,0,0,0,145,0
+3318 101 20250427 1,3318,2025-04-27,BANJIR,"Kecamatan:, Tambakromo",PATI,JAWA TENGAH,,0,0,0,0,60,0
+3303 101 20250418 1,3303,2025-04-18,BANJIR,"Kecamatan:, Bobotsari",PURBALINGGA,JAWA TENGAH,,0,0,0,0,1,0
+3317 101 20250417 1,3317,2025-04-17,BANJIR,"Kecamatan:, Kec. Rembang, Kec. Pamotan, Kec. Sarang",REMBANG,JAWA TENGAH,,0,0,0,0,85,0
+3329 101 20250416 1,3329,2025-04-16,BANJIR,"Kecamatan:, Bantarkawung",BREBES,JAWA TENGAH,,0,0,0,0,0,2
+3323 101 20250408 1,3323,2025-04-08,BANJIR,"Kecamatan:, Selopampang",TEMANGGUNG,JAWA TENGAH,,0,0,0,0,27,0
+3372 101 20250408 1,3372,2025-04-08,BANJIR,"Kecamatan:, Kec. Banjarsari, Kec. Lawean",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,125,0
+3316 101 20250404 1,3316,2025-04-04,BANJIR,"Kecamatan:, Cepu",BLORA,JAWA TENGAH,,0,0,0,0,468,0
+3309 101 20250403 1,3309,2025-04-03,BANJIR,"Kecamatan:, Ngemplak",BOYOLALI,JAWA TENGAH,,0,0,0,0,0,0
+3372 101 20250403 1,3372,2025-04-03,BANJIR,"Kecamatan:, Banjarsari",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,158,0
+3301 101 20250402 1,3301,2025-04-02,BANJIR,"Kecamatan:, Kec. Cimanggu, Kec. Wanareja",CILACAP,JAWA TENGAH,,0,0,0,0,80,0
+3305 101 20250328 1,3305,2025-03-28,BANJIR,"Kecamatan:, Kec. Kebumen , Kec. Sruweng, Kec. Karang Anyar , Kec. Alian , Kec. Adimulyo , Kec. Padureso, Kec. Rowokele, Kec. Gombong",KEBUMEN,JAWA TENGAH,,0,0,0,0,1762,0
+3306 101 20250328 1,3306,2025-03-28,BANJIR,"Kecamatan:, Kec. Kemiri, Ds. Rowobayem, Kec. Pituruh, Ds. Brengkol, Kec. Bagelen, Ds. Kalirejo, Ds. Bapangsari, Ds. Bagelen, Kec. Gebang, Ds. Seren, Kec. Purwodadi, Ds. Keduren, Ds. Jenarwetan, Kec. Bayan, Ds. Sambeng",PURWOREJO,JAWA TENGAH,,0,0,0,0,280,0
+3314 101 20250328 1,3314,2025-03-28,BANJIR,"Kecamatan:, Kec. Plupuh",SRAGEN,JAWA TENGAH,,0,0,0,0,0,0
+3318 101 20250325 1,3318,2025-03-25,BANJIR,"Kecamatan:, Kec. Juwana",PATI,JAWA TENGAH,,0,0,0,0,138,0
+3319 101 20250325 1,3319,2025-03-25,BANJIR,"Kecamatan:, Bae, Mejobo, Jeluko",KUDUS,JAWA TENGAH,,0,0,0,0,99,0
+3317 101 20250322 1,3317,2025-03-22,BANJIR,"Kecamatan:, Kab. Rembang (5 Kec / 22 Desa), Kec. Sedan, Ds. Gesikan,, Ds. Bogorejo,, Ds. Sambiroto,, Ds. Gandrirejo, Ds. Sidomulyo , Ds. Menoro, Ds. Mojosari, Kec. Lasem, Ds. Dasun, Ds. Bonang, Ds. Sendangasri, Kec. Kragan, Ds. Narukan, Ds. Sendangwaru, Ds. Sumurpule, Ds. Sendangmulyo, Kec. Sluke, Ds. Pangkalan, Ds. Trahan, Ds. Leran, Ds. Jurangjero , Ds. Jatisari, Ds. Sluke, Kec. Sarang, Ds. Gonggang, Ds. Sumbermulyo",REMBANG,JAWA TENGAH,,0,0,0,0,241,0
+3320 101 20250322 1,3320,2025-03-22,BANJIR,"Kecamatan:, Kec. Donorojo",JEPARA,JAWA TENGAH,,0,0,0,0,128,0
+3376 101 20250318 1,3376,2025-03-18,BANJIR,"Kecamatan:, Kec. Margadana , Kec. Tegal Barat , Kec. Tegal Timur",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,26,0
+3318 101 20250316 1,3318,2025-03-16,BANJIR,"Kecamatan:, Batangan",PATI,JAWA TENGAH,,0,0,0,0,576,0
+3328 101 20250315 1,3328,2025-03-15,BANJIR,"Kecamatan:, Tarub",TEGAL,JAWA TENGAH,,0,0,0,0,44,0
+3321 101 20250313 1,3321,2025-03-13,BANJIR,"Kecamatan:, Guntur",DEMAK,JAWA TENGAH,,0,0,0,0,100,0
+3309 101 20250308 1,3309,2025-03-08,BANJIR,"Kecamatan:, Kec. Sambi, Kec. Nogosari, Kec. Simo",BOYOLALI,JAWA TENGAH,,0,0,0,0,77,1
+3314 101 20250308 1,3314,2025-03-08,BANJIR,"Kecamatan:, Kec. Kalijambe, Kec. Sragen, Kec. Sidoharjo",SRAGEN,JAWA TENGAH,,0,0,0,0,5,0
+3315 101 20250308 1,3315,2025-03-08,BANJIR,"Kecamatan:, (6 Kec / 27 Desa, 2 Kel), Kec. Toroh, Ds. Boloh, Kec. Purwodadi, Kel. Purwodadi, Kel. Kalongan, Ds. Karanganyar, Kec. Tawangharjo, Ds. Jono, Kec. Kedungjati, Ds. Kedungjati, Ds. Klitikan, Ds. Panimbo, Ds. Kentengsari, Ds. Padas, Ds. Deras, Ds. Ngombak, Ds. Wates, Ds. Jumo, Ds. Kalimaro, Ds. Karanglangu, Kec. Gubug, Ds. Penadaran, Ds. Papanrejo, Ds. Baturagung, Ds. Ringin Kidul, Ds. Tlogomulyo, Ds. Tambakan, Kec. Tegowanu, Ds. Sukorejo, Ds. Pepe, Ds. Cangkring, Ds. Curug, Ds. Mangunsari, Ds. Gaji, Ds. Tanjungharjo",GROBOGAN,JAWA TENGAH,,0,0,0,0,6364,18
+3372 101 20250228 1,3372,2025-02-28,BANJIR,"Kecamatan:, Kec. Jebres , Ds. Sewu, Kec. Banjarsari, Ds. Sambirejo",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,105,0
+3315 101 20250227 1,3315,2025-02-27,BANJIR,"Kecamatan:, Kec. Toroh, Ds. Katong, Kec. Karangrayung, Ds. Sedadi, Kec. Purwodadi, Ds. Cingkrong, Ds. Pulorejo , Kec. Toroh , Ds. Tunggak , Ds. Katong, Ds. Sugih , Kec. Geyer",GROBOGAN,JAWA TENGAH,,0,0,0,0,44,0
+3314 101 20250225 1,3314,2025-02-25,BANJIR,"Kecamatan:, Kec. Gemolong",SRAGEN,JAWA TENGAH,,0,0,0,0,4,0
+3372 101 20250225 1,3372,2025-02-25,BANJIR,"Kecamatan:, Kec. Pasar Kliwon, Kec. Jebres, Kec. Laweyan",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,108,0
+3311 101 20250224 1,3311,2025-02-24,BANJIR,"Kecamatan:, Kec. Nguter, Ds. Kedungwinong, Ds. Celep, Ds. Kepuh, Ds. Pengkol, Ds. Daleman, Kec. Sukoharjo, Ds. Joho, Ds. Begajah, Kec. Tawangsari, Ds. Dalangan , Kec. Polokarto, Ds. Kemasan, Kec. Grogol, Ds. Gentan, Ds. Pandeyan, Kec. Baki, Ds. Gentan, Kec. Mojolaban, Ds. Laban, Kec. Baku",SUKOHARJO,JAWA TENGAH,,0,0,1,0,0,1
+3314 101 20250224 1,3314,2025-02-24,BANJIR,"Kecamatan:, Kec. Sidoharjo",SRAGEN,JAWA TENGAH,,0,0,0,0,0,0
+3310 101 20250221 1,3310,2025-02-21,BANJIR,"Kecamatan:, Kec.Tembarak, Kec. Prambanan, Kec. Jogonalan",KLATEN,JAWA TENGAH,,0,0,0,0,68,0
+3328 101 20250210 1,3328,2025-02-10,BANJIR,"Kecamatan:, Kec. Warureja, Kec. Adiwena, Kec. Suradadi, Kec. Kramat",TEGAL,JAWA TENGAH,,0,0,0,0,1168,0
+3318 101 20250206 1,3318,2025-02-06,BANJIR,"Kecamatan:, Kec. Sukolilo, Ds. kasiyan, Kec. Juwana, Ds. Doropayung, Ds. Kedungpacing, Ds. Jepuro, Ds. Kudukeras, Ds. Gadingrejo, Kec. Gabus, Ds. Banjarsari, Ds. Kosekan, Ds. Tanjang, Ds. Babalan, Ds. Sunggingwarno, Ds. Soko, Kec. Margorejo, Ds. Sukokulon, Ds. Jimbaran, Ds. Bumirejo, Ds. Jambean Kidul, Kec. Pati, Ds. Mustokoharjo",PATI,JAWA TENGAH,,0,0,0,0,125,0
+3319 101 20250206 1,3319,2025-02-06,BANJIR,"Kecamatan:, Kec. Kaliwungu (9 Desa) , Ds. Mijen, Ds. Sidorekso, Ds. Prambatan Lor, Ds. Prambatan Kidul, Ds. Garung Lor, Ds. Garung Kidul, Ds. Gamong, Ds. Kedungdowo, Ds. Karangampel, Kec. Jekulo (6 Desa), Ds. Hadipolo, Ds. Gondoharum, Ds. Terban, Ds. Sadang, Ds. Pladen, Ds. Sidomulyo , Kec. Mejobo (11 Desa), Ds. Golantepus, Ds. Gulang, Ds. Hadiwarno, Ds. Jepang, Ds. Jojo, Ds. Kesambi, Ds. Kirig, Ds. Mejobo, Ds. Payaman, Ds. Temulus, Ds. Tenggeles , Kec. Undaan (2 Desa), Ds. Ngemplak, Ds. Wates, Kec. Bae (6 Desa), Ds. Bacin, Ds. Dersalam, Ds. Ngembalrejo, Ds. Gondangmanis, Ds. Pedawang, Ds. Panjang, Kec. Jati (7 Desa) , Ds. Pasuruhan Lor, Ds. Pasuruhan Kidul, Ds. Jati Kulon, Ds. Jati Wetan, Ds. Tanjung Karang, Ds. Jetis Kapuan, Ds. Tumpang Krasak, Ds. Getas Pejaten, Ds. Ngembal Kulon",KUDUS,JAWA TENGAH,,0,0,0,1,0,0
+3321 101 20250131 1,3321,2025-01-31,BANJIR,"Kecamatan:, Sayung, Karangtengah, Bonang",DEMAK,JAWA TENGAH,,0,0,0,0,4200,0
+3318 101 20250130 1,3318,2025-01-30,BANJIR,"Kecamatan:, Kec. Sukolilo, Kec. Juwana, Kec. Gabus",PATI,JAWA TENGAH,,0,0,0,0,81,0
+3324 101 20250130 1,3324,2025-01-30,BANJIR,"Kecamatan:, Kendal, Weleri, Kaliwungu, Rowosari, Patebon, Ringinarum",KENDAL,JAWA TENGAH,,0,0,0,0,10443,1
+3320 101 20250129 1,3320,2025-01-29,BANJIR,"Kecamatan:, Kec. Mayong, Ds. Kuanyar, Kec. Mlonggo",JEPARA,JAWA TENGAH,,0,0,0,0,80,0
+3325 101 20250129 1,3325,2025-01-29,BANJIR,"Kecamatan:, Kec. Batang, Kec. Tulis, Kec. Bawang",BATANG,JAWA TENGAH,,0,0,2,60,575,36
+3326 101 20250129 1,3326,2025-01-29,BANJIR,"Kecamatan:, Kec. Siwalan, Kec. Tirto",PEKALONGAN,JAWA TENGAH,,0,0,0,0,3271,0
+3375 101 20250129 1,3375,2025-01-29,BANJIR,"Kecamatan:, Kec. Pekalongan Barat, Kel. Medoro, Kel. Tirto, Kel. Podosugih, Kel. Pasirkratonkramat , Kec. Pekalongan Timur, Kel. Gamer , Kel. Siantoro, Kel. Kauman, Kel. Kalibaros, Kel. Klego, Kel. Karangmalang, Kec. Pekalongan Selatan, Kel. Jenggot, Kel. Banyurip, Kel. Buaran Kradenan, Kec. Pekalongan Utara, Kel. Krapyak, Kel. Pedukuhan Kraton, Kel. Bandengan, Kel. Poncol, Kel. Pringrejo",KOTA PEKALONGAN,JAWA TENGAH,,0,0,0,0,786,0
+3301 101 20250127 1,3301,2025-01-27,BANJIR,"Kecamatan:, Kec. Wanareja, Kel. Sidomulyo",CILACAP,JAWA TENGAH,,0,0,0,0,0,0
+3372 101 20250127 1,3372,2025-01-27,BANJIR,"Kecamatan:, Banjarsari",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,0,0
+3316 101 20250126 1,3316,2025-01-26,BANJIR,"Kecamatan:, Kradenan, Kedungtuban, Cepu",BLORA,JAWA TENGAH,,0,0,0,0,30,0
+3320 101 20250126 1,3320,2025-01-26,BANJIR,"Kecamatan:, Kec. Mayong",JEPARA,JAWA TENGAH,,0,0,0,0,50,0
 3372 101 20250126 1,3372,2025-01-26,BANJIR,Kecamatan:,KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,20,0
-3310 101 20250124 1,3310,2025-01-24,BANJIR,Kecamatan: Cawas,KLATEN,JAWA TENGAH,,0,0,0,0,0,0
-3319 101 20250123 1,3319,2025-01-23,BANJIR,"Kecamatan: Kec. Kaliwungu, Ds. Setrokalangan, Ds. Kedungdowo, Ds. Banget, Ds. Garung Kidul, Kec. Jati, Ds. Pasuruhan Lor, Kec. Sadang, Ds. Seboro",KUDUS,JAWA TENGAH,,0,0,0,0,1221,0
-3316 101 20250121 1,3316,2025-01-21,BANJIR,"Kecamatan: Kradenan, Kedungtuban, Cepu",BLORA,JAWA TENGAH,,0,0,0,0,161,0
-3314 101 20250120 1,3314,2025-01-20,BANJIR,"Kecamatan: Kec. Sukodono, Kec. Tanon, Kec. Sidoharjo, Kec. Sambung Macan, Kec. Sragen, Kec. Jenar",SRAGEN,JAWA TENGAH,,0,0,0,0,243,0
-3315 101 20250120 1,3315,2025-01-20,BANJIR,"Kecamatan: Kec. Toroh, Kec. Purwodadi, Kec. Grobogan, Kec. Karangrayung, Kec. Kedungjati, Kec. Gubug, Kec. Tawangharjo, Kec. Penawangan, Kec. Godong, Kec. Klambu, Kec. Brati",GROBOGAN,JAWA TENGAH,,0,0,0,107,20432,0
-3321 101 20250120 1,3321,2025-01-20,BANJIR,"Kecamatan: Kec. Kebonagung, Kec. Guntur , Kec. Sayung, Kec. Karang Tengah",DEMAK,JAWA TENGAH,,0,0,0,0,1844,0
-3324 101 20250120 1,3324,2025-01-20,BANJIR,"Kecamatan: Kec. Patebon, Kec. Cepiring, Kec. Boja, Kec. Rowosari, Kec. Patean, Kec. Kendal",KENDAL,JAWA TENGAH,,0,0,0,0,3500,0
-3325 101 20250120 1,3325,2025-01-20,BANJIR,"Kecamatan: Kec. Bawang, Kec. Reban, Kec. Subah, Kec. Tersono, Kec. Warungasem, Kec. Gringsing, Kec. Bandar, Kec. Wonotunggal, Kec. Blado, Kec. Batang, Kec. Kandeman, Kec. Pecalungan",BATANG,JAWA TENGAH,,0,0,2,22,7,8
-3326 101 20250120 1,3326,2025-01-20,BANJIR,"Kecamatan: Kec. Petungkriyono, Ds. Kayupuring, Kec. Doro, Ds. Larikan, Kec Lebakbarang, Ds. Bantarkulon, Ds. Tembelang, Kec. Talun, Ds. Krompeng, Kec. Karanganyar, Ds. Lolong, Ds. Kutosari, Kec. Kedungwuni, Ds. Pakis Putih, Kel Kedungwuni Timur, Kel. Kedung Patangewu, Ds. Paesan , Kec. Wonopringgo, Ds. Galang Pengampon , Kec. Wiradesa, Ds. Pencongan , Kec. Tirto , Ds. Pacar",PEKALONGAN,JAWA TENGAH,,0,0,0,33,860,5
-3327 101 20250120 1,3327,2025-01-20,BANJIR,Kecamatan: Kec. Ulujami,PEMALANG,JAWA TENGAH,,0,0,0,0,200,0
-3329 101 20250120 1,3329,2025-01-20,BANJIR,"Kecamatan: Jatibarang, Songgom",BREBES,JAWA TENGAH,,1,0,0,0,498,0
-3329 101 20250120 1,3329,2025-01-20,BANJIR,Kecamatan: Wanasari,BREBES,JAWA TENGAH,,0,0,0,0,200,0
-3372 101 20250120 1,3372,2025-01-20,BANJIR,Kecamatan: Kec. Banjarsari,KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,75,0
-3374 101 20250120 1,3374,2025-01-20,BANJIR,"Kecamatan: Kec. Tembalang, Gajah Mungkur, Gunungpati",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,42,0
-3304 101 20250119 1,3304,2025-01-19,BANJIR,"Kecamatan: Kec. Kalimanah, Kec. Batur, Kec. Kalibening, Kec. Wanayasa",BANJARNEGARA,JAWA TENGAH,,0,0,0,4,20,2
-3329 101 20250119 1,3329,2025-01-19,BANJIR,Kecamatan: Larangan,BREBES,JAWA TENGAH,,0,0,0,0,548,0
-3328 101 20250117 1,3328,2025-01-17,BANJIR,"Kecamatan: Kec. Slawi, Kec. Adiwerna, Kec. Dukuhturi, Kec. Warureja, Kec. Suradadi",TEGAL,JAWA TENGAH,,0,0,0,0,896,0
-3329 101 20250117 1,3329,2025-01-17,BANJIR,"Kecamatan: Kec. Jatibarang, Kec. Songgom, Kec. Larangan, Kec. Wanasari, Kec. Brebes, Kec. Bantarkawung, Kec. Tonjong, Kec. Salem",BREBES,JAWA TENGAH,,0,0,0,0,447,0
-3376 101 20250117 1,3376,2025-01-17,BANJIR,"Kecamatan: Kec. Tegal Barat, Kec. Tegal Timur, Kec. Tegal Selatan, Kec. Margadana",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,1082,0
-3315 101 20250116 1,3315,2025-01-16,BANJIR,Kecamatan: Kec. Toroh,GROBOGAN,JAWA TENGAH,,0,0,0,0,70,0
-3329 101 20250116 1,3329,2025-01-16,BANJIR,"Kecamatan: Kec. Ketanggungan, Kec.Larangan",BREBES,JAWA TENGAH,,0,0,0,0,395,0
-3329 101 20250112 1,3329,2025-01-12,BANJIR,Kecamatan: Kec. Brebes,BREBES,JAWA TENGAH,,0,0,0,0,14,0
-3328 101 20250111 1,3328,2025-01-11,BANJIR,Kecamatan: Adiwerna,TEGAL,JAWA TENGAH,,0,0,0,0,226,0
-3301 101 20250110 1,3301,2025-01-10,BANJIR,Kecamatan: Cipari,CILACAP,JAWA TENGAH,,0,0,0,0,50,0
-3326 101 20250110 1,3326,2025-01-10,BANJIR,Kecamatan: Siwalan,PEKALONGAN,JAWA TENGAH,,0,0,0,0,3271,0
-3327 101 20250108 1,3327,2025-01-08,BANJIR,Kecamatan: Ulujami,PEMALANG,JAWA TENGAH,,0,0,0,0,0,0
-3329 101 20250108 1,3329,2025-01-08,BANJIR,"Kecamatan: Brebes, Wanasari, Losari",BREBES,JAWA TENGAH,,0,0,0,0,4288,0
-3376 101 20250107 1,3376,2025-01-07,BANJIR,"Kecamatan: Kec. Tegal Barat, Kec. Tegal Timur",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,0,0
-3305 101 20250105 1,3305,2025-01-05,BANJIR,"Kecamatan: Kec. Kebumen, Kec. Kutowinangun",KEBUMEN,JAWA TENGAH,,0,0,0,0,50,0
+3310 101 20250124 1,3310,2025-01-24,BANJIR,"Kecamatan:, Cawas",KLATEN,JAWA TENGAH,,0,0,0,0,0,0
+3319 101 20250123 1,3319,2025-01-23,BANJIR,"Kecamatan:, Kec. Kaliwungu, Ds. Setrokalangan, Ds. Kedungdowo, Ds. Banget, Ds. Garung Kidul, Kec. Jati, Ds. Pasuruhan Lor, Kec. Sadang, Ds. Seboro",KUDUS,JAWA TENGAH,,0,0,0,0,1221,0
+3316 101 20250121 1,3316,2025-01-21,BANJIR,"Kecamatan:, Kradenan, Kedungtuban, Cepu",BLORA,JAWA TENGAH,,0,0,0,0,161,0
+3314 101 20250120 1,3314,2025-01-20,BANJIR,"Kecamatan:, Kec. Sukodono, Kec. Tanon, Kec. Sidoharjo, Kec. Sambung Macan, Kec. Sragen, Kec. Jenar",SRAGEN,JAWA TENGAH,,0,0,0,0,243,0
+3315 101 20250120 1,3315,2025-01-20,BANJIR,"Kecamatan:, Kec. Toroh, Kec. Purwodadi, Kec. Grobogan, Kec. Karangrayung, Kec. Kedungjati, Kec. Gubug, Kec. Tawangharjo, Kec. Penawangan, Kec. Godong, Kec. Klambu, Kec. Brati",GROBOGAN,JAWA TENGAH,,0,0,0,107,20432,0
+3321 101 20250120 1,3321,2025-01-20,BANJIR,"Kecamatan:, Kec. Kebonagung, Kec. Guntur , Kec. Sayung, Kec. Karang Tengah",DEMAK,JAWA TENGAH,,0,0,0,0,1844,0
+3324 101 20250120 1,3324,2025-01-20,BANJIR,"Kecamatan:, Kec. Patebon, Kec. Cepiring, Kec. Boja, Kec. Rowosari, Kec. Patean, Kec. Kendal",KENDAL,JAWA TENGAH,,0,0,0,0,3500,0
+3325 101 20250120 1,3325,2025-01-20,BANJIR,"Kecamatan:, Kec. Bawang, Kec. Reban, Kec. Subah, Kec. Tersono, Kec. Warungasem, Kec. Gringsing, Kec. Bandar, Kec. Wonotunggal, Kec. Blado, Kec. Batang, Kec. Kandeman, Kec. Pecalungan",BATANG,JAWA TENGAH,,0,0,2,22,7,8
+3326 101 20250120 1,3326,2025-01-20,BANJIR,"Kecamatan:, Kec. Petungkriyono, Ds. Kayupuring, Kec. Doro, Ds. Larikan, Kec Lebakbarang, Ds. Bantarkulon, Ds. Tembelang, Kec. Talun, Ds. Krompeng, Kec. Karanganyar, Ds. Lolong, Ds. Kutosari, Kec. Kedungwuni, Ds. Pakis Putih, Kel Kedungwuni Timur, Kel. Kedung Patangewu, Ds. Paesan , Kec. Wonopringgo, Ds. Galang Pengampon , Kec. Wiradesa, Ds. Pencongan , Kec. Tirto , Ds. Pacar",PEKALONGAN,JAWA TENGAH,,0,0,0,33,860,5
+3327 101 20250120 1,3327,2025-01-20,BANJIR,"Kecamatan:, Kec. Ulujami",PEMALANG,JAWA TENGAH,,0,0,0,0,200,0
+3329 101 20250120 1,3329,2025-01-20,BANJIR,"Kecamatan:, Jatibarang, Songgom",BREBES,JAWA TENGAH,,1,0,0,0,498,0
+3329 101 20250120 1,3329,2025-01-20,BANJIR,"Kecamatan:, Wanasari",BREBES,JAWA TENGAH,,0,0,0,0,200,0
+3372 101 20250120 1,3372,2025-01-20,BANJIR,"Kecamatan:, Kec. Banjarsari",KOTA SURAKARTA,JAWA TENGAH,,0,0,0,0,75,0
+3374 101 20250120 1,3374,2025-01-20,BANJIR,"Kecamatan:, Kec. Tembalang, Gajah Mungkur, Gunungpati",KOTA SEMARANG,JAWA TENGAH,,0,0,0,0,42,0
+3304 101 20250119 1,3304,2025-01-19,BANJIR,"Kecamatan:, Kec. Kalimanah, Kec. Batur, Kec. Kalibening, Kec. Wanayasa",BANJARNEGARA,JAWA TENGAH,,0,0,0,4,20,2
+3329 101 20250119 1,3329,2025-01-19,BANJIR,"Kecamatan:, Larangan",BREBES,JAWA TENGAH,,0,0,0,0,548,0
+3328 101 20250117 1,3328,2025-01-17,BANJIR,"Kecamatan:, Kec. Slawi, Kec. Adiwerna, Kec. Dukuhturi, Kec. Warureja, Kec. Suradadi",TEGAL,JAWA TENGAH,,0,0,0,0,896,0
+3329 101 20250117 1,3329,2025-01-17,BANJIR,"Kecamatan:, Kec. Jatibarang, Kec. Songgom, Kec. Larangan, Kec. Wanasari, Kec. Brebes, Kec. Bantarkawung, Kec. Tonjong, Kec. Salem",BREBES,JAWA TENGAH,,0,0,0,0,447,0
+3376 101 20250117 1,3376,2025-01-17,BANJIR,"Kecamatan:, Kec. Tegal Barat, Kec. Tegal Timur, Kec. Tegal Selatan, Kec. Margadana",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,1082,0
+3315 101 20250116 1,3315,2025-01-16,BANJIR,"Kecamatan:, Kec. Toroh",GROBOGAN,JAWA TENGAH,,0,0,0,0,70,0
+3329 101 20250116 1,3329,2025-01-16,BANJIR,"Kecamatan:, Kec. Ketanggungan, Kec.Larangan",BREBES,JAWA TENGAH,,0,0,0,0,395,0
+3329 101 20250112 1,3329,2025-01-12,BANJIR,"Kecamatan:, Kec. Brebes",BREBES,JAWA TENGAH,,0,0,0,0,14,0
+3328 101 20250111 1,3328,2025-01-11,BANJIR,"Kecamatan:, Adiwerna",TEGAL,JAWA TENGAH,,0,0,0,0,226,0
+3301 101 20250110 1,3301,2025-01-10,BANJIR,"Kecamatan:, Cipari",CILACAP,JAWA TENGAH,,0,0,0,0,50,0
+3326 101 20250110 1,3326,2025-01-10,BANJIR,"Kecamatan:, Siwalan",PEKALONGAN,JAWA TENGAH,,0,0,0,0,3271,0
+3327 101 20250108 1,3327,2025-01-08,BANJIR,"Kecamatan:, Ulujami",PEMALANG,JAWA TENGAH,,0,0,0,0,0,0
+3329 101 20250108 1,3329,2025-01-08,BANJIR,"Kecamatan:, Brebes, Wanasari, Losari",BREBES,JAWA TENGAH,,0,0,0,0,4288,0
+3376 101 20250107 1,3376,2025-01-07,BANJIR,"Kecamatan:, Kec. Tegal Barat, Kec. Tegal Timur",KOTA TEGAL,JAWA TENGAH,,0,0,0,0,0,0
+3305 101 20250105 1,3305,2025-01-05,BANJIR,"Kecamatan:, Kec. Kebumen, Kec. Kutowinangun",KEBUMEN,JAWA TENGAH,,0,0,0,0,50,0
 3301 101 20241225 1,3301,2024-12-25,BANJIR,"Kec. Sidareja, Ds. Sidareja",CILACAP,JAWA TENGAH,"● Dipicu karena hujan deras pada hari Rabu, 25 Desember 2024 sehingga mengakibatkan banjir genangan pada pukul 23.30 WIB di Dsn. Cibenon Ds. Sidareja Kec. Sidareja Kab. Cilacap.",0,0,0,0,46,0
 3303 101 20241225 1,3303,2024-12-25,BANJIR,"Kec. Bukateja, Ds. Majasari",PURBALINGGA,JAWA TENGAH,● Dipicu oleh hujan dengan intensitas tinggi yang terjadi di wilayah Kec. Bukateja mengakibatkan debit air saluran irigasi D.I Krenceng mengalami kenaikan debit air sehingga menyebabkan 22 unit rumah warga terendam dan 2 unit tanggul runtuh sepanjang 2 m dan 5 m.,0,0,0,0,22,0
 3372 101 20241222 1,3372,2024-12-22,BANJIR,"Kec. Banjarsari, Kel. Sambirejo, Kec. Pasar Kliwon, Kel. Joyosuran, Kec. Laweyan, Kel. Purwosari",KOTA SURAKARTA,JAWA TENGAH,● Di picu hujan deras di sertai angin kencang,0,0,0,0,97,0
@@ -352,8 +359,8 @@ kode_identitas,id_kabupaten,tanggal,kejadian,lokasi,kabupaten,provinsi,penyebab,
 3311 101 2023 02 026 1,3311,2023-02-26,BANJIR,,SUKOHARJO,JAWA TENGAH,,0,0,0,0,5,0
 3320 101 2023 02 026 1,3320,2023-02-26,BANJIR,,JEPARA,JAWA TENGAH,,0,0,0,0,19,0
 3310 101 2023 02 024 1,3310,2023-02-24,BANJIR,"Kec. Juwiring Klaten, Ds. Sawahan",KLATEN,JAWA TENGAH,● Dipicu hujan dengan intensitas tinggi,0,0,0,0,265,0
-3318 101 2023 02 024 1,3318,2023-02-24,BANJIR,,PATI,JAWA TENGAH,,0,0,0,0,88,0
 3318 101 2023 02 024 1,3318,2023-02-24,BANJIR,,PATI,JAWA TENGAH,,0,0,0,0,3343,17
+3318 101 2023 02 024 1,3318,2023-02-24,BANJIR,,PATI,JAWA TENGAH,,0,0,0,0,88,0
 3319 101 2023 02 024 1,3319,2023-02-24,BANJIR,"Kec. Jati, Ds. Jati Wetan, Ds. Tanjung Karang, Ds. Jetis Kapuan, Ds. Golantepus, Ds. Loram Kulon, Ds. Pasuruan Lor, Ds. Pasuruan Kidul, Ds. Kepang Pakis, Ds. Loram Wetam, Kec. Undaan, Ds. Ngemplak, Ds. Karangdowo, Ds. Undaan Loor, Ds. Undaan Kidul, Ds. Undaan Tengah, Ds. Wates, Ds. Wonosoco, Ds. Larikrejo, Ds. Berugenjang, Ds. Kalirejo, Ds. Lambangan, Ds. Sumbung, Kec. Mejobo, Ds. Payaman, Ds. Golan Tepus, Ds. Temulus, Ds. Mejobo, Ds. Gulung, Ds. Kesambi, Ds. Kirig, Ds. Jepang, Ds. Hadiwarno, Kec. Kaliwungu, Ds. Strokalangan, Ds. Garung Kidul, Ds. Banget, Ds. Prambatan Lor, Ds. Blimbing Kidul, Ds. Prambanan Kidul, Ds.Gamong, Kec. Jekulo, Ds. Bulung Cangkring, Ds. Bulung Kulon, Ds. Sadang, Ds. Gondoharum, Ds. Fladen",KUDUS,JAWA TENGAH,● Dipicu hujan dengan intensitas tinggi mengakibatkan luapan aliran sungai,0,0,0,0,1977,0
 3320 101 2023 02 024 1,3320,2023-02-24,BANJIR,,JEPARA,JAWA TENGAH,,0,0,0,0,248,0
 3327 101 2023 02 024 1,3327,2023-02-24,BANJIR,,PEMALANG,JAWA TENGAH,,0,0,0,0,40,0
