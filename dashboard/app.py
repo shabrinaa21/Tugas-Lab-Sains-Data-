@@ -8,7 +8,7 @@ lokal di folder `data/`.
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 import json
 from pathlib import Path
 import sys
@@ -21,12 +21,22 @@ import streamlit as st
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_BNPB_PATH = ROOT_DIR / "data" / "bnpb_jateng_banjir.csv"
+DATA_META_PATH = ROOT_DIR / "data" / "bnpb_metadata.json"
 FALLBACK_BNPB_PATH = ROOT_DIR / "data" / "bnpb_jateng_banjir_longsor.csv"
 DATA_PENDUDUK_PATH = ROOT_DIR / "data" / "penduduk_jateng_bps.csv"
 DATA_GEOJSON_PATH = ROOT_DIR / "data" / "jateng_kabkota.geojson"
 DATA_SAMPEL_DIR = ROOT_DIR / "data" / "sampel"
 
-PULL_DATE_LABEL = "2026-11-29"
+FALLBACK_PULL_DATE = "2026-11-29"
+
+BULAN_SINGKAT = {
+    1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "Mei", 6: "Jun",
+    7: "Jul", 8: "Agu", 9: "Sep", 10: "Okt", 11: "Nov", 12: "Des",
+}
+BULAN_PENUH = {
+    1: "Januari", 2: "Februari", 3: "Maret", 4: "April", 5: "Mei", 6: "Juni",
+    7: "Juli", 8: "Agustus", 9: "September", 10: "Oktober", 11: "November", 12: "Desember",
+}
 
 # Design tokens (warm light editorial + terracotta/teal + Datawrapper rose ramp)
 ACCENT_ORANGE = "#d95d24"
@@ -95,11 +105,6 @@ IMPACT_OPTIONS = {
     ),
     "Rumah Rusak Saja": "Jumlah rumah rusak per 100.000 penduduk.",
     "Korban Jiwa Saja": "Jumlah korban jiwa (meninggal + hilang + terluka) per 100.000 penduduk.",
-}
-
-SENSITIVITY_PERIODS = {
-    "Semua Tahun (2022–2026)": None,
-    "Tahun Penuh (2022–2025)": {2022, 2023, 2024, 2025},
 }
 
 
@@ -600,6 +605,69 @@ def fmt_float(value: float, decimals: int = 2) -> str:
     """Format bilangan desimal ala Indonesia (titik ribuan, koma desimal)."""
     raw = f"{value:,.{decimals}f}"
     return raw.replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def format_tanggal_id(d: date) -> str:
+    """Format objek tanggal menjadi format Indonesia, mis. 29 November 2026."""
+    return f"{d.day} {BULAN_PENUH[d.month]} {d.year}"
+
+
+def load_bnpb_metadata(bnpb_path: Path, df_raw: pd.DataFrame) -> dict[str, Any]:
+    """Baca metadata penarikan BNPB dari JSON lokal, dengan fallback ke waktu modifikasi CSV."""
+    meta: dict[str, Any] = {}
+    meta_path = bnpb_path.with_name("bnpb_metadata.json")
+    if meta_path.exists():
+        try:
+            parsed = json.loads(meta_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                meta = parsed
+        except (OSError, ValueError):
+            meta = {}
+
+    csv_mtime_date: str | None = None
+    try:
+        csv_mtime_date = datetime.fromtimestamp(bnpb_path.stat().st_mtime).strftime("%Y-%m-%d")
+    except OSError:
+        csv_mtime_date = None
+
+    clean_rows = len(df_raw)
+    meta_matches_csv = meta.get("clean_rows") == clean_rows
+    if meta_matches_csv and isinstance(meta.get("pulled_at"), str) and meta["pulled_at"]:
+        pull_date = meta["pulled_at"]
+    elif csv_mtime_date:
+        pull_date = csv_mtime_date
+    else:
+        pull_date = FALLBACK_PULL_DATE
+
+    return {
+        "pull_date": pull_date,
+        "raw_rows": meta.get("raw_rows") if meta_matches_csv else None,
+        "duplicates_removed": meta.get("duplicates_removed") if meta_matches_csv else None,
+    }
+
+
+def compute_missing_months_info(df_raw: pd.DataFrame) -> tuple[int, str, str, bool]:
+    """Hitung bulan tanpa catatan pada tahun terbaru dalam dataset."""
+    max_dt = df_raw["tanggal"].max().date()
+    latest_year = max_dt.year
+    present_months = set(
+        df_raw.loc[df_raw["tanggal"].dt.year == latest_year, "tanggal"].dt.month.unique().tolist()
+    )
+    missing = [m for m in range(1, max_dt.month + 1) if m not in present_months]
+    is_full_year = max_dt.month == 12 and max_dt.day >= 28 and not missing
+
+    if not missing:
+        return latest_year, "Tidak ada", "seluruh bulan tercatat", is_full_year
+
+    is_contiguous = len(missing) >= 2 and missing == list(range(missing[0], missing[-1] + 1))
+    if is_contiguous:
+        short_lbl = f"{BULAN_SINGKAT[missing[0]]}–{BULAN_SINGKAT[missing[-1]]}"
+        long_lbl = f"tanpa catatan {BULAN_PENUH[missing[0]]} sampai {BULAN_PENUH[missing[-1]]}"
+    else:
+        short_lbl = ", ".join(BULAN_SINGKAT[m] for m in missing)
+        long_lbl = "tanpa catatan " + ", ".join(BULAN_PENUH[m] for m in missing)
+
+    return latest_year, short_lbl, long_lbl, is_full_year
 
 
 def compute_impact_columns(agg_df: pd.DataFrame, impact_choice: str) -> pd.DataFrame:
@@ -1174,10 +1242,16 @@ def render_map_and_profile_tab(
                     )
 
                 if not sub_reg.empty:
+                    all_years = list(
+                        range(
+                            int(df_filtered["tanggal"].dt.year.min()),
+                            int(df_filtered["tanggal"].dt.year.max()) + 1,
+                        )
+                    )
                     yr_counts = (
                         sub_reg.groupby(sub_reg["tanggal"].dt.year)
                         .size()
-                        .reindex([2022, 2023, 2024, 2025, 2026], fill_value=0)
+                        .reindex(all_years, fill_value=0)
                         .reset_index()
                     )
                     yr_counts.columns = ["Tahun", "Kejadian"]
@@ -1399,15 +1473,23 @@ def render_equity_and_sensitivity(
         st.dataframe(freq_df, width="stretch", hide_index=True)
 
     with st.container(border=True):
+        min_yr = int(df_raw["tanggal"].dt.year.min())
+        max_yr = int(df_raw["tanggal"].dt.year.max())
         st.markdown(
-            f"<p class='card-title'>Sensitivitas Periode terhadap Tahun Berjalan 2026 (Top {top_n})</p>"
-            "<p class='card-subtitle'>Menguji kestabilan peringkat saat tahun berjalan 2026 (belum penuh) dikeluarkan.</p>",
+            f"<p class='card-title'>Sensitivitas Periode terhadap Tahun Berjalan {max_yr} (Top {top_n})</p>"
+            f"<p class='card-subtitle'>Menguji kestabilan peringkat saat tahun berjalan {max_yr} (belum penuh) dikeluarkan.</p>",
             unsafe_allow_html=True,
         )
         df_scope = df_raw[df_raw["kabupaten_display"].isin(selected_kab)].copy() if selected_kab else df_raw.copy()
 
+        dynamic_periods: dict[str, set[int] | None] = {
+            f"Semua Tahun ({min_yr}–{max_yr})": None,
+        }
+        if max_yr > min_yr:
+            dynamic_periods[f"Tahun Penuh ({min_yr}–{max_yr - 1})"] = set(range(min_yr, max_yr))
+
         period_rows = []
-        for label, years in SENSITIVITY_PERIODS.items():
+        for label, years in dynamic_periods.items():
             sub = df_scope if years is None else df_scope[df_scope["tanggal"].dt.year.isin(years)]
             sub_agg = aggregate_by_region(sub, df_pop, impact_choice, selected_kab)
             top_f_p = get_top_regions(sub_agg, "jumlah_kejadian", top_n)["kabupaten_bps"].tolist()
@@ -1498,15 +1580,52 @@ def render_provenance_and_quality_tab(
     agg_ranked: pd.DataFrame,
     min_date: date,
     max_date: date,
+    bnpb_meta: dict[str, Any],
 ) -> None:
     """Tampilkan tab Asal & Mutu Data beserta tabel ringkasan siap unduh."""
     pop_source = str(df_pop["sumber"].iloc[0]) if "sumber" in df_pop.columns else "BPS Provinsi Jawa Tengah"
+    pull_date = str(bnpb_meta.get("pull_date", FALLBACK_PULL_DATE))
+    raw_rows = bnpb_meta.get("raw_rows")
+    dups_removed = bnpb_meta.get("duplicates_removed")
+
+    latest_year, missing_short, missing_long, is_full_year = compute_missing_months_info(df_raw)
+    total_dampak_raw = int((df_raw["korban_jiwa"] + df_raw["rumah_rusak"] + df_raw["rumah_terendam"]).sum())
+    terendam_pct = float(df_raw["rumah_terendam"].sum()) / max(total_dampak_raw, 1) * 100.0
 
     q1, q2, q3, q4 = st.columns(4, gap="small")
     q1.metric("Cakupan Wilayah", f"{df_raw['id_kabupaten'].nunique()} / {len(df_pop)}", border=True)
-    q2.metric("Duplikat Dibuang", "1 baris", delta="587 → 586 bersih", delta_color="off", delta_arrow="off", border=True)
-    q3.metric("Kejadian Terakhir", str(max_date), delta=f"Ditarik {PULL_DATE_LABEL}", delta_color="off", delta_arrow="off", border=True)
-    q4.metric("Bulan Kosong 2026", "Jul–Sep", delta="Tahun belum penuh", delta_color="off", delta_arrow="off", border=True)
+    if isinstance(dups_removed, int) and isinstance(raw_rows, int):
+        q2.metric(
+            "Duplikat Dibuang",
+            f"{fmt_int(dups_removed)} baris",
+            delta=f"{fmt_int(raw_rows)} → {fmt_int(len(df_raw))} bersih",
+            delta_color="off",
+            delta_arrow="off",
+            border=True,
+        )
+        dedup_note = (
+            f"Data terbuka pemerintah. {fmt_int(dups_removed)} baris duplikat pasti dibuang "
+            f"dari {fmt_int(raw_rows)} baris mentah."
+        )
+    else:
+        q2.metric(
+            "Data Bersih",
+            f"{fmt_int(len(df_raw))} baris",
+            delta="Deduplikasi otomatis aktif",
+            delta_color="off",
+            delta_arrow="off",
+            border=True,
+        )
+        dedup_note = "Data terbuka pemerintah. Dibersihkan dengan deduplikasi otomatis melalui scripts/fetch_bnpb.py."
+    q3.metric("Kejadian Terakhir", str(max_date), delta=f"Ditarik {pull_date}", delta_color="off", delta_arrow="off", border=True)
+    q4.metric(
+        f"Bulan Kosong {latest_year}",
+        missing_short,
+        delta="Tahun penuh" if is_full_year else "Tahun belum penuh",
+        delta_color="off",
+        delta_arrow="off",
+        border=True,
+    )
 
     with st.container(border=True):
         st.markdown(
@@ -1520,8 +1639,8 @@ def render_provenance_and_quality_tab(
                     "Dataset": "Kejadian & Dampak Banjir Jawa Tengah",
                     "Berkas Lokal": "data/bnpb_jateng_banjir.csv",
                     "Sumber": "Portal Data Bencana BNPB (gis.bnpb.go.id/databencana/tabel/pencarian.php)",
-                    "Cakupan & Tanggal": f"{len(df_raw)} kejadian bersih ({min_date} s.d. {max_date}; ditarik {PULL_DATE_LABEL})",
-                    "Catatan / Lisensi": "Data terbuka pemerintah. 1 baris duplikat pasti dibuang dari 587 baris mentah.",
+                    "Cakupan & Tanggal": f"{fmt_int(len(df_raw))} kejadian bersih ({min_date} s.d. {max_date}; ditarik {pull_date})",
+                    "Catatan / Lisensi": dedup_note,
                 },
                 {
                     "Dataset": "Jumlah Penduduk 35 Kabupaten/Kota (2025)",
@@ -1561,11 +1680,12 @@ def render_provenance_and_quality_tab(
             "<strong>Frekuensi Kejadian</strong> (Alt. A), <strong>Dampak per 100.000 Penduduk</strong> (Alt. B), "
             "dan <strong>Alokasi Merata 35 Wilayah</strong> (Alt. C) sebagaimana dirumuskan dalam dokumen proyek.</div></div>"
             f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_TEAL}'></span>"
-            "<div><strong>Ketidaklengkapan Tahun 2026:</strong> Data 2026 hanya memuat kejadian sampai 31 Oktober 2026 "
-            "(tanpa catatan Juli sampai September). Gunakan uji sensitivitas tahun penuh (2022–2025) saat membandingkan tren.</div></div>"
+            f"<div><strong>Kelengkapan Tahun {latest_year}:</strong> Data {latest_year} memuat kejadian sampai "
+            f"{format_tanggal_id(max_date)} ({missing_long}). Gunakan uji sensitivitas tahun penuh "
+            f"({min_date.year}–{latest_year - 1}) saat membandingkan tren.</div></div>"
             f"<div class='brief-item'><span class='brief-dot' style='background:{ACCENT_AMBER}'></span>"
-            "<div><strong>Indeks Komposit Terstandar:</strong> Karena tabel BNPB tidak menyediakan kolom pengungsi dan "
-            "penjumlahan mentah didominasi 99,26% oleh rumah terendam, pendekatan dampak menormalkan korban jiwa, rumah rusak, "
+            f"<div><strong>Indeks Komposit Terstandar:</strong> Karena tabel BNPB tidak menyediakan kolom pengungsi dan "
+            f"penjumlahan mentah didominasi {fmt_float(terendam_pct, 2)}% oleh rumah terendam, pendekatan dampak menormalkan korban jiwa, rumah rusak, "
             "dan rumah terendam per 100.000 penduduk memakai skala proporsional maksimum (<code>x / max × 100</code>).</div></div>"
             f"<div class='brief-item'><span class='brief-dot' style='background:{MUTED_STONE}'></span>"
             "<div><strong>Audit Duplikasi & Pencilan:</strong> 1 duplikat pasti (Wonosobo 2023-01-04, 33 rumah terendam) dibuang; "
@@ -1650,13 +1770,31 @@ def main() -> None:
     min_date = df_raw["tanggal"].min().date()
     max_date = df_raw["tanggal"].max().date()
     default_start = max(min_date, date(2022, 1, 1))
+    bnpb_meta = load_bnpb_metadata(bnpb_path, df_raw)
+    pull_date = str(bnpb_meta["pull_date"])
+
+    # Sinkronkan rentang filter tanggal sebelum widget dibuat (terutama sesudah pembaruan BNPB)
+    if (
+        st.session_state.pop("_reset_date_range_to_full", False)
+        or "filter_date_range" not in st.session_state
+    ):
+        st.session_state["filter_date_range"] = (default_start, max_date)
+    else:
+        saved_range = st.session_state["filter_date_range"]
+        if isinstance(saved_range, (tuple, list)) and len(saved_range) == 2:
+            s_start = max(min_date, min(saved_range[0], max_date))
+            s_end = max(s_start, min(saved_range[1], max_date))
+            st.session_state["filter_date_range"] = (s_start, s_end)
+
+    refresh_notice = st.session_state.pop("_bnpb_refresh_notice", None)
+    if refresh_notice:
+        st.toast(refresh_notice)
 
     with st.sidebar:
         st.caption("FILTER ANALISIS")
 
         date_range = st.date_input(
             "Rentang tanggal",
-            value=(default_start, max_date),
             min_value=min_date,
             max_value=max_date,
             key="filter_date_range",
@@ -1693,11 +1831,13 @@ def main() -> None:
         )
 
         st.divider()
-        with st.expander("Pembaruan Data BNPB"):
+        with st.expander("Pembaruan Data BNPB", expanded=bool(refresh_notice)):
             st.caption(
                 "Dasbor berjalan luring dari berkas CSV tersimpan. "
                 "Gunakan tombol ini hanya jika ingin menarik ulang data banjir dari BNPB."
             )
+            if refresh_notice:
+                st.success(refresh_notice)
             if st.button("Perbarui data BNPB", width="stretch"):
                 try:
                     if str(ROOT_DIR) not in sys.path:
@@ -1705,9 +1845,13 @@ def main() -> None:
                     from scripts.fetch_bnpb import simpan_jateng
 
                     with st.spinner("Mengambil data banjir terbaru dari gis.bnpb.go.id..."):
-                        simpan_jateng(output_path=DATA_BNPB_PATH)
+                        df_new = simpan_jateng(output_path=DATA_BNPB_PATH)
                     st.cache_data.clear()
-                    st.success("Data banjir berhasil diperbarui dari BNPB.")
+                    new_max = str(df_new["tanggal"].max()) if not df_new.empty else str(max_date)
+                    st.session_state["_reset_date_range_to_full"] = True
+                    st.session_state["_bnpb_refresh_notice"] = (
+                        f"Data banjir diperbarui: {fmt_int(len(df_new))} kejadian (terakhir {new_max})."
+                    )
                     st.rerun()
                 except Exception as exc:
                     st.error(
@@ -1717,7 +1861,7 @@ def main() -> None:
                     st.caption(f"Rincian teknis: {exc}")
 
         st.caption(
-            f"Data kejadian per `{max_date}` · ditarik `{PULL_DATE_LABEL}` · "
+            f"Data kejadian per `{max_date}` · ditarik `{pull_date}` · "
             "Kelompok 7 Lab Sains Data."
         )
 
@@ -2023,13 +2167,14 @@ def main() -> None:
             agg_ranked=agg_ranked,
             min_date=min_date,
             max_date=max_date,
+            bnpb_meta=bnpb_meta,
         )
 
     pop_year = int(df_pop["tahun"].iloc[0]) if "tahun" in df_pop.columns else "-"
     pop_source = str(df_pop["sumber"].iloc[0]) if "sumber" in df_pop.columns else "BPS Provinsi Jawa Tengah"
     st.caption(
         f"Sumber data: Kejadian banjir BNPB (`gis.bnpb.go.id/databencana`, per `{min_date}` s.d. `{max_date}`, "
-        f"ditarik `{PULL_DATE_LABEL}`) · Penduduk {pop_source} ({pop_year}) · "
+        f"ditarik `{pull_date}`) · Penduduk {pop_source} ({pop_year}) · "
         "Batas wilayah `AlfianAliM/Indonesia-GeoJSON` (Kepmendagri 2025, MIT) · "
         "Pembanding banjir 2022–2023 Portal Data Jateng (`data.jatengprov.go.id`). "
         "Disusun untuk kajian akademik Kelompok 7 Lab Sains Data; bukan dokumen resmi Pemerintah Provinsi Jawa Tengah."

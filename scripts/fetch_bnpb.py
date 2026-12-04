@@ -11,6 +11,7 @@ Cara kerja halaman (hasil cek di browser):
 pip install requests beautifulsoup4 pandas
 """
 from datetime import date
+import json
 from pathlib import Path
 import time
 
@@ -34,6 +35,7 @@ KOLOM = [
 ANGKA = ["meninggal", "hilang", "terluka", "rumah_rusak", "rumah_terendam", "fasum_rusak"]
 DEDUP_KEYS = ["kode_identitas", "id_kabupaten", "tanggal", "kejadian", *ANGKA]
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "data" / "bnpb_jateng_banjir.csv"
+DEFAULT_META_OUTPUT = DEFAULT_OUTPUT.with_name("bnpb_metadata.json")
 
 
 def ambil(kejadian: str, awal: date, akhir: date) -> pd.DataFrame:
@@ -120,26 +122,57 @@ def bersihkan_banjir(df: pd.DataFrame) -> pd.DataFrame:
     return cleaned
 
 
-def ambil_jateng(tahun_awal: int = 2022, tahun_akhir: int = 2026, jeda: float = 2.0) -> pd.DataFrame:
-    """Ambil dan bersihkan data BANJIR khusus Provinsi Jawa Tengah."""
+def _ambil_mentah_jateng(
+    tahun_awal: int = 2022,
+    tahun_akhir: int | None = None,
+    jeda: float = 2.0,
+) -> pd.DataFrame:
+    """Ambil baris mentah kejadian BANJIR Provinsi Jawa Tengah per tahun."""
+    akhir = date.today().year if tahun_akhir is None else tahun_akhir
     frames = []
-    for th in range(tahun_awal, tahun_akhir + 1):  # per tahun biar respons tidak terlalu besar
+    for th in range(tahun_awal, akhir + 1):  # per tahun biar respons tidak terlalu besar
         df_tahun = ambil("BANJIR", date(th, 1, 1), date(th, 12, 31))
         jateng = df_tahun[df_tahun["provinsi"].str.upper().str.strip() == "JAWA TENGAH"].copy()
         frames.append(jateng)
         print(f"BANJIR {th}: {len(jateng)} baris mentah di Jateng")
         time.sleep(jeda)  # sopan ke server
 
-    raw = pd.concat(frames, ignore_index=True)
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=KOLOM)
+
+
+def ambil_jateng(
+    tahun_awal: int = 2022,
+    tahun_akhir: int | None = None,
+    jeda: float = 2.0,
+) -> pd.DataFrame:
+    """Ambil dan bersihkan data BANJIR khusus Provinsi Jawa Tengah."""
+    raw = _ambil_mentah_jateng(tahun_awal=tahun_awal, tahun_akhir=tahun_akhir, jeda=jeda)
     return bersihkan_banjir(raw)
 
 
-def simpan_jateng(output_path: Path = DEFAULT_OUTPUT, tahun_awal: int = 2022, tahun_akhir: int = 2026) -> pd.DataFrame:
-    """Ambil data terbaru dan simpan ke berkas CSV."""
+def simpan_jateng(
+    output_path: Path = DEFAULT_OUTPUT,
+    tahun_awal: int = 2022,
+    tahun_akhir: int | None = None,
+) -> pd.DataFrame:
+    """Ambil data terbaru, simpan CSV bersih, dan perbarui metadata penarikan."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    df = ambil_jateng(tahun_awal=tahun_awal, tahun_akhir=tahun_akhir)
+    raw = _ambil_mentah_jateng(tahun_awal=tahun_awal, tahun_akhir=tahun_akhir)
+    df = bersihkan_banjir(raw)
     df.to_csv(output_path, index=False)
+
+    meta_path = output_path.with_name("bnpb_metadata.json")
+    dates = sorted(d for d in df["tanggal"].astype(str).tolist() if d)
+    metadata = {
+        "pulled_at": date.today().isoformat(),
+        "raw_rows": int(len(raw)),
+        "clean_rows": int(len(df)),
+        "duplicates_removed": max(int(len(raw)) - int(len(df)), 0),
+        "min_date": dates[0] if dates else None,
+        "max_date": dates[-1] if dates else None,
+    }
+    meta_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     return df
 
 
