@@ -359,7 +359,10 @@ def render_map_and_profile_tab(
         if not agg_ranked.empty
         else ""
     )
-    if (
+    pending_kab = st.session_state.pop("_pending_profile_kab", None)
+    if pending_kab in all_region_names:
+        st.session_state["selected_profile_kab"] = pending_kab
+    elif (
         "selected_profile_kab" not in st.session_state
         or st.session_state["selected_profile_kab"] not in all_region_names
     ):
@@ -502,12 +505,16 @@ def render_map_and_profile_tab(
                 points = event.get("selection", {}).get("points", [])
                 if points:
                     clicked_id = str(points[0].get("location", "")).strip()
-                    matched = agg_ranked[agg_ranked["id_kabupaten"] == clicked_id]
-                    if not matched.empty:
-                        clicked_name = str(matched["kabupaten_bps"].iloc[0])
-                        if clicked_name != st.session_state.get("selected_profile_kab"):
-                            st.session_state["selected_profile_kab"] = clicked_name
-                            st.rerun()
+                    if clicked_id and clicked_id != st.session_state.get("_last_map_click_id"):
+                        st.session_state["_last_map_click_id"] = clicked_id
+                        matched = agg_ranked[agg_ranked["id_kabupaten"] == clicked_id]
+                        if not matched.empty:
+                            clicked_name = str(matched["kabupaten_bps"].iloc[0])
+                            if clicked_name != st.session_state.get("selected_profile_kab"):
+                                st.session_state["_pending_profile_kab"] = clicked_name
+                                st.rerun()
+                else:
+                    st.session_state["_last_map_click_id"] = None
 
             if layer_kind == "categorical":
                 legend_note = (
