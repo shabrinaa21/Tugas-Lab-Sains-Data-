@@ -345,12 +345,119 @@ def inject_design_system() -> None:
                 border-radius: 999px;
             }
 
-            /* Tabs refinement */
-            button[data-baseweb="tab"] {
+            /* Tabs refinement — desktop editorial + sticky bar */
+            div[data-testid="stTabs"] [role="tablist"] {
+                position: sticky !important;
+                top: 0;
+                z-index: 95;
+                background: rgba(247, 245, 242, 0.95) !important;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                padding-top: 0.35rem;
+                padding-bottom: 0.1rem;
+                border-bottom: 1px solid #e4dfd7;
+                gap: 1.15rem;
+            }
+            div[data-testid="stTab"] {
                 font-size: 0.86rem !important;
                 font-weight: 500 !important;
                 padding-top: 0.45rem !important;
                 padding-bottom: 0.45rem !important;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            div[data-testid="stTab"][aria-selected="true"] p {
+                color: #d95d24 !important;
+                font-weight: 600 !important;
+            }
+
+            /* Mobile UX: 2x2 scorecard grid + sticky underline tab bar visible above the fold */
+            @media (max-width: 768px) {
+                header[data-testid="stHeader"] {
+                    height: 3.1rem !important;
+                    background: rgba(247, 245, 242, 0.96) !important;
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    border-bottom: 1px solid #e4dfd7;
+                }
+
+                .block-container {
+                    padding-top: 3.6rem !important;
+                    padding-left: 0.9rem !important;
+                    padding-right: 0.9rem !important;
+                    padding-bottom: 1.5rem !important;
+                }
+
+                .hero-title {
+                    font-size: 1.48rem !important;
+                    line-height: 1.16;
+                    margin-bottom: 0.2rem;
+                }
+                .hero-subtitle {
+                    font-size: 0.78rem;
+                    line-height: 1.38;
+                    margin-bottom: 0.45rem;
+                }
+
+                /* 2x2 compact KPI scorecard grid so tabs & map appear above the fold */
+                div[data-testid="stHorizontalBlock"]:has(div[data-testid="stMetric"]) {
+                    display: grid !important;
+                    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                    gap: 0.5rem !important;
+                }
+                div[data-testid="stHorizontalBlock"]:has(div[data-testid="stMetric"]) > div[data-testid="stColumn"] {
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    flex: unset !important;
+                }
+                div[data-testid="stMetric"] {
+                    padding: 0.55rem 0.68rem !important;
+                    border-radius: 10px !important;
+                }
+                div[data-testid="stMetricValue"] {
+                    font-size: 1.3rem !important;
+                    line-height: 1.15 !important;
+                }
+                div[data-testid="stMetricLabel"] p {
+                    font-size: 0.72rem !important;
+                }
+                div[data-testid="stMetricDelta"] {
+                    font-size: 0.66rem !important;
+                    padding: 1px 6px;
+                }
+                /* Hide decorative sparkline inside KPI cards on narrow phones to save vertical height */
+                div[data-testid="stMetric"] > div:has([aria-label="Vega visualization"]),
+                div[data-testid="stMetric"] [aria-label="Vega visualization"] {
+                    display: none !important;
+                }
+
+                /* Sticky underline tab bar docked right below the slim mobile header */
+                div[data-testid="stTabs"] [role="tablist"] {
+                    top: 3.05rem !important;
+                    margin-left: -0.9rem !important;
+                    margin-right: -0.9rem !important;
+                    padding: 0.25rem 0.9rem 0 0.9rem !important;
+                    gap: 1.25rem !important;
+                    background: rgba(247, 245, 242, 0.97) !important;
+                    border-bottom: 1px solid #dfd9cf !important;
+                    box-shadow: 0 3px 10px rgba(28, 25, 23, 0.05);
+                    scrollbar-width: none;
+                }
+                div[data-testid="stTabs"] [role="tablist"]::-webkit-scrollbar {
+                    display: none;
+                }
+                div[data-testid="stTab"] {
+                    padding: 0.72rem 0.2rem 0.75rem 0.2rem !important;
+                    min-height: 46px !important;
+                }
+                div[data-testid="stTab"] p {
+                    font-size: 0.98rem !important;
+                    line-height: 1.3 !important;
+                    margin: 0 !important;
+                }
+                div[data-testid="stTab"] .react-aria-SelectionIndicator {
+                    height: 3px !important;
+                }
             }
 
             /* Hide deploy button & footer clutter */
@@ -1513,7 +1620,7 @@ def main() -> None:
         page_title="Peta & Prioritas Mitigasi Banjir Jawa Tengah",
         page_icon="🌊",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
     inject_design_system()
 
@@ -1727,10 +1834,10 @@ def main() -> None:
 
     tab_map, tab_rank, tab_sens, tab_trend, tab_data, tab_meta = st.tabs(
         [
-            "Peta & Profil Wilayah",
+            "Peta & Profil",
             "Frekuensi vs Dampak",
             "Alokasi & Sensitivitas",
-            "Tren & Validasi Jateng",
+            "Tren & Validasi",
             "Data Kejadian",
             "Asal & Mutu Data",
         ]
