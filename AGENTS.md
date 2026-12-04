@@ -24,7 +24,7 @@ Panduan ringkas khusus agen AI yang bekerja pada repositori proyek Kelompok 7.
 - `README.md` — Ringkasan proyek, tujuan, dan alternatif keputusan.
 - `00-admin/` — Administrasi kelompok (`anggota.md`) dan bukti tangkapan layar bertanggal di `00-admin/bukti/`.
 - `01-riset/` — Catatan riset, audit proyek, eksplorasi awal, dan dokumentasi sumber data.
-- `data/` — Dataset bersih (`bnpb_jateng_banjir.csv`, `penduduk_jateng_bps.csv`) dan data pembanding di `data/sampel/` (`data/mentah/` bersifat lokal dan diabaikan Git).
+- `data/` — Dataset bersih (`bnpb_jateng_banjir.csv`, `penduduk_jateng_bps.csv`, `jateng_kabkota.geojson`) dan data pembanding di `data/sampel/` (`data/mentah/` bersifat lokal dan diabaikan Git).
 - `scripts/` — Skrip pengambilan dan pembersihan data (`fetch_bnpb.py`).
 - `dashboard/` — Dashboard interaktif Streamlit (`app.py`).
 - `.opencode/skills/` — Skill khusus proyek untuk agen AI.

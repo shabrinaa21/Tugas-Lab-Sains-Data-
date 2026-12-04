@@ -36,6 +36,7 @@ Keputusan dilakukan dengan mempertimbangkan tiga alternatif:
 - Data jumlah penduduk 35 kabupaten/kota Jawa Tengah (2025): `data/penduduk_jateng_bps.csv` (berdasarkan Kepmendagri No. 300.2.2-2138 Tahun 2025 dengan kode wilayah BPS 4 digit; verifikasi lanjutan ke publikasi primer BPS/Dukcapil tetap dicatat pada audit data).
 - Data pembanding banjir Jawa Tengah tahun 2022 (Portal Data Jateng): https://data.jatengprov.go.id/datastore/dump/22b527c1-2d29-4dae-8a3e-5183d433cce7?bom=True (`data/sampel/2022 Data Banjir.csv`)
 - Data pembanding banjir Jawa Tengah tahun 2023 (Portal Data Jateng): https://data.jatengprov.go.id/datastore/dump/377cd917-ba20-4eb5-87f0-fbc277d491da?bom=True (`data/sampel/2023 Data Banjir.csv`)
+- Data batas wilayah administratif 35 kabupaten/kota Jawa Tengah: `data/jateng_kabkota.geojson` (disaring dari [`AlfianAliM/Indonesia-GeoJSON`](https://github.com/AlfianAliM/Indonesia-GeoJSON) via Laravel Nusa / Peta Nusa v1.0, referensi Kepmendagri No. 300.2.2-2138 Tahun 2025, lisensi MIT).
 
 ## CARA MENJALANKAN DASHBOARD & SCRIPT
 
@@ -56,7 +57,8 @@ Keputusan dilakukan dengan mempertimbangkan tiga alternatif:
 - `scripts/fetch_bnpb.py` — Script pengambilan, pembersihan, dan deduplikasi data kejadian banjir Jawa Tengah dari situs BNPB.
 - `data/bnpb_jateng_banjir.csv` — Dataset bersih 586 kejadian banjir BNPB Jawa Tengah (`2022-01-06` s.d. `2026-10-31`).
 - `data/penduduk_jateng_bps.csv` — Data penduduk 35 kabupaten/kota Jawa Tengah beserta kode wilayah BPS (`id_kabupaten`).
-- `dashboard/app.py` — Dashboard interaktif Streamlit untuk membandingkan Alternatif A, Alternatif B (termasuk Indeks Komposit Terstandar & uji sensitivitas), Alternatif C (alokasi merata), serta validasi silang dataset Portal Jateng.
+- `data/jateng_kabkota.geojson` — Batas wilayah GeoJSON 35 kabupaten/kota Jawa Tengah (kode BPS `3301`–`3376`, berjalan 100% luring).
+- `dashboard/app.py` — Dashboard interaktif Streamlit berisi Peta Koroplet Jawa Tengah & Kartu Profil Wilayah, perbandingan Alternatif A vs B (Indeks Komposit Terstandar & uji sensitivitas), evaluasi Alternatif C, tren & validasi silang Portal Jateng, serta tab Asal & Mutu Data.
 - `01-riset/handoff-bnpb.md` — Catatan teknis pengambilan data, aturan deduplikasi, dan mutu data banjir.
 - `01-riset/analisis-prioritas-dan-validasi.md` — Laporan analisis prioritas banjir (Alternatif A vs B vs C), uji sensitivitas definisi & periode, validasi silang Portal Jateng, dan rekomendasi 5 kabupaten/kota prioritas.
 - `01-riset/audit-proyek.md` — Catatan audit proyek sebelum pemfokusan ulang ke bencana banjir.
