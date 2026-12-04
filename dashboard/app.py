@@ -283,7 +283,7 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
                     "kejadian_longsor": "Longsor",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -309,7 +309,7 @@ def render_comparison_section(agg: pd.DataFrame, top_n: int, impact_choice: str)
                     "rumah_terendam": "Rumah Terendam",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -378,7 +378,7 @@ def render_alternative_c_and_sensitivity(
     )
     fig_share.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
     fig_share.update_layout(margin=dict(l=10, r=20, t=20, b=20), yaxis_range=[0, 100])
-    st.plotly_chart(fig_share, use_container_width=True)
+    st.plotly_chart(fig_share, width="stretch")
     st.caption(
         f"Jika anggaran dibagi rata ke seluruh {n_wilayah} wilayah (Alternatif C), {min(top_n, n_wilayah)} wilayah "
         f"hanya menerima **{even_share:.1f}%** porsi. Grafik menunjukkan seberapa besar konsentrasi kejadian dan "
@@ -401,7 +401,7 @@ def render_alternative_c_and_sensitivity(
         for nm in names:
             appearance_counts[nm] = appearance_counts.get(nm, 0) + 1
 
-    st.dataframe(pd.DataFrame(matrix_cols), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(matrix_cols), width="stretch", hide_index=True)
 
     freq_df = pd.DataFrame(
         [
@@ -409,7 +409,7 @@ def render_alternative_c_and_sensitivity(
             for nm, cnt in sorted(appearance_counts.items(), key=lambda kv: (-kv[1], kv[0]))
         ]
     )
-    st.dataframe(freq_df, use_container_width=True, hide_index=True)
+    st.dataframe(freq_df, width="stretch", hide_index=True)
 
     st.divider()
     st.subheader(f"Sensitivitas Periode terhadap Anomali 2024 & Tahun Berjalan 2026 (Top {top_n})")
@@ -432,7 +432,7 @@ def render_alternative_c_and_sensitivity(
                 f"Top {top_n} Alternatif B ({impact_choice})": ", ".join(top_b_p),
             }
         )
-    st.dataframe(pd.DataFrame(period_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(period_rows), width="stretch", hide_index=True)
 
 
 def render_jateng_cross_check(df_raw: pd.DataFrame, df_pop: pd.DataFrame) -> None:
@@ -481,13 +481,13 @@ def render_jateng_cross_check(df_raw: pd.DataFrame, df_pop: pd.DataFrame) -> Non
     summary = comp.groupby("Tahun", as_index=False)[
         ["Jateng Rumah Rusak", "BNPB Rumah Rusak", "Jateng Rumah Terendam", "BNPB Rumah Terendam"]
     ].sum()
-    st.dataframe(summary, use_container_width=True, hide_index=True)
+    st.dataframe(summary, width="stretch", hide_index=True)
 
     tahun_cek = st.radio("Lihat detail per kabupaten/kota untuk tahun banjir:", options=[2022, 2023], horizontal=True)
     detail = comp[comp["Tahun"] == tahun_cek].sort_values(
         by=["Jateng Rumah Rusak", "BNPB Rumah Terendam"], ascending=False
     )
-    st.dataframe(detail.rename(columns={"kabupaten_bps": "Kabupaten/Kota"}), use_container_width=True, hide_index=True)
+    st.dataframe(detail.rename(columns={"kabupaten_bps": "Kabupaten/Kota"}), width="stretch", hide_index=True)
     st.caption(
         "Catatan: Dataset Portal Data Jateng (`2022 Data Banjir.csv` & `2023 Data Banjir.csv`) memetakan 35 kabupaten/kota "
         "dengan baik, tetapi hanya mencakup banjir tahun 2022–2023 dan tidak memuat data tanah longsor maupun jumlah korban terdampak/mengungsi."
@@ -687,7 +687,7 @@ def main() -> None:
             legend_title_text="",
             margin=dict(l=10, r=20, t=20, b=20),
         )
-        st.plotly_chart(fig_rank, use_container_width=True)
+        st.plotly_chart(fig_rank, width="stretch")
 
         st.divider()
         render_comparison_section(agg, top_n=top_n, impact_choice=impact_choice)
@@ -734,7 +734,7 @@ def main() -> None:
             color_discrete_map={"BANJIR": "#1f77b4", "TANAH LONGSOR": "#ff7f0e"},
         )
         fig_trend.update_layout(margin=dict(l=10, r=20, t=20, b=20))
-        st.plotly_chart(fig_trend, use_container_width=True)
+        st.plotly_chart(fig_trend, width="stretch")
         st.caption(
             "Catatan kualitas data: (1) Data tahun 2026 baru mencakup hingga November 2026 (belum 1 tahun penuh). "
             "(2) Verifikasi langsung ke tabel pencarian GIS BNPB memastikan data `TANAH LONGSOR` nasional di portal "
@@ -771,7 +771,7 @@ def main() -> None:
             file_name="bnpb_jateng_terfilter.csv",
             mime="text/csv",
         )
-        st.dataframe(df_table, use_container_width=True, hide_index=True)
+        st.dataframe(df_table, width="stretch", hide_index=True)
 
     st.divider()
     pop_year = int(df_pop["tahun"].iloc[0]) if "tahun" in df_pop.columns else "-"
